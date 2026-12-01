@@ -43,6 +43,24 @@ python3 build.py preview   # writes ../preview (.html files, for local viewing)
 - After the new site is live and the redirects work, the old redirected `.php` files can be deleted from the server.
 - LocalBusiness, Service, Breadcrumb and FAQ schema on every page.
 
+## Go-live checklist – protecting current Google rankings
+
+On 19 Nov 2026 the old site ranked #1–#6 (non-branded Google search) for: electrical AMC contractor navi mumbai (#1), liasoning work MSEDCL navi mumbai (#1), transformer installation maintenance navi mumbai (#1), substation installation navi mumbai (#2), earthing system installation navi mumbai (#3), boom lift rental navi mumbai (#5), high mast lighting installation navi mumbai (#6, via the street light page).
+
+What the new site keeps for those pages: the **same URL**, the **same title tag and H1** (checked word for word against the live site), equal or more body text, and the same internal links from every page. Changes that should help: each page now has a self-referencing canonical (the old `header.php` pointed every page's canonical at the homepage), structured data, and the sitemap lists every page.
+
+Before upload
+1. In Search Console → Performance → Pages, note every URL with clicks or impressions. Any URL redirected in `.htaccess` that gets real traffic should be checked before going live.
+2. Take a full backup of `public_html` in Hostinger (so the old site can be restored in minutes).
+3. Record today's positions for the keywords above.
+
+After upload
+4. Open each ranking page and a few redirected old URLs (e.g. `/amc-electrical.php`, `/earthing-pit-installation-in-thane.php`) and confirm they land correctly; check a missing URL shows the 404 page.
+5. Search Console: submit `sitemap.xml`; use URL Inspection → Request indexing for the homepage and the seven ranking pages.
+6. Re-check the keyword positions weekly for 4 weeks. Small movement in the first 1–3 weeks is normal while Google re-crawls; a drop of several places that lasts beyond that needs looking at.
+7. Leave the old redirected `.php` files on the server for now; delete them after a few weeks once Search Console shows the redirects being followed.
+8. Fix the Google Business Profile website link (it pointed to a dead .in domain) so it points to https://safelineelectricals.com/.
+
 ## To do (needs input)
 
 - [ ] Real project photos + scope → Projects / case studies page

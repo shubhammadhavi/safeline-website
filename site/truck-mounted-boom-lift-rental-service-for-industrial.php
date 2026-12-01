@@ -311,7 +311,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 
 <section class="band"><div class="wrap sv-main">
  <article>
-  <h2>Truck mounted boom lift rental in Navi Mumbai</h2><p>For street light, high mast and overhead line work, factory maintenance and other jobs at height, hire our truck-mounted boom lift with its operating crew.</p><h2>Specifications</h2><table class="spec"><tr><th scope="row">Height</th><td>13 m</td></tr><tr><th scope="row">Type</th><td>Truck-mounted boom lift</td></tr><tr><th scope="row">Power</th><td>Diesel</td></tr><tr><th scope="row">Usage</th><td>Industrial</td></tr><tr><th scope="row">Service area</th><td>Navi Mumbai, Thane, Raigad</td></tr><tr><th scope="row">Rate</th><td>From ₹10,000 per day for an 8-hour shift</td></tr></table>
+  <h2>Truck Mounted Boom Lift Rental Navi Mumbai</h2><p>For street light, high mast and overhead line work, factory maintenance and other jobs at height, hire our truck-mounted boom lift with its operating crew.</p><h2>Specifications</h2><table class="spec"><tr><th scope="row">Height</th><td>13 m</td></tr><tr><th scope="row">Type</th><td>Truck-mounted boom lift</td></tr><tr><th scope="row">Power</th><td>Diesel</td></tr><tr><th scope="row">Usage</th><td>Industrial</td></tr><tr><th scope="row">Service area</th><td>Navi Mumbai, Thane, Raigad</td></tr><tr><th scope="row">Rate</th><td>From ₹10,000 per day for an 8-hour shift</td></tr></table>
   <h2>Areas we serve – Navi Mumbai, Thane & Raigad</h2>
   <p>We work from our office in MIDC Taloja, Navi Mumbai, and take up this work across:</p>
   <ul class="areas">

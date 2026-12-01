@@ -3,13 +3,13 @@ LOC = "Navi Mumbai, Thane & Raigad"
 
 S = [
 dict(slug="amc-electrical-contractors-navi-mumbai", name="Electrical AMC", icon="wrench", group="Maintenance & approvals",
- title=f"Electrical AMC Contractors in {LOC} | Safeline Electricals",
- meta=f"Electrical annual maintenance contracts (AMC) in {LOC} – preventive and breakdown maintenance for industrial installations, including 22 kV indoor and outdoor substations.",
- h1=f"Electrical AMC Contractors in {LOC}",
+ title=f"Electrical Contractor Company in {LOC} | AMC Electrical Contractors",
+ meta=f"Top electrical contractor company providing AMC electrical services in {LOC} – annual maintenance contracts, preventive and breakdown maintenance for industrial installations, including 22 kV indoor and outdoor substations.",
+ h1=f"AMC Electrical Contractors in {LOC}",
  intro="Annual maintenance contracts for industrial and commercial electrical installations – planned preventive maintenance and breakdown attendance, including 22 kV indoor and outdoor substations.",
  glance=["Preventive & breakdown maintenance","22 kV indoor/outdoor substations","Transformers, HT/LT panels, cabling, earthing","Govt. licensed A-Class contractor"],
  sections=[
-  ("Electrical AMC in Navi Mumbai", "<p>An electrical AMC keeps your plant's power system inspected and maintained on a fixed schedule, with a contractor on call when something fails. Safeline Electricals provides AMC for factories, warehouses and commercial premises across Navi Mumbai, Thane and Raigad.</p>"),
+  ("AMC Electrical Services Navi Mumbai", "<p>An electrical AMC keeps your plant's power system inspected and maintained on a fixed schedule, with a contractor on call when something fails. Safeline Electricals provides AMC for factories, warehouses and commercial premises across Navi Mumbai, Thane and Raigad.</p>"),
   ("What the AMC covers", "<ul><li>Preventive maintenance of 22 kV indoor and outdoor substations</li><li>Transformer maintenance</li><li>HT and LT panel maintenance</li><li>HT/LT cable and termination checks</li><li>Earthing system maintenance</li><li>Breakdown maintenance and attendance</li></ul><p>The exact scope and visit frequency are agreed per site after a survey.</p>"),
  ],
  faq=[("Does your electrical AMC cover substations?","Yes. Our AMC covers preventive and breakdown maintenance of 22 kV indoor and outdoor substations along with the rest of the installation."),
@@ -22,7 +22,7 @@ dict(slug="electrical-substation-installation-navi-mumbai", name="Substation Wor
  intro="Supply, erection, testing and commissioning of outdoor and indoor substation equipment for industrial, commercial and government sites.",
  glance=["22 kV distribution transformers","ACB/VCB panels, HT/LT breakers","Lightning arresters, CT-PT, DP structures","Protection & control systems"],
  sections=[
-  ("Substation work in Navi Mumbai", "<p>A substation steps voltage up or down, switches circuits and protects the distribution network using breakers and fuses. We design substations so that sections can be isolated for repairs and load can be shed when needed.</p>"),
+  ("Substation Work", "<p>A substation steps voltage up or down, switches circuits and protects the distribution network using breakers and fuses. We design substations so that sections can be isolated for repairs and load can be shed when needed.</p>"),
   ("Equipment we supply and install", "<ul><li>22 kV distribution transformers</li><li>HT/LT circuit breakers – ACB and VCB panels</li><li>Switchgear</li><li>Lightning arresters</li><li>HT power cables</li><li>DP structures</li><li>CT-PT units</li><li>Protection and control systems</li></ul>"),
   ("Scope", "<p>Supply, erection, testing and commissioning – plus the MSEDCL approvals and electrical inspector clearances needed before charging, through our <a href=\"{u:liasoning-work-MSEDCL-PWD-navi-mumbai}\">liaisoning service</a>.</p>"),
  ],
@@ -93,8 +93,8 @@ dict(slug="earthing-system-installation-navi-mumbai", name="Earthing System", ic
  intro="Installation, maintenance and repair of earthing systems for industrial, commercial and residential sites, chosen to suit your soil conditions and load.",
  glance=["Plate, pipe & rod earthing","Strip earthing","Chemical earthing","Maintenance & repairs"],
  sections=[
-  ("Earthing system services in Navi Mumbai", "<p>A correctly designed earthing system protects people and equipment and keeps your installation compliant with electrical safety standards.</p>"),
-  ("Types of earthing systems we provide", "<table class=\"spec\"><tr><th>Plate earthing</th><td>Earth plate buried in the ground</td></tr><tr><th>Pipe earthing</th><td>Galvanised or copper pipes, suited to high soil resistivity</td></tr><tr><th>Rod earthing</th><td>Suited to low soil resistivity</td></tr><tr><th>Strip earthing</th><td>Horizontal strips for industrial and commercial sites</td></tr><tr><th>Chemical earthing</th><td>Chemical compound electrodes</td></tr><tr><th>Water pipe / earth electrode</th><td>As per site conditions</td></tr></table>"),
+  ("Earthing System Services", "<p>A correctly designed earthing system protects people and equipment and keeps your installation compliant with electrical safety standards.</p>"),
+  ("Types of Earthing Systems We Provide", "<table class=\"spec\"><tr><th>Plate earthing</th><td>Earth plate buried in the ground</td></tr><tr><th>Pipe earthing</th><td>Galvanised or copper pipes, suited to high soil resistivity</td></tr><tr><th>Rod earthing</th><td>Suited to low soil resistivity</td></tr><tr><th>Strip earthing</th><td>Horizontal strips for industrial and commercial sites</td></tr><tr><th>Chemical earthing</th><td>Chemical compound electrodes</td></tr><tr><th>Water pipe / earth electrode</th><td>As per site conditions</td></tr></table>"),
  ],
  faq=[("Which type of earthing do I need?","It depends on soil resistivity and the installation. Pipe earthing suits high soil resistivity; rod earthing suits low soil resistivity. We recommend the type after a site visit."),
       ("Do you maintain existing earthing?","Yes. We install, maintain and repair earthing systems.")]),
@@ -143,7 +143,7 @@ dict(slug="truck-mounted-boom-lift-rental-service-for-industrial", name="Boom Li
  intro="A 13 m diesel truck-mounted boom lift for industrial work at height, run by experienced staff – available across Navi Mumbai, Thane and Raigad.",
  glance=["Working height 13 m","Diesel, truck mounted","From ₹10,000 / day (8 hrs)","Experienced operating staff"],
  sections=[
-  ("Truck mounted boom lift rental in Navi Mumbai", "<p>For street light, high mast and overhead line work, factory maintenance and other jobs at height, hire our truck-mounted boom lift with its operating crew.</p>"),
+  ("Truck Mounted Boom Lift Rental Navi Mumbai", "<p>For street light, high mast and overhead line work, factory maintenance and other jobs at height, hire our truck-mounted boom lift with its operating crew.</p>"),
   ("Specifications", "<table class=\"spec\"><tr><th>Height</th><td>13 m</td></tr><tr><th>Type</th><td>Truck-mounted boom lift</td></tr><tr><th>Power</th><td>Diesel</td></tr><tr><th>Usage</th><td>Industrial</td></tr><tr><th>Service area</th><td>Navi Mumbai, Thane, Raigad</td></tr><tr><th>Rate</th><td>From ₹10,000 per day for an 8-hour shift</td></tr></table>"),
  ],
  faq=[("How much does the boom lift cost to hire?","Rental starts at ₹10,000 per day for an 8-hour shift. Call or WhatsApp us with the date and site to confirm availability."),
