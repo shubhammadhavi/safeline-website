@@ -10,7 +10,9 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
 <meta property="og:title" content="Liaisoning Services with MSEDCL &amp; PWD in Navi Mumbai, Thane &amp; Raigad | Electrical Inspector Approvals"><meta property="og:description" content="Liaisoning with MSEDCL and PWD for power sanction up to 5000 KVA, electrical inspector approvals and transformer charging in Navi Mumbai, Thane &amp; Raigad.">
-<meta property="og:url" content="https://safelineelectricals.com/liasoning-work-MSEDCL-PWD-navi-mumbai.php"><meta property="og:image" content="https://safelineelectricals.com/img/logo-header.png">
+<meta property="og:url" content="https://safelineelectricals.com/liasoning-work-MSEDCL-PWD-navi-mumbai.php"><meta property="og:image" content="https://safelineelectricals.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PLWTPGRV');</script>
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,6 +180,20 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 .mbar a.q{background:var(--red);color:#fff}
 @media(max-width:860px){.mbar{display:grid}}
 
+.dir .mono{color:#fff}
+footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
+@media(max-width:960px){footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){footer .wrap:first-child{grid-template-columns:minmax(0,1fr)}}
+.note a{color:var(--acc)}
+.prose{max-width:760px}.prose h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.prose ul{padding-left:20px}.prose li{margin:6px 0}.prose a{color:var(--acc)}
+.prose table{margin:12px 0 18px}.meta{color:var(--mute);font-size:15px;margin:0}
+.src{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);font-size:15px}.src li{overflow-wrap:anywhere}
+.ctabox{margin-top:2em;background:var(--gl);border-radius:10px;padding:22px 24px}.ctabox h2{margin-top:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+.card2{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card)}.card2 h2,.card2 h3{margin-top:0}
+.plist{columns:2;column-gap:32px;padding-left:20px}.plist li{break-inside:avoid;margin:6px 0}@media(max-width:600px){.plist{columns:1}}
+.plist a{color:var(--acc)}
 .dd{position:relative}
 .ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
 .ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
@@ -276,9 +292,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <header><div class="wrap">
  <a class="logo" href="/" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
- <nav id="nav">
-  <div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services<svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ddp" id="ddp" hidden><div class="ddg"><div><p class="ddh">Substations &amp; HT</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div><div><p class="ddh">LT &amp; building services</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li></ul></div><div><p class="ddh">Maintenance &amp; approvals</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul></div><div><p class="ddh">Lighting &amp; equipment</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul></div></div><a class="ddall" href="services.php">View all services →</a></div></div><a href="/#process">How we work</a><a href="/#clients">Clients</a><a href="load-calculator.php">Load calculator</a><a href="/#about">About</a><a href="#contact">Contact</a>
- </nav>
+ <nav id="nav"><div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services<svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ddp" id="ddp" hidden><div class="ddg"><div><p class="ddh">Substations &amp; HT</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div><div><p class="ddh">LT &amp; building services</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li></ul></div><div><p class="ddh">Maintenance &amp; approvals</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul></div><div><p class="ddh">Lighting &amp; equipment</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul></div></div><a class="ddall" href="services.php">View all services →</a></div></div><a href="profile.php">About</a><a href="clients.php">Clients</a><a href="blog.php">Guides</a><a href="load-calculator.php">Load calculator</a><a href="contact.php">Contact</a></nav>
  <a class="btn btn-red hq" href="#contact" data-svc="">Request a quote</a>
 </div></header>
 <main id="top">
@@ -359,10 +373,10 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
     <label for="s">Service <i>*</i><select id="s" aria-required="true" name="service"><option value="">Select a service</option><option>Electrical AMC</option><option>Substation Work</option><option>Liaisoning – MSEDCL &amp; PWD</option><option>MSEDCL Load Sanction</option><option>Electrical Inspector Approval</option><option>Transformer Installation</option><option>Earthing System</option><option>L.T. Panels</option><option>Cable Tray</option><option>Street Light Poles</option><option>Boom Lift Rental</option><option>High Mast Lighting</option><option>HT / LT Cable up to 33 kV</option><option>22/11 kV RMU</option><option>HT Joint Kit</option><option>Kiosk (HT Metering Unit)</option><option>DG Sets</option><option>Overhead Line Works up to 33 kV</option><option>Company profile / vendor registration documents</option><option>Other</option></select></label>
     <label for="l">Site location<input id="l" name="site" placeholder="e.g. Taloja MIDC"></label>
    </div>
-   <div class="row"><label for="k">Approx. load (kVA)<input id="k" name="load" inputmode="decimal" placeholder="If known"></label><label for="t">Needed by<select id="t" name="timeline"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div><label for="h">How did you hear about us?<select id="h" name="source"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>Other</option></select></label><label for="m">Requirement<textarea id="m" name="message" placeholder="Scope, load (KVA), drawings or BOQ available, timeline"></textarea></label>
+   <div class="row"><label for="k">Approx. load (kVA)<input id="k" name="load" inputmode="decimal" placeholder="If known"></label><label for="t">Needed by<select id="t" name="timeline"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div><label for="h">How did you hear about us?<select id="h" name="source"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label><label for="m">Requirement<textarea id="m" name="message" placeholder="Scope, load (KVA), drawings or BOQ available, timeline"></textarea></label>
    <p class="err" id="err" role="alert"></p>
    <button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
-   <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.</p>
+   <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy.php">privacy policy</a>.</p>
   </div>
   <div class="done" id="done" aria-live="polite">
    <h3>Thank you – we've received your enquiry.</h3>
@@ -380,12 +394,12 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
   <p><b style="color:#fff">Safeline Electricals</b><br>A-Class Government licensed electrical contractor, Navi Mumbai. Est. 1997.</p>
  </div>
  <div><h3><a href="services.php" style="color:#fff">Services</a></h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div>
- <div><h3>Contact</h3><ul>
+ <div><h3>Company</h3><ul><li><a href="profile.php">About us</a></li><li><a href="clients.php">Our clients</a></li><li><a href="statuary.php">Statutory details</a></li><li><a href="tools.php">Tools &amp; plant</a></li><li><a href="product.php">Products we supply</a></li><li><a href="blog.php">Guides</a></li><li><a href="load-calculator.php">Load calculator</a></li><li><a href="careers.php">Careers</a></li><li><a href="privacy-policy.php">Privacy policy</a></li></ul></div><div><h3>Contact</h3><ul>
   <li><a href="tel:+919372156520">+91 93721 56520</a></li>
   <li><a href="tel:+918104861607">+91 81048 61607</a></li>
   <li><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></li>
   <li>MIDC Taloja, Navi Mumbai 410208</li>
-  <li><a href="load-calculator.php">Load &amp; transformer calculator</a></li><li><a href="careers.php">Careers</a></li>
+  
  </ul></div>
 </div>
 <div class="wrap copy">© <span id="yr">2026</span> Safeline Electricals. All rights reserved.</div>
@@ -408,6 +422,9 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
+const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(x){}};window.sfTrack=track;
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');else if(h.startsWith('mailto:'))track('contact_email');});
 const ddb=$('ddb'),ddp=$('ddp');
 if(ddb){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
  ddb.addEventListener('click',()=>setDD(ddp.hidden));
@@ -431,7 +448,7 @@ if($('f')){$('f').addEventListener('submit',ev=>{
  const sent=DEPLOY?fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
  const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
- sent.then(res=>{btn.disabled=false;btn.textContent=bt;const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
+ sent.then(res=>{btn.disabled=false;btn.textContent=bt;track('generate_lead',{service:d.service});const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
   if(!(res&&res.ok)){h.textContent='We could not email your enquiry';pp.textContent='Please send it to us on WhatsApp below (your details are filled in), or call us directly.';}$('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();});
 });
 $('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}

@@ -1,0 +1,175 @@
+# Content for the company pages, guides, privacy policy and 404.
+# Pages keep the old site's URLs (profile.php, contact.php, ...) so links and rankings carry over.
+
+# ---------------------------------------------------------------- settings
+# Google Tag Manager container already used on the live site. Set to "" to turn tracking off.
+GTM_ID = "GTM-PLWTPGRV"
+# Google Search Console HTML-tag verification code (the content="..." value). Leave "" if verified another way.
+GSC_VERIFY = ""
+
+UPDATED = "1 December 2026"
+
+# ---------------------------------------------------------------- clients
+GOV = [("Indian Oil Corporation Ltd.", "Taloja, Vashi, Turbhe, Wadala"), ("MIDC", "Ambarnath & Alibaug divisions"),
+       ("Steel Authority of India Ltd.", "Kalamboli"), ("Central Warehousing Corporation", "Dronagiri, Kalamboli"),
+       ("Maharashtra State Warehousing Corporation", "Taloja"), ("Indian Institute of Geomagnetism", "Navi Mumbai, Alibaug"),
+       ("Police Headquarters", "Kalamboli")]
+PVT = [("Asian Paints", ""), ("Exide Industries", ""), ("Deepak Fertilizers & Petrochemicals", ""), ("Lubrizol India", ""),
+       ("Hikal", ""), ("Rohm and Haas India", ""), ("Bombay Breweries", ""), ("Tatsuno India", ""), ("Namco Industries", "Khopoli"),
+       ("Omiya India", ""), ("Technova Imaging Systems", ""), ("Bhushan Steel", ""), ("Powerika", ""), ("M J Biopharmaceuticals", "")]
+
+# ---------------------------------------------------------------- tools & plant (from the old tools.png)
+TOOLS = [("Air compressor", 1, "No"), ("Allen key sets", 3, "Set"), ("Aluminium ladder", 1, "No"),
+         ("Aluminium tower ladder, 12 m height", 1, "No"), ("Bench vice", 2, "No"), ("Blower", 5, "No"),
+         ("Cable jacks, 5 ton", 1, "Pair"), ("Cable lug crimping tool, up to 400 sq mm", 2, "No"), ("Concrete breaker", 1, "No"),
+         ("Concrete mixer", 1, "No"), ("Conduit die set", 2, "Set"), ("Continuity tester", 5, "No"), ("Earth tester", 3, "No"),
+         ("File set", 3, "No"), ("Gas cutting set", 2, "Set"), ("Grinder machine", 1, "No"), ("Hammers / mallets / chisels", 10, "No"),
+         ("Electric hand drill machine", 5, "No"), ("Megger (insulation tester)", 5, "No"), ("Multimeter", 7, "No"),
+         ("Pipe vice", 2, "No"), ("Pipe wrenches", 5, "No"), ("Safety equipment – PPE (as per requirement)", 2, "Set"),
+         ("Single-phase welding machine", 2, "No"), ("Soldering irons", 2, "No"), ("Spirit level", 2, "No"),
+         ("Tong tester (clamp meter)", 10, "No"), ("Tool set (spanners & screwdrivers)", 6, "Set"),
+         ("Two-phase welding machine", 3, "No"), ("Vibrator", 1, "No"), ("Water pump", 1, "No")]
+
+# ---------------------------------------------------------------- products (from the old product.php)
+PRODUCTS = [
+ ("Lighting", [("Street light fixtures", "street-light-pole-light-installation-navi-mumbai"), ("High bay light fittings", None),
+               ("Flameproof (FLP) light fittings", None), ("Flameproof weatherproof LED well-glass fittings", None),
+               ("High mast lighting", "high-mast-lighting")]),
+ ("HT switchgear & protection", [("22/11 kV RMU (ring main unit)", "22-11-kv-rmu"), ("Kiosk – HT metering unit", "kiosk"),
+               ("HT joint & termination kits", "ht-joint-kit"), ("DO fuses", None), ("Lightning arresters", None),
+               ("GOD – gang operated disconnector", None)]),
+ ("Power distribution", [("Transformers", "transformer-installation-navi-mumbai"), ("L.T. panels", "lt-panels-supplying-navi-mumbai"),
+               ("DG sets", "dg-set"), ("HT / LT cable up to 33 kV", "ht-lt-cable-upto-33kv"),
+               ("Cable trays", "cable-tray-laying-installation-in-navi-mumbai")]),
+ ("Poles, structures & earthing", [("Street light poles", "street-light-pole-light-installation-navi-mumbai"), ("RSJ poles", "overhead-line-works"),
+               ("Chemical earthing", "earthing-system-installation-navi-mumbai")]),
+]
+
+# ---------------------------------------------------------------- guides
+# Each guide: slug, title, meta, h1, intro, date, minutes, sections [(h2, html)], sources [(title, url)]
+GUIDES = [
+dict(slug="guide-msedcl-new-connection-load-sanction",
+ title="MSEDCL New Connection & Load Sanction: Step-by-Step Guide for Industries | Safeline Electricals",
+ meta="How an industrial unit in Maharashtra gets a new MSEDCL connection or more sanctioned load: estimating load, HT vs LT, applying online, documents, infrastructure, inspection and charging.",
+ h1="MSEDCL new connection and load sanction: a step-by-step guide for industries",
+ short="What happens between deciding you need power and the meter being charged.",
+ intro="Setting up a new unit, or adding machines to an existing one? This guide walks through how an industrial new connection or load enhancement with MSEDCL usually works, and what you can prepare to avoid delays.",
+ minutes=6,
+ sections=[
+  ("Key terms", """<ul>
+<li><b>Contract demand</b> – MSEDCL's Conditions of Supply define it as the demand in kW or kVA mutually agreed between MSEDCL and the consumer in the agreement. It is the figure your connection is sanctioned for.</li>
+<li><b>Sanctioned load</b> – the connected load MSEDCL has approved for your premises.</li>
+<li><b>LT and HT</b> – low-tension supply (230/415 V) versus high-tension supply at 11 kV, 22 kV or 33 kV. Which one you get depends mainly on your contract demand – see <a href="{u:guide-ht-vs-lt-connection}">HT or LT connection: which one do you need?</a></li>
+</ul>"""),
+  ("Step 1: Estimate your load", """<p>List every machine, motor, compressor, lighting circuit and AC unit you will run, with its rating. Add a realistic allowance for how much runs at the same time and for growth over the next few years. Asking for far more than you need raises fixed charges; asking for too little means applying again later.</p>
+<p>Our <a href="load-calculator{x}">load and transformer size calculator</a> gives a first estimate in kVA that you can take into the application.</p>"""),
+  ("Step 2: Confirm the supply voltage", """<p>Your contract demand decides whether supply is given at LT or at 11, 22 or 33 kV. An HT connection also means your premises need a substation – a transformer, HT metering, switchgear and earthing – so the voltage decision shapes the cost and timeline of the whole project.</p>"""),
+  ("Step 3: Apply online", """<p>MSEDCL accepts new connection applications online through its consumer web self-service portal, where you can also track the status of the request. Keep the application number for follow-ups.</p>"""),
+  ("Step 4: Keep the documents ready", """<p>MSEDCL has simplified the documents for industrial applicants. Its 2019 instruction to field officers reduced the uploads for industrial power supply to two: <b>proof of ownership</b> of the premises and the <b>industrial registration / DIC certificate</b>.</p>
+<p>Document lists change from time to time, so check the current list on the portal when you apply. It also helps to keep the site plan, single-line diagram and electrical drawings ready – they are needed later for approvals.</p>"""),
+  ("Step 5: Infrastructure and estimate", """<p>MSEDCL checks technical feasibility – which feeder and substation can supply you – and decides what network work is needed. Its revised guidelines for new connections (2025) also set standards for this work; for example, 11/22/33 kV cables of 300 sq mm, with 95 sq mm cable allowed from the ring main unit or isolator to the distribution transformer.</p>
+<p>Inside your premises, the transformer, HT metering kiosk, RMU, cabling and earthing are installed by a licensed electrical contractor.</p>"""),
+  ("Step 6: Inspection, testing and charging", """<p>Before supply is released, the installation is tested and the work completion report and test certificates are submitted. HT installations need approval from the PWD Electrical Inspector. After approvals, the meter is installed and the transformer is charged.</p>"""),
+  ("How long does it take?", """<p>MERC's Standards of Performance regulations set time limits for releasing connections, but the real timeline depends mostly on how quickly the network work, your internal installation and the approvals are completed. Starting the electrical work and the paperwork together saves the most time.</p>"""),
+  ("How Safeline Electricals can help", """<p>We handle <a href="{u:msedcl-load-sanction-navi-mumbai}">MSEDCL new connections and load sanction</a> for HT and LT consumers up to 5000 KVA, build the <a href="{u:electrical-substation-installation-navi-mumbai}">substation</a>, and obtain the <a href="{u:electrical-inspector-approval-navi-mumbai}">Electrical Inspector approval</a> – from estimate to transformer charging.</p>"""),
+ ],
+ sources=[("MSEDCL Conditions of Supply (definition of contract demand)", "https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf"),
+          ("MSEDCL Commercial Circular 187 – online new connection through the WSS portal", "https://www.mahadiscom.in/consumer/wp-content/uploads/2018/03/Comm_Cir_187.pdf"),
+          ("MSEDCL letter (Jan 2019) – documents for industrial power supply reduced to two", "https://www.mahadiscom.in/consumer/wp-content/uploads/2019/01/2019.01.15_1396_Online-NSC-Industrial_All-Field-Officers-Leter.pdf"),
+          ("MSEDCL supplementary revised guidelines for new connection (2025)", "https://www.mahadiscom.in/wp-content/uploads/2026/07/Circular_Supplementary_Revised-Guidelines-for-New-Conection_14792_13052025.pdf")]),
+
+dict(slug="guide-ht-vs-lt-connection",
+ title="HT or LT Connection: Which One Does Your Plant Need? | Safeline Electricals",
+ meta="LT vs HT electricity connection in Maharashtra: supply voltages, MSEDCL contract demand limits for 11, 22 and 33 kV, what an HT connection needs on site, and how tariffs differ.",
+ h1="HT or LT connection: which one does your plant need?",
+ short="How contract demand decides between LT and 11, 22 or 33 kV supply.",
+ intro="The supply voltage you get is mostly decided by how much power you need. This guide explains the difference between LT and HT supply, the limits MSEDCL uses, and what an HT connection means for your site.",
+ minutes=5,
+ sections=[
+  ("LT and HT in plain words", """<p><b>LT (low tension)</b> supply is the 230 V single-phase / 415 V three-phase supply most shops, offices and small units use. The meter and your main switch are fed straight from MSEDCL's distribution transformer.</p>
+<p><b>HT (high tension)</b> supply is three-phase at <b>11 kV, 22 kV or 33 kV</b>. You take power at high voltage and step it down in your own substation. Supply at 66 kV and above is called EHV/EHT.</p>"""),
+  ("What decides the voltage: contract demand", """<p>MSEDCL fixes the supply voltage from your contract demand in kVA. The limits it published from MERC's Standards of Performance Regulations, 2014 were:</p>
+<table class="spec"><thead><tr><th>Supply voltage</th><th>Contract demand</th></tr></thead>
+<tr><td>11 kV</td><td>Above 187 kVA, up to 3,000 kVA</td></tr>
+<tr><td>22 kV</td><td>Above 3,000 kVA, up to 7,500 kVA</td></tr>
+<tr><td>33 kV</td><td>Above 7,500 kVA, up to 10,000 kVA</td></tr>
+<tr><td>EHV (66 kV and above)</td><td>Above the 22 kV / 33 kV limits</td></tr></table>
+<p>Loads below the 11 kV threshold are normally supplied at LT. Limits are revised from time to time, so the voltage is confirmed when MSEDCL assesses your application.</p>
+<p><b>Local note:</b> in some MSEDCL circles – including Thane, Kalyan, Vasai, Palghar and Pen – the network is 22 kV rather than 33 kV, which affects how larger loads are supplied in these areas.</p>"""),
+  ("What an HT connection needs on your site", """<ul>
+<li>A <a href="{u:electrical-substation-installation-navi-mumbai}">substation</a> with a <a href="{u:transformer-installation-navi-mumbai}">transformer</a> sized for your load</li>
+<li><a href="{u:kiosk}">HT metering kiosk</a> and switchgear such as an <a href="{u:22-11-kv-rmu}">RMU</a> or VCB panel</li>
+<li><a href="{u:ht-lt-cable-upto-33kv}">HT cabling</a> with proper <a href="{u:ht-joint-kit}">joints and terminations</a></li>
+<li>A tested <a href="{u:earthing-system-installation-navi-mumbai}">earthing system</a></li>
+<li>Electrical Inspector approval before charging, and regular <a href="{u:amc-electrical-contractors-navi-mumbai}">maintenance</a> afterwards</li></ul>"""),
+  ("How the cost differs", """<p>HT consumers pay a demand charge per kVA of contract demand plus energy charges, and MERC sets separate tariffs for supply at 11/22 kV, 33 kV and EHV. Higher-voltage supply also has lower losses – MSEDCL's 2018-19 open-access schedule, for example, applied wheeling losses of 6% at 33 kV and 9% at 11 kV, against 12% at LT.</p>
+<p>The trade-off: an HT connection needs a larger up-front investment in the substation and its upkeep. For loads close to the threshold, compare the total cost over several years, not just the tariff.</p>"""),
+  ("Not sure where your plant falls?", """<p>Start with our <a href="load-calculator{x}">load calculator</a>, then <a href="#contact">send us the estimate</a>. Our engineer will confirm the likely supply voltage and what your site will need.</p>"""),
+ ],
+ sources=[("MSEDCL guidelines – contract demand limits by voltage (MERC SoP Regulations, 2014)", "https://www.mahadiscom.in/consumer/wp-content/uploads/2019/09/Guidelines-Non-SoP.pdf"),
+          ("MSEDCL Commercial Circular 311 – 22 kV network circles and wheeling losses", "https://www.mahadiscom.in/consumer/wp-content/uploads/2018/10/Comm_Cir_311.pdf"),
+          ("MERC press release – voltage-based HT tariffs", "https://merc.gov.in/wp-content/uploads/2022/07/Press-Release-MSEDCL-Tariff-Order-English-03112016.pdf")]),
+
+dict(slug="guide-earthing-testing",
+ title="Earthing Testing for Factories: Why, When and What to Check | Safeline Electricals",
+ meta="Why earthing systems need regular testing, which rules apply in India (CEA Safety Regulations 2023, IS 3043), what is measured, when to test and the warning signs of a failing earth.",
+ h1="Earthing testing for factories: why, when and what to check",
+ short="What gets measured, how often to test, and warning signs.",
+ intro="An earthing system cannot be checked by looking at it. Pits corrode, joints loosen and soil dries out, so the only way to know your earthing still protects people and equipment is to test it.",
+ minutes=4,
+ sections=[
+  ("Why earthing matters", """<p>Earthing gives fault current a safe, low-resistance path to the ground so that protective devices trip quickly and exposed metal parts do not become live. A poor earth can mean electric shock risk, equipment damage, nuisance tripping and failed audits or insurance inspections.</p>"""),
+  ("Which rules apply", """<p>In India, electrical safety is governed by the <b>Central Electricity Authority (Measures relating to Safety and Electric Supply) Regulations, 2023</b>, which replaced the 2010 regulations. The code of practice for earthing is <b>IS 3043</b>, revised in 2018; BIS has drafted a further revision to align it with the 2023 regulations, adding guidance on measuring touch and step voltages and the continuity resistance of protective conductors.</p>"""),
+  ("What gets tested", """<ul>
+<li><b>Earth electrode resistance</b> of each pit, measured with an earth tester</li>
+<li><b>Continuity</b> of earthing conductors and bonding between equipment and the earth bus</li>
+<li><b>Connections</b> at transformer neutrals, panels, motors and structures – tight, corrosion-free and correctly sized</li>
+<li><b>Touch and step voltages</b> at substations, where required</li></ul>"""),
+  ("When to test", """<ul>
+<li>After a new installation, and after any modification or expansion</li>
+<li>Periodically, as part of your inspection and maintenance schedule – many industrial sites test at least once a year</li>
+<li>In the dry season, when soil is driest and resistance is at its highest, so the reading reflects the worst case</li>
+<li>After a lightning strike, a major fault or flooding</li></ul>"""),
+  ("Warning signs of a failing earth", """<ul>
+<li>Mild shocks from metal enclosures or machine bodies</li>
+<li>Frequent unexplained tripping of earth-leakage devices</li>
+<li>Damaged or missing earth pit covers, corroded strips or loose connections</li>
+<li>Electronic equipment failing more often than expected</li></ul>"""),
+  ("How Safeline Electricals can help", """<p>We install plate, pipe, rod, strip and <a href="{u:earthing-system-installation-navi-mumbai}">chemical earthing</a>, test existing systems with our own earth testers and meggers, and cover earthing under our <a href="{u:amc-electrical-contractors-navi-mumbai}">electrical AMC</a>.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://kseb.in/uploads/Downloadtemsuppy/Central%20Electricity%20Authority%20(Measures%20relating%20to%20Safety%20and%20Electric%20Supply)%20Regulations,%202023-1699594973944568556.pdf"),
+          ("BIS draft revision of IS 3043 (earthing code of practice)", "https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf")]),
+]
+
+# ---------------------------------------------------------------- old URLs -> new pages (301)
+OLD_REDIRECTS = {
+ "chart.php": "profile.php", "certificates.php": "statuary.php", "links.php": "services.php", "index-2.html": "",
+ "amc-electrical-contractors-navi-mumbai-2.php": "amc-electrical-contractors-navi-mumbai.php",
+ "government-licensed-electrical-contractor.php": "statuary.php", "electrical-contractor.php": "",
+ "truck-mounted-boom-lift-rental-service.php": "truck-mounted-boom-lift-rental-service-for-industrial.php",
+ "annual-maintenance-contracts-for-electrical-equipment-installation.php": "amc-electrical-contractors-navi-mumbai.php",
+ "annual-maintenance-contracts-for-electrical-work.php": "amc-electrical-contractors-navi-mumbai.php",
+ "amc-electrical-services.php": "amc-electrical-contractors-navi-mumbai.php",
+ "amc-electrical-installation.php": "amc-electrical-contractors-navi-mumbai.php",
+ "earthing-system-services.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-installation.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-construction.php": "earthing-system-installation-navi-mumbai.php",
+ "chemical-earthing-installation.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-installation-in-navi-mumbai.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-installation-in-thane.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-installation-in-mumbai.php": "earthing-system-installation-navi-mumbai.php",
+ "earthing-pit-installation-in-taloja-panvel-raigad.php": "earthing-system-installation-navi-mumbai.php",
+ "electrical-liasoning-services.php": "liasoning-work-MSEDCL-PWD-navi-mumbai.php",
+ "liasoning-services-with-msedcl-and-pwd.php": "liasoning-work-MSEDCL-PWD-navi-mumbai.php",
+ "power-sanction-from-msedcl.php": "msedcl-load-sanction-navi-mumbai.php",
+ "ht-metering-unit-installation.php": "kiosk.php", "rmu-installation.php": "22-11-kv-rmu.php",
+ "ht-panel-installation.php": "electrical-substation-installation-navi-mumbai.php",
+ "ht-joint-kit-installation.php": "ht-joint-kit.php",
+ "ht-overhead-line-erection.php": "overhead-line-works.php", "ht-overhead-line-installation.php": "overhead-line-works.php",
+ "ht-cable-upto-33kv-installation.php": "ht-lt-cable-upto-33kv.php", "lt-cable-laying-work.php": "ht-lt-cable-upto-33kv.php",
+ "lt-installation-service-in-india.php": "services.php", "electrical-control-panel-installation.php": "lt-panels-supplying-navi-mumbai.php",
+ "high-mast-lighting-contractors.php": "high-mast-lighting.php", "high-mast-lighting-erection-and-maintenance.php": "high-mast-lighting.php",
+ "street-light-pole-installation.php": "street-light-pole-light-installation-navi-mumbai.php",
+ "light-fixture-installation.php": "product.php",
+ "transforer-installation.php": "transformer-installation-navi-mumbai.php", "transforer-supplier.php": "transformer-installation-navi-mumbai.php",
+}
