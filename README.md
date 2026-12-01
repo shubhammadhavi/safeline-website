@@ -21,7 +21,7 @@ python3 build.py preview   # writes ../preview (.html files, for local viewing)
 
 - Service page text, titles, meta descriptions, FAQs → `src/services.py`
 - Homepage layout, styles, contact details → `src/src_index.html`
-- Photos → `src/img/photos/*.webp` (current ones are free Unsplash stock, marked "Representative image" – replace with real project photos)
+- Photos → `src/img/photos/stock/` (licensed Adobe Stock from the Safeline Drive folder; the editorial-use-only file is deliberately not used) and `src/img/photos/*.webp` (free Unsplash stock, marked "Representative image" – replace with real project photos)
 
 ## Deploy
 

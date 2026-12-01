@@ -185,3 +185,11 @@ OLD_REDIRECTS = {
  "light-fixture-installation.php": "product.php",
  "transforer-installation.php": "transformer-installation-navi-mumbai.php", "transforer-supplier.php": "transformer-installation-navi-mumbai.php",
 }
+
+# ---------------------------------------------------------------- photo gallery (licensed Adobe Stock, from the Safeline Drive folder)
+GALLERY = [("transformer-yard","Transformer substation"),("substation-yard","Substation yard"),("switchgear","Switchgear panels"),
+           ("solar-plant","Solar plant"),("engineers-drawings","Engineers reviewing drawings"),("site-survey","Site survey"),
+           ("engineering-team","Engineering team"),("site-team","Site team at work"),("concrete-work","Concrete work"),
+           ("pipeline-welding","Pipeline welding"),("pipeline-welding-2","Welding on site"),("pipeline-laying","Pipeline laying"),
+           ("road-survey","Survey on road works"),("road-works","Road works"),("road-works-2","Road construction"),
+           ("road-works-3","Road surfacing"),("road-works-4","Highway works")]

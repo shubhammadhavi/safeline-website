@@ -12,13 +12,13 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site" if M
 SITE = "https://safelineelectricals.com/"
 HOME = "/" if MODE == "deploy" else "index.html"
 BY = {s["slug"]: s for s in S}
-PHOTO = {"amc-electrical-contractors-navi-mumbai":"panel-testing","electrical-substation-installation-navi-mumbai":"substation",
- "liasoning-work-MSEDCL-PWD-navi-mumbai":"approvals","msedcl-load-sanction-navi-mumbai":"hero-substation","electrical-inspector-approval-navi-mumbai":"approvals",
- "transformer-installation-navi-mumbai":"transformer","earthing-system-installation-navi-mumbai":"site-work","lt-panels-supplying-navi-mumbai":"control-panel",
+PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical-substation-installation-navi-mumbai":"stock/substation-yard",
+ "liasoning-work-MSEDCL-PWD-navi-mumbai":"stock/engineers-drawings","msedcl-load-sanction-navi-mumbai":"stock/transformer-yard","electrical-inspector-approval-navi-mumbai":"stock/site-survey",
+ "transformer-installation-navi-mumbai":"stock/transformer-yard","earthing-system-installation-navi-mumbai":"stock/concrete-work","lt-panels-supplying-navi-mumbai":"stock/switchgear",
  "cable-tray-laying-installation-in-navi-mumbai":"cable-tray","street-light-pole-light-installation-navi-mumbai":"light-pole",
  "truck-mounted-boom-lift-rental-service-for-industrial":"boom-lift","high-mast-lighting":"high-mast","ht-lt-cable-upto-33kv":"electrician",
  "22-11-kv-rmu":"switchgear","ht-joint-kit":"panel-testing","kiosk":"control-panel","dg-set":"dg-set","overhead-line-works":"linemen"}
-GPHOTO = {"Substations & HT":"transformer","LT & building services":"control-panel","Maintenance & approvals":"approvals","Lighting & equipment":"high-mast"}
+GPHOTO = {"Substations & HT":"stock/substation-yard","LT & building services":"stock/switchgear","Maintenance & approvals":"stock/engineers-drawings","Lighting & equipment":"high-mast"}
 src = open(os.path.join(os.path.dirname(__file__), "src_index.html"), encoding="utf-8").read()
 
 def u(slug): return slug + EXT
@@ -31,6 +31,10 @@ esc = html.escape
 STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
 STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
 STYLE += """
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
 .dir .mono{color:#fff}
 footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
@@ -363,7 +367,7 @@ def home_page():
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), CONTACT)
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
-    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/hero-substation.webp" alt="Outdoor electrical substation with transformers and overhead structure" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
+    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/stock/transformer-yard.webp" alt="High-voltage transformer at an outdoor substation" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
     canon = SITE
     title = PG.HOME_TITLE
     meta = PG.HOME_META
@@ -437,6 +441,7 @@ row('Motor',4,7.5,'kW');row('Lighting',1,5,'kW');
 </script>"""
 CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
  <article>
+  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Site team working on a structure" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Representative image</figcaption></figure>
   <h2>Work on industrial electrical projects</h2>
   <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
   <h2>Who we look for</h2>
@@ -473,7 +478,10 @@ def about_body():
   <h3>Registrations</h3>{reg_table()}
   <p style="margin-top:14px"><a class="btn btn-line" style="color:var(--acc)" href="statuary{EXT}">Statutory details</a> <a class="btn btn-line" style="color:var(--acc)" href="tools{EXT}">Tools &amp; plant</a></p>
   <p style="margin-top:8px"><a class="btn btn-red" href="#contact" data-svc="Company profile / vendor registration documents">Request company profile</a></p>
- </div></div>""")
+ </div></div>""") + band(gallery_html(), soft=True)
+def gallery_html():
+    items = "".join(f'<li><figure><img src="img/photos/stock/{f}.webp" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>' for f, c in PG.GALLERY)
+    return f'<h2>Electrical, mechanical and civil work</h2><p class="meta">Representative images</p><ul class="gal">{items}</ul>'
 def contact_body():
     return band(f"""<div class="g3">
  <div class="card2"><h2 style="font-size:20px">Call us</h2><p><a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></p></div>

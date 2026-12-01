@@ -182,6 +182,10 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 .mbar a.q{background:var(--red);color:#fff}
 @media(max-width:860px){.mbar{display:grid}}
 
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
 .dir .mono{color:#fff}
 footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
@@ -309,7 +313,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for MSEDCL Load Sanction. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
  </div>
- <div class="glance"><img src="img/photos/hero-substation.webp" alt="Representative photo – msedcl load sanction" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>New HT &amp; LT connections</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Load enhancement</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Up to 5000 KVA maximum demand</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Through to transformer charging</span></li></ul></div></div>
+ <div class="glance"><img src="img/photos/stock/transformer-yard.webp" alt="Representative photo – msedcl load sanction" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>New HT &amp; LT connections</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Load enhancement</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Up to 5000 KVA maximum demand</span></li><li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg><span>Through to transformer charging</span></li></ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
