@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane &amp; Raigad</title>
+<meta name="description" content="Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC.">
+<link rel="canonical" href="https://safelineelectricals.com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
+<meta property="og:title" content="Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane &amp; Raigad"><meta property="og:description" content="Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC.">
+<meta property="og:url" content="https://safelineelectricals.com/"><meta property="og:image" content="https://safelineelectricals.com/img/logo-header.png">
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://safelineelectricals.com/#business", "name": "Safeline Electricals", "url": "https://safelineelectricals.com/", "logo": "https://safelineelectricals.com/img/logo-header.png", "image": "https://safelineelectricals.com/img/logo-header.png", "telephone": "+91-9372156520", "email": "safelineelectricals@gmail.com", "foundingDate": "1997-02", "founder": {"@type": "Person", "name": "Harish Madavi"}, "address": {"@type": "PostalAddress", "streetAddress": "Plot No. ISP-10, Above Hotel Jaimatadi, Opp. Aditya Birla Company, MIDC Taloja Industrial Area", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 19.0558691, "longitude": 73.1055177}, "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We work mainly in Navi Mumbai, Thane, Raigad and Mumbai. Projects in other states are taken up depending on scope."}}, {"@type": "Question", "name": "Are you a licensed electrical contractor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We hold Government electrical contractor licence MC-11434 (A-Class) and PWD Class “A” registration."}}, {"@type": "Question", "name": "Can you get MSEDCL load sanction for our plant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle MSEDCL and PWD liaisoning for new connections and load enhancement up to 5000 KVA."}}, {"@type": "Question", "name": "Do you offer annual maintenance contracts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our electrical AMC covers preventive and breakdown maintenance, including 22 kV indoor and outdoor substations."}}, {"@type": "Question", "name": "Can you share documents for vendor registration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Request our company profile through the form and we will send the licence, registration and statutory details."}}]}]}</script>
+<style>
+/* VOICE: plain, factual, engineering-firm serious; built for procurement & plant engineers.
+   IDEA: a contractor's prequalification file – licence, scope, clients, contact – laid out clearly.
+   PICTURE: a drawn outdoor substation (transformer, H-pole, lines) on the brand's deep green.
+   COLOUR and TYPE: logo green #14330a as the dominant field, white, logo red only for actions; Archivo + Inter.
+   LAYOUT: white header with logo → green hero with enquiry buttons → credentials strip → services → process → clients → about → form → footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1511);--soft:light-dark(#f3f6f2,#151d17);--ink:light-dark(#18201a,#e8ede8);--mute:light-dark(#55605a,#a7b2aa);
+--line:light-dark(#dfe5df,#26322a);--g:#173d1e;--g2:#0f2a14;--gl:light-dark(#e6efe4,#1b2a1e);--red:#d93a2b;--redh:#b92e21;--card:light-dark(#fff,#131b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--redh)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none}
+
+/* top bar + header */
+.top{background:var(--g2);color:#cfe0cf;font-size:14px;padding:8px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top a{text-decoration:none;color:#fff}
+@media(max-width:600px){.top .wrap>span:first-child{display:none}}
+header{position:sticky;top:0;z-index:20;background:#fff;color:#18201a;border-bottom:1px solid #e3e8e3;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo img{height:54px;width:auto;display:block}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:6px}
+nav a:hover{background:#eef3ee}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #cfd8cf;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Inter;color:#18201a}
+@media(max-width:960px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3}
+ nav.open{display:flex}.menu{display:block}header .hq{display:none}}
+
+/* hero */
+.hero{background:var(--g);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,50px);color:#fff}
+.hero p{color:#d5e4d5;font-size:18px;max-width:56ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero .btn-line{color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe0cf;padding:0;margin:0;list-style:none}
+.badges li{display:flex;gap:7px;align-items:center}
+.badges svg{color:#8fd18f}
+.scene{width:100%;height:auto;display:block;border-radius:10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* credentials strip */
+.facts{background:var(--soft);border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facts div{border-left:3px solid var(--g);padding-left:14px}
+.facts b{display:block;font:700 24px Archivo,sans-serif;color:light-dark(var(--g),#9bd59b)}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.svc .ic{width:46px;height:46px;border-radius:8px;background:var(--gl);color:light-dark(var(--g),#9bd59b);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:26px;height:26px}
+.svc ul{margin:0 0 18px;padding-left:18px;color:var(--mute);font-size:15px}
+.svc li{margin:3px 0}
+.svc button{margin-top:auto;align-self:flex-start;background:none;border:0;color:light-dark(var(--g),#9bd59b);font:600 15px Inter;padding:10px 0;cursor:pointer;min-height:44px}
+.svc button:hover{text-decoration:underline}
+@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* highlight: liaisoning */
+.hl{background:var(--gl)}
+.hl .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.hl ol{margin:0;padding-left:20px}.hl li{margin:6px 0}
+@media(max-width:760px){.hl .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;counter-reset:s;list-style:none;padding:0}
+.steps li{position:relative;padding:44px 18px 0 0}
+.steps li::before{content:"";position:absolute;top:13px;left:28px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li span.d{position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center}
+.steps li span.d svg{width:16px;height:16px}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 18px 46px}.steps li::before{top:30px;left:13px;right:auto;bottom:0;width:2px;height:auto}}
+
+/* clients */
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.cl h3{font-size:16px;color:var(--mute);font-family:Inter;font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 12px;font-size:14.5px}
+.chips small{color:var(--mute)}
+@media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}}
+
+/* about + credentials */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.dir{display:flex;gap:16px;align-items:center;margin:22px 0}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 22px Archivo;flex:none}
+.dir b{display:block;font-size:18px}.dir span{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:46%;font-weight:500;color:var(--mute)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 16px}
+
+/* contact */
+.ct{background:var(--g);color:#fff}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px)}
+.ct h2{color:#fff}.ct p{color:#d5e4d5}
+.cinfo{list-style:none;padding:0;margin:24px 0 0}
+.cinfo li{display:flex;gap:12px;margin:0 0 16px;color:#e6efe6}
+.cinfo svg{color:#8fd18f;margin-top:3px}
+.cinfo a{color:#fff}
+form{background:var(--card);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+label i{color:var(--red);font-style:normal}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid light-dark(#c9d2c9,#34423a);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:0 0 8px}
+.done{display:none;text-align:center;padding:12px 0}
+.done.show{display:block}
+.done .btn{margin:6px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:860px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--g2);color:#bcd0bc;padding:48px max(5vw,16px) 96px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .em{width:72px;height:72px;background:#fff;border-radius:50%;padding:4px;margin-bottom:12px}
+footer h3{color:#fff;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:underline}
+.copy{display:block;border-top:1px solid #2b4a30;margin-top:32px;padding-top:18px;font-size:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){footer{padding-bottom:48px}}
+
+/* mobile action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-top:1px solid #dfe5df;box-shadow:0 -4px 16px #0002}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;text-decoration:none;font:600 13px Inter;color:#173d1e}
+.mbar a.q{background:var(--red);color:#fff}
+@media(max-width:860px){.mbar{display:grid}}
+
+.glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.glance .gb{padding:18px 24px 20px}.cap{font-size:12px;color:#7a857d;padding:6px 24px 0;margin:0}
+.svc>img{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:8/5;object-fit:cover;border-radius:10px 10px 0 0;height:auto}
+.hero figure{margin:0}.hero figcaption{font-size:12px;color:#b9d0b9;margin-top:6px}
+.calc table input,.calc table select{margin:0;min-height:42px}
+.calc td{padding:8px 6px}.calc th{width:auto}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.res div{background:var(--gl);border-radius:8px;padding:14px 16px}.res b{display:block;font:700 clamp(22px,3vw,30px) Archivo,sans-serif;color:light-dark(var(--g),#9bd59b);white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.ctl button{min-height:44px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}
+.x{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);min-height:42px;min-width:42px;cursor:pointer;font-size:18px}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.svc ul a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.svc ul a:hover{color:light-dark(var(--g),#9bd59b);border-color:currentColor}
+.svc ul{columns:2;column-gap:28px}.svc li{break-inside:avoid}@media(max-width:600px){.svc ul{columns:1}}
+footer .copy{display:block}
+footer .sv{columns:2;column-gap:24px}footer .sv li{break-inside:avoid}
+.phero{background:var(--g);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.phero h1{color:#fff;font-size:clamp(28px,3.6vw,42px)}.phero p{color:#d5e4d5;font-size:17px;max-width:62ch}
+.phero .btn-line{color:#fff}.phero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.crumb{font-size:14px;color:#b9d0b9;margin:0 0 14px}.crumb a{color:#e6efe6}
+.glance{background:#fff;color:#18201a;border-radius:10px;padding:22px 24px}
+.glance b{display:block;font:700 15px Archivo,sans-serif;margin-bottom:10px;color:#173d1e}
+.glance ul{list-style:none;margin:0;padding:0}.glance li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #e6ebe6;font-size:15px}
+.glance li:first-child{border-top:0}.glance svg{color:#1f7a2e;margin-top:2px}
+@media(max-width:860px){.phero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sv-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,56px);align-items:start}
+.sv-main article h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.sv-main article h2:first-child{margin-top:0}
+.sv-main article ul{padding-left:20px}.sv-main article li{margin:5px 0}
+.sv-main article a{color:light-dark(var(--g),#9bd59b)}
+table.spec th{width:38%}
+.areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.areas li{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.areas b{display:block;color:var(--ink);font-size:16px}
+aside .card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card);margin-bottom:20px}
+aside .card .btn{width:100%;margin-top:10px}aside .card .btn-line{color:light-dark(#173d1e,#9bd59b)}
+aside h3{font-size:17px}aside ul{list-style:none;padding:0;margin:0}aside li a{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}
+aside li a:hover{color:light-dark(var(--g),#9bd59b)}aside li a[aria-current]{font-weight:600;color:light-dark(var(--g),#9bd59b)}
+@media(min-width:961px){aside{position:sticky;top:96px}}
+@media(max-width:960px){.sv-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 12.5l5 5L20 6.5"/></symbol>
+ <symbol id="i-quote" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+ <symbol id="i-sub" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 21V9h16v12M8 9V5M12 9V3M16 9V5M3 21h18M8 13h8v4H8z"/></symbol>
+ <symbol id="i-panel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 3h14v18H5zM12 3v18M8 7h1M8 11h1M15 7h1M15 11h1M8 16h1M15 16h1"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M15 4a5 5 0 0 0-5.8 6.4L3 16.6 7.4 21l6.2-6.2A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol>
+ <symbol id="i-light" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21V8M8 21h8M6 4h12l-2 4H8zM9 11l-3 2M15 11l3 2"/></symbol>
+ <symbol id="i-lift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 17h12v-4h4l3 4v2H2zM6 13l6-9M10 4h5v3h-5M5 21a1.5 1.5 0 1 0 0-.1M17 21a1.5 1.5 0 1 0 0-.1"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+<div class="top"><div class="wrap">
+ <span>Plot No. ISP-10, MIDC Taloja Industrial Area, Navi Mumbai 410208</span>
+ <span><a href="tel:+919372156520">+91 93721 56520</a> &nbsp;·&nbsp; <a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></span>
+</div></div>
+
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav">
+  <a href="#services">Services</a><a href="#process">How we work</a><a href="#clients">Clients</a><a href="load-calculator.php">Load calculator</a><a href="#about">About</a><a href="#contact">Contact</a>
+ </nav>
+ <a class="btn btn-red hq" href="#contact" data-svc="">Request a quote</a>
+</div></header><main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>A-Class licensed electrical contractor in Navi Mumbai – HT &amp; LT works since 1997</h1>
+  <p>Substations, LT panels, HT cabling up to 33 kV, MSEDCL load sanction and electrical AMC – executed by an A-Class Government licensed contractor based in Taloja MIDC, Navi Mumbai, serving Navi Mumbai, Thane &amp; Raigad.</p>
+  <div class="cta">
+   <a class="btn btn-red" href="#contact" data-svc=""><svg class="i"><use href="#i-quote"/></svg>Request a quote</a>
+   <a class="btn btn-line wa" href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
+  </div>
+  <ul class="badges">
+   <li><svg class="i"><use href="#i-check"/></svg>Govt. Licence MC-11434</li>
+   <li><svg class="i"><use href="#i-check"/></svg>PWD Class “A” registered</li>
+   <li><svg class="i"><use href="#i-check"/></svg>MSME &amp; NSIC registered</li>
+  </ul>
+ </div>
+ <figure><img class="scene" src="img/photos/hero-substation.jpg" alt="Outdoor electrical substation" width="800" height="500"><figcaption>Representative image</figcaption></figure>
+</div></section>
+
+<section class="facts" aria-label="Key facts"><div class="wrap">
+ <div><b>1997</b><span>Established, Taloja MIDC</span></div>
+ <div><b>230+</b><span>Projects completed</span></div>
+ <div><b>Up to 33 kV</b><span>HT cabling &amp; overhead lines</span></div>
+ <div><b>5000 KVA</b><span>Load sanction liaisoning</span></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+ <h2>What we do</h2>
+ <p class="lead">Design, supply, installation, testing and commissioning – plus the approvals and maintenance that keep a plant running.</p>
+ <div class="sgrid"><article class="svc"><img src="img/photos/transformer.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-sub"/></svg></div><h3>Substations &amp; HT</h3><p style="color:var(--mute);font-size:15px">Supply, erection, testing and commissioning up to 33 kV.</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul><button type="button" data-svc="">Request a quote →</button></article><article class="svc"><img src="img/photos/control-panel.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-panel"/></svg></div><h3>LT &amp; building services</h3><p style="color:var(--mute);font-size:15px">Panels, earthing, cable trays and DG sets for plants and buildings.</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li></ul><button type="button" data-svc="">Request a quote →</button></article><article class="svc"><img src="img/photos/approvals.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-wrench"/></svg></div><h3>Maintenance &amp; approvals</h3><p style="color:var(--mute);font-size:15px">Keep the plant running and the approvals in place.</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul><button type="button" data-svc="">Request a quote →</button></article><article class="svc"><img src="img/photos/high-mast.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-light"/></svg></div><h3>Lighting &amp; equipment</h3><p style="color:var(--mute);font-size:15px">Outdoor lighting for industrial areas, plus equipment on hire.</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul><button type="button" data-svc="">Request a quote →</button></article></div>
+</div></section>
+
+<section class="band hl"><div class="wrap">
+ <div>
+  <h2>New connection or load enhancement? We handle MSEDCL &amp; PWD approvals.</h2>
+  <p class="lead">We take care of the liaisoning for HT and LT connections, with load sanction up to 5000 KVA, so your project isn't held up by approvals.</p>
+  <a class="btn btn-red" href="#contact" data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">How liaisoning works</a>
+ </div>
+ <div>
+  <h3>What we typically need from you</h3>
+  <ol>
+   <li>Site address and existing connection details (if any)</li>
+   <li>Required load in KW / KVA – <a href="load-calculator.php">estimate it here</a></li>
+   <li>Single-line diagram or electrical drawing, if available</li>
+   <li>Expected date the supply is needed</li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+ <h2>How a project runs</h2>
+ <p class="lead">A clear sequence from your first call to handover.</p>
+ <ol class="steps">
+  <li><span class="d"><svg><use href="#i-phone"/></svg></span><h3>Enquiry</h3><p>Call, WhatsApp or send the form with your scope or BOQ.</p></li>
+  <li><span class="d"><svg><use href="#i-pin"/></svg></span><h3>Site survey</h3><p>Our engineer visits the site and confirms the technical requirement.</p></li>
+  <li><span class="d"><svg><use href="#i-quote"/></svg></span><h3>Quotation</h3><p>A detailed quotation with scope, materials and timeline.</p></li>
+  <li><span class="d"><svg><use href="#i-bolt"/></svg></span><h3>Execution &amp; handover</h3><p>Installation, testing, commissioning and approvals, then handover.</p></li>
+ </ol>
+</div></section>
+
+<section class="band" id="clients" style="background:var(--soft)"><div class="wrap">
+ <h2>Trusted by PSUs, government bodies and industry</h2>
+ <p class="lead">A selection of organisations we have worked for across Navi Mumbai, Mumbai, Thane and Raigad.</p>
+ <div class="cl">
+  <div><h3>Government &amp; PSU</h3><ul class="chips"><li>Indian Oil Corporation Ltd. <small>– Taloja, Vashi, Turbhe, Wadala</small></li><li>MIDC <small>– Ambarnath &amp; Alibaug divisions</small></li><li>Steel Authority of India Ltd. <small>– Kalamboli</small></li><li>Central Warehousing Corporation <small>– Dronagiri, Kalamboli</small></li><li>Maharashtra State Warehousing Corporation <small>– Taloja</small></li><li>Indian Institute of Geomagnetism <small>– Navi Mumbai, Alibaug</small></li><li>Police Headquarters, Kalamboli</li></ul></div>
+  <div><h3>Industry</h3><ul class="chips"><li>Asian Paints</li><li>Exide Industries</li><li>Deepak Fertilizers &amp; Petrochemicals</li><li>Lubrizol India</li><li>Hikal</li><li>Rohm and Haas India</li><li>Bombay Breweries</li><li>Tatsuno India</li><li>Namco Industries <small>– Khopoli</small></li><li>Omiya India</li><li>Technova Imaging Systems</li><li>Bhushan Steel</li><li>Powerika</li><li>M J Biopharmaceuticals</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap ab">
+ <div>
+  <h2>About Safeline Electricals</h2>
+  <p>Safeline Electricals was established in February 1997 in the MIDC Taloja Industrial Area. What began as a two-person team has grown into an electrical contracting firm with over 25 years of work across electrical, mechanical and civil scopes for industrial, commercial and government clients.</p>
+  <p>We work mainly in Navi Mumbai, Mumbai, Thane and Raigad, and take up projects in other states depending on scope.</p>
+  <div class="dir"><span class="mono">HM</span><div><b>Harish Madavi</b><span>Founder &amp; Director</span></div></div>
+  <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="#contact" data-svc="Company profile / vendor registration documents">Request company profile</a>
+ </div>
+ <div>
+  <h3>Registrations</h3>
+  <table>
+   <tr><th>Government electrical contractor licence</th><td>MC-11434 (A-Class)</td></tr>
+   <tr><th>P.W.D. registration</th><td>Class “A” (unlimited value of work)</td></tr>
+   <tr><th>MSME certificate</th><td>MH27A0057241</td></tr>
+   <tr><th>NSIC certificate</th><td>NSIC/MUM-AD/GP/RS/S-108MH</td></tr>
+   <tr><th>PF &amp; ESIC</th><td>Registered</td></tr>
+   <tr><th>Bank solvency</th><td>₹1 crore</td></tr>
+   <tr><th>Constitution</th><td>Partnership firm, est. February 1997</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px">
+ <h2>Common questions</h2>
+ <div><details><summary>Which areas do you serve?</summary><p>We work mainly in Navi Mumbai, Thane, Raigad and Mumbai. Projects in other states are taken up depending on scope.</p></details><details><summary>Are you a licensed electrical contractor?</summary><p>Yes. We hold Government electrical contractor licence MC-11434 (A-Class) and PWD Class “A” registration.</p></details><details><summary>Can you get MSEDCL load sanction for our plant?</summary><p>Yes. We handle MSEDCL and PWD liaisoning for new connections and load enhancement up to 5000 KVA.</p></details><details><summary>Do you offer annual maintenance contracts?</summary><p>Yes. Our electrical AMC covers preventive and breakdown maintenance, including 22 kV indoor and outdoor substations.</p></details><details><summary>Can you share documents for vendor registration?</summary><p>Yes. Request our company profile through the form and we will send the licence, registration and statutory details.</p></details></div>
+</div></section>
+
+<section class="band ct" id="contact"><div class="wrap">
+ <div>
+  <h2>Tell us about your requirement</h2>
+  <p>Share the scope and site location. Our engineer will call you back to discuss it and plan a site visit.</p>
+  <ul class="cinfo">
+   <li><svg class="i"><use href="#i-phone"/></svg><span><a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></span></li>
+   <li><svg class="i"><use href="#i-wa"/></svg><span><a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener">WhatsApp: +91 93721 56520</a></span></li>
+   <li><svg class="i"><use href="#i-mail"/></svg><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></li>
+   <li><svg class="i"><use href="#i-pin"/></svg><span>Plot No. ISP-10, above Hotel Jaimatadi, opp. Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208<br><a href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
+  </ul>
+ </div>
+ <form id="f" novalidate>
+  <div id="fields"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+   <div class="row">
+    <label>Your name <i>*</i><input id="n" autocomplete="name"></label>
+    <label>Company<input id="c" autocomplete="organization"></label>
+   </div>
+   <div class="row">
+    <label>Phone <i>*</i><input id="p" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>Email<input id="e" type="email" autocomplete="email"></label>
+   </div>
+   <div class="row">
+    <label>Service <i>*</i><select id="s"><option value="">Select a service</option><option>Electrical AMC</option><option>Substation Work</option><option>Liaisoning – MSEDCL &amp; PWD</option><option>MSEDCL Load Sanction</option><option>Electrical Inspector Approval</option><option>Transformer Installation</option><option>Earthing System</option><option>L.T. Panels</option><option>Cable Tray</option><option>Street Light Poles</option><option>Boom Lift Rental</option><option>High Mast Lighting</option><option>HT / LT Cable up to 33 kV</option><option>22/11 kV RMU</option><option>HT Joint Kit</option><option>Kiosk (HT Metering Unit)</option><option>DG Sets</option><option>Overhead Line Works up to 33 kV</option><option>Company profile / vendor registration documents</option><option>Other</option></select></label>
+    <label>Site location<input id="l" placeholder="e.g. Taloja MIDC"></label>
+   </div>
+   <div class="row"><label>Approx. load (kVA)<input id="k" inputmode="decimal" placeholder="If known"></label><label>Needed by<select id="t"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div><label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>Other</option></select></label><label>Requirement<textarea id="m" placeholder="Scope, load (KVA), drawings or BOQ available, timeline"></textarea></label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
+   <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.</p>
+  </div>
+  <div class="done" id="done" aria-live="polite">
+   <h3>Thank you – we've received your enquiry.</h3>
+   <p style="color:var(--mute)">Our engineer will call you back. For a faster response, also send it on WhatsApp or call us.</p>
+   <a class="btn btn-red" id="send" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Send on WhatsApp</a>
+   <a class="btn btn-line" href="tel:+919372156520" style="color:light-dark(#173d1e,#9bd59b)">Call +91 93721 56520</a>
+   <p><button type="button" id="edit" class="btn" style="background:none;color:var(--mute)">Edit enquiry</button></p>
+  </div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div>
+  <img class="em" src="img/emblem.png" alt="" width="72" height="72">
+  <p><b style="color:#fff">Safeline Electricals</b><br>A-Class Government licensed electrical contractor, Navi Mumbai. Est. 1997.</p>
+ </div>
+ <div><h3>Services</h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div>
+ <div><h3>Contact</h3><ul>
+  <li><a href="tel:+919372156520">+91 93721 56520</a></li>
+  <li><a href="tel:+918104861607">+91 81048 61607</a></li>
+  <li><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></li>
+  <li>MIDC Taloja, Navi Mumbai 410208</li>
+  <li><a href="load-calculator.php">Load &amp; transformer calculator</a></li><li><a href="careers.php">Careers</a></li>
+ </ul></div>
+</div>
+<div class="wrap copy">© <span id="yr">2026</span> Safeline Electricals. All rights reserved.</div>
+</footer>
+<div class="mbar">
+ <a href="tel:+919372156520"><svg class="i"><use href="#i-phone"/></svg>Call</a>
+ <a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+ <a class="q" href="#contact" data-svc=""><svg class="i"><use href="#i-quote"/></svg>Get quote</a>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const WA='919372156520',DEPLOY=true;
+for(const a of document.querySelectorAll('a.wa'))a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa||'Hello Safeline Electricals, I would like a quotation for: ')}`;
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-svc]');
+ if(t&&$('s')){
+  if(t.dataset.svc)$('s').value=t.dataset.svc;
+  if(t.tagName==='BUTTON'){ev.preventDefault();$('contact').scrollIntoView();}
+  setTimeout(()=>$('n').focus({preventScroll:true}),400);
+ }
+});
+const nav=$('nav'),menu=$('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+if($('f')){$('f').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const v=k=>$(k).value.trim();
+ if(!v('n')||!v('s')||v('p').replace(/\D/g,'').length<10){$('err').textContent='Please add your name, a 10-digit phone number and the service you need.';return;}
+ $('err').textContent='';
+ const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:''};
+ if(DEPLOY){try{fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).catch(()=>{})}catch(e){}}
+ const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
+ $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ $('fields').style.display='none';$('done').classList.add('show');
+});
+$('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

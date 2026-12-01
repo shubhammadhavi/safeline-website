@@ -1,0 +1,392 @@
+"""Builds the Safeline Electricals site.
+   python3 build.py preview  -> out_preview/ (.html links, for the artifact preview)
+   python3 build.py deploy   -> out_deploy/  (.php file names = same URLs as the live site)"""
+import sys, os, re, json, shutil, html
+sys.path.insert(0, os.path.dirname(__file__))
+from services import S, LOC, GROUPS, REDIRECTS
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else "preview"
+EXT = ".php" if MODE == "deploy" else ".html"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site" if MODE == "deploy" else "preview")
+SITE = "https://safelineelectricals.com/"
+HOME = "/" if MODE == "deploy" else "index.html"
+BY = {s["slug"]: s for s in S}
+PHOTO = {"amc-electrical-contractors-navi-mumbai":"panel-testing","electrical-substation-installation-navi-mumbai":"substation",
+ "liasoning-work-MSEDCL-PWD-navi-mumbai":"approvals","msedcl-load-sanction-navi-mumbai":"hero-substation","electrical-inspector-approval-navi-mumbai":"approvals",
+ "transformer-installation-navi-mumbai":"transformer","earthing-system-installation-navi-mumbai":"site-work","lt-panels-supplying-navi-mumbai":"control-panel",
+ "cable-tray-laying-installation-in-navi-mumbai":"cable-tray","street-light-pole-light-installation-navi-mumbai":"light-pole",
+ "truck-mounted-boom-lift-rental-service-for-industrial":"boom-lift","high-mast-lighting":"high-mast","ht-lt-cable-upto-33kv":"electrician",
+ "22-11-kv-rmu":"switchgear","ht-joint-kit":"panel-testing","kiosk":"control-panel","dg-set":"dg-set","overhead-line-works":"linemen"}
+GPHOTO = {"Substations & HT":"transformer","LT & building services":"control-panel","Maintenance & approvals":"approvals","Lighting & equipment":"high-mast"}
+src = open(os.path.join(os.path.dirname(__file__), "src_index.html"), encoding="utf-8").read()
+
+def u(slug): return slug + EXT
+def cut(start, end, s=src, incl=True):
+    i = s.index(start); j = s.index(end, i) + len(end)
+    return s[i:j]
+def fill(txt): return re.sub(r"\{u:([^}]+)\}", lambda m: u(m.group(1)), txt).replace("{x}", EXT)
+esc = html.escape
+
+STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
+STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
+STYLE += """
+.glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.glance .gb{padding:18px 24px 20px}.cap{font-size:12px;color:#7a857d;padding:6px 24px 0;margin:0}
+.svc>img{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:8/5;object-fit:cover;border-radius:10px 10px 0 0;height:auto}
+.hero figure{margin:0}.hero figcaption{font-size:12px;color:#b9d0b9;margin-top:6px}
+.calc table input,.calc table select{margin:0;min-height:42px}
+.calc td{padding:8px 6px}.calc th{width:auto}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.res div{background:var(--gl);border-radius:8px;padding:14px 16px}.res b{display:block;font:700 clamp(22px,3vw,30px) Archivo,sans-serif;color:light-dark(var(--g),#9bd59b);white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.ctl button{min-height:44px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}
+.x{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);min-height:42px;min-width:42px;cursor:pointer;font-size:18px}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.svc ul a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.svc ul a:hover{color:light-dark(var(--g),#9bd59b);border-color:currentColor}
+.svc ul{columns:2;column-gap:28px}.svc li{break-inside:avoid}@media(max-width:600px){.svc ul{columns:1}}
+footer .copy{display:block}
+footer .sv{columns:2;column-gap:24px}footer .sv li{break-inside:avoid}
+.phero{background:var(--g);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.phero h1{color:#fff;font-size:clamp(28px,3.6vw,42px)}.phero p{color:#d5e4d5;font-size:17px;max-width:62ch}
+.phero .btn-line{color:#fff}.phero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.crumb{font-size:14px;color:#b9d0b9;margin:0 0 14px}.crumb a{color:#e6efe6}
+.glance{background:#fff;color:#18201a;border-radius:10px;padding:22px 24px}
+.glance b{display:block;font:700 15px Archivo,sans-serif;margin-bottom:10px;color:#173d1e}
+.glance ul{list-style:none;margin:0;padding:0}.glance li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #e6ebe6;font-size:15px}
+.glance li:first-child{border-top:0}.glance svg{color:#1f7a2e;margin-top:2px}
+@media(max-width:860px){.phero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sv-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,56px);align-items:start}
+.sv-main article h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.sv-main article h2:first-child{margin-top:0}
+.sv-main article ul{padding-left:20px}.sv-main article li{margin:5px 0}
+.sv-main article a{color:light-dark(var(--g),#9bd59b)}
+table.spec th{width:38%}
+.areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.areas li{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.areas b{display:block;color:var(--ink);font-size:16px}
+aside .card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card);margin-bottom:20px}
+aside .card .btn{width:100%;margin-top:10px}aside .card .btn-line{color:light-dark(#173d1e,#9bd59b)}
+aside h3{font-size:17px}aside ul{list-style:none;padding:0;margin:0}aside li a{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}
+aside li a:hover{color:light-dark(var(--g),#9bd59b)}aside li a[aria-current]{font-weight:600;color:light-dark(var(--g),#9bd59b)}
+@media(min-width:961px){aside{position:sticky;top:96px}}
+@media(max-width:960px){.sv-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+"""
+SPRITE = cut('<svg width="0"', "</svg>")
+SCENE = cut('<svg class="scene"', "</svg>")
+TOPHEAD = cut('<div class="top">', "</div></header>")
+CONTACT = cut('<section class="band ct" id="contact">', "</section>")
+FOOTER = cut("<footer>", "</footer>")
+MBAR = cut('<div class="mbar">', "</div>")
+STEPS = cut('<ol class="steps">', "</ol>")
+
+OPTS = [s["name"] for s in S] + ["Company profile / vendor registration documents", "Other"]
+SELECT = '<option value="">Select a service</option>' + "".join(f"<option>{esc(o)}</option>" for o in OPTS)
+CONTACT = CONTACT.replace('<select id="s"></select>', f'<select id="s">{SELECT}</select>')
+EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="decimal" placeholder="If known"></label>'
+ '<label>Needed by<select id="t"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div>'
+ '<label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>Other</option></select></label>')
+CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
+footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
+FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', '<div><h3>Services</h3>')
+FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
+TOPHEAD = TOPHEAD.replace('src="logo.png"', 'src="img/logo-header.png"').replace('<a href="#clients">Clients</a>', '<a href="#clients">Clients</a><a href="load-calculator{x}">Load calculator</a>'.replace('{x}', EXT))
+FOOTER = FOOTER.replace('<li><a href="#contact">Careers – send your CV</a></li>', f'<li><a href="load-calculator{EXT}">Load &amp; transformer calculator</a></li><li><a href="careers{EXT}">Careers</a></li>')
+
+BIZ = {"@type": "Electrician", "@id": SITE + "#business", "name": "Safeline Electricals", "url": SITE,
+       "logo": SITE + "img/logo-header.png", "image": SITE + "img/logo-header.png",
+       "telephone": "+91-9372156520", "email": "safelineelectricals@gmail.com", "foundingDate": "1997-02",
+       "founder": {"@type": "Person", "name": "Harish Madavi"},
+       "address": {"@type": "PostalAddress", "streetAddress": "Plot No. ISP-10, Above Hotel Jaimatadi, Opp. Aditya Birla Company, MIDC Taloja Industrial Area",
+                   "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"},
+       "geo": {"@type": "GeoCoordinates", "latitude": 19.0558691, "longitude": 73.1055177},
+       "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"]}
+
+SCRIPT = """<script>
+{
+const $=id=>document.getElementById(id);
+const WA='919372156520',DEPLOY=%s;
+for(const a of document.querySelectorAll('a.wa'))a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa||'Hello Safeline Electricals, I would like a quotation for: ')}`;
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-svc]');
+ if(t&&$('s')){
+  if(t.dataset.svc)$('s').value=t.dataset.svc;
+  if(t.tagName==='BUTTON'){ev.preventDefault();$('contact').scrollIntoView();}
+  setTimeout(()=>$('n').focus({preventScroll:true}),400);
+ }
+});
+const nav=$('nav'),menu=$('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+if($('f')){$('f').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const v=k=>$(k).value.trim();
+ if(!v('n')||!v('s')||v('p').replace(/\\D/g,'').length<10){$('err').textContent='Please add your name, a 10-digit phone number and the service you need.';return;}
+ $('err').textContent='';
+ const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:''};
+ if(DEPLOY){try{fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).catch(()=>{})}catch(e){}}
+ const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\\n');
+ $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ $('fields').style.display='none';$('done').classList.add('show');
+});
+$('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}
+$('yr').textContent=new Date().getFullYear();
+}
+</script>""" % ("true" if MODE == "deploy" else "false")
+HONEYPOT = '<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'
+CONTACT = CONTACT.replace('<div id="fields">', '<div id="fields">' + HONEYPOT)
+if MODE == "deploy":
+    CONTACT = CONTACT.replace("Thank you – your enquiry is ready.", "Thank you – we've received your enquiry.").replace(
+        "Send it to us on WhatsApp to get the fastest response, or call us directly.",
+        "Our engineer will call you back. For a faster response, also send it on WhatsApp or call us.")
+
+def head(title, meta, canon, ld):
+    return f"""<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(meta)}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}img/logo-header.png">
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":ld}, ensure_ascii=False)}</script>
+<style>{STYLE}</style>
+</head>
+<body>
+{SPRITE}
+"""
+
+def tophead(home):
+    t = TOPHEAD
+    if not home:
+        t = t.replace('href="#top"', f'href="{HOME}"')
+        for a in ["services", "process", "clients", "about"]:
+            t = t.replace(f'href="#{a}"', f'href="{HOME}#{a}"')
+    return t
+
+def faq_html(faq):
+    return "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
+def faq_ld(faq):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+CHECK = '<svg class="i"><use href="#i-check"/></svg>'
+AREAS = """<ul class="areas">
+<li><b>Navi Mumbai</b>Taloja MIDC, Turbhe, Vashi, Kalamboli, Dronagiri</li>
+<li><b>Raigad</b>Khopoli, Alibaug and surrounding industrial areas</li>
+<li><b>Thane</b>Thane district, including Ambarnath</li>
+<li><b>Mumbai</b>Including Wadala; other states depending on project scope</li></ul>"""
+
+def service_page(s):
+    canon = SITE + s["slug"] + ".php"
+    others = "".join(f'<li><a href="{u(o["slug"])}"{" aria-current=page" if o is s else ""}>{esc(o["name"])}</a></li>' for o in S)
+    secs = "".join(f"<h2>{esc(h)}</h2>{fill(b)}" for h, b in s["sections"])
+    ld = [BIZ,
+          {"@type": "Service", "name": s["h1"], "serviceType": s["name"], "description": s["meta"], "provider": {"@id": SITE + "#business"},
+           "areaServed": ["Navi Mumbai", "Thane", "Raigad"], "url": canon},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
+              {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "#services"},
+              {"@type": "ListItem", "position": 3, "name": s["name"], "item": canon}]},
+          faq_ld(s["faq"])]
+    name = esc(s["name"])
+    return head(s["title"], s["meta"], canon, ld) + tophead(False) + f"""
+<main id="top">
+<section class="phero"><div class="wrap">
+ <div>
+  <p class="crumb"><a href="{HOME}">Home</a> › <a href="{HOME}#services">Services</a> › {name}</p>
+  <h1>{esc(s["h1"])}</h1>
+  <p>{esc(s["intro"])}</p>
+  <div class="cta">
+   <a class="btn btn-red" href="#contact" data-svc="{name}"><svg class="i"><use href="#i-quote"/></svg>Request a quote</a>
+   <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
+  </div>
+ </div>
+ <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.jpg" alt="{name}" width="400" height="250"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
+</div></section>
+
+<section class="band"><div class="wrap sv-main">
+ <article>
+  {secs}
+  <h2>Areas we serve – {LOC}</h2>
+  <p>We work from our office in MIDC Taloja, Navi Mumbai, and take up this work across:</p>
+  {AREAS}
+  <h2>Why Safeline Electricals</h2>
+  <ul>
+   <li>A-Class Government licensed electrical contractor (Licence MC-11434), PWD Class “A” registered</li>
+   <li>Established in 1997, with over 25 years of electrical, mechanical and civil work</li>
+   <li>Projects for central and state government bodies, PSUs and private industry – including Indian Oil, MIDC and SAIL</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  {faq_html(s["faq"])}
+ </article>
+ <aside>
+  <div class="card">
+   <h3>Get a quote for {name}</h3>
+   <p style="color:var(--mute);font-size:15px;margin:0">Share your scope or BOQ and site location.</p>
+   <a class="btn btn-red" href="#contact" data-svc="{name}">Request a quote</a>
+   <a class="btn btn-line" href="tel:+919372156520">Call +91 93721 56520</a>
+  </div>
+  <div class="card"><h3>Our services</h3><ul>{others}</ul></div>
+ </aside>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+ <h2>How a project runs</h2>
+ {STEPS}
+</div></section>
+""" + CONTACT + "\n</main>\n" + FOOTER + "\n" + MBAR + "\n" + SCRIPT + "\n</body>\n</html>\n"
+
+def home_page():
+    h = src
+    body = h[h.index("<main"):h.index("</main>") + len("</main>")]
+    # hero H1 keeps the "Electrical Contractor in Navi Mumbai" phrase the old homepage ranked for
+    body = body.replace("<h1>HT &amp; LT electrical contracting for industry, since 1997</h1>",
+                        "<h1>A-Class licensed electrical contractor in Navi Mumbai – HT &amp; LT works since 1997</h1>")
+    body = body.replace("in Taloja MIDC, Navi Mumbai.</p>", "in Taloja MIDC, Navi Mumbai, serving Navi Mumbai, Thane &amp; Raigad.</p>")
+    cards = []
+    icons = {"Substations & HT": "sub", "LT & building services": "panel", "Maintenance & approvals": "wrench", "Lighting & equipment": "light"}
+    blurbs = {"Substations & HT": "Supply, erection, testing and commissioning up to 33 kV.",
+              "LT & building services": "Panels, earthing, cable trays and DG sets for plants and buildings.",
+              "Maintenance & approvals": "Keep the plant running and the approvals in place.",
+              "Lighting & equipment": "Outdoor lighting for industrial areas, plus equipment on hire."}
+    for g in GROUPS:
+        items = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S if s["group"] == g)
+        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
+    body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + "</div>")
+    body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
+                        f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
+    G = ['Indian Oil Corporation Ltd. <small>– Taloja, Vashi, Turbhe, Wadala</small>','MIDC <small>– Ambarnath &amp; Alibaug divisions</small>','Steel Authority of India Ltd. <small>– Kalamboli</small>','Central Warehousing Corporation <small>– Dronagiri, Kalamboli</small>','Maharashtra State Warehousing Corporation <small>– Taloja</small>','Indian Institute of Geomagnetism <small>– Navi Mumbai, Alibaug</small>','Police Headquarters, Kalamboli']
+    P = ['Asian Paints','Exide Industries','Deepak Fertilizers &amp; Petrochemicals','Lubrizol India','Hikal','Rohm and Haas India','Bombay Breweries','Tatsuno India','Namco Industries <small>– Khopoli</small>','Omiya India','Technova Imaging Systems','Bhushan Steel','Powerika','M J Biopharmaceuticals']
+    body = body.replace('<ul class="chips" id="gov"></ul>', '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in G) + "</ul>")
+    body = body.replace('<ul class="chips" id="pvt"></ul>', '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in P) + "</ul>")
+    F = [('Which areas do you serve?', 'We work mainly in Navi Mumbai, Thane, Raigad and Mumbai. Projects in other states are taken up depending on scope.'),
+         ('Are you a licensed electrical contractor?', 'Yes. We hold Government electrical contractor licence MC-11434 (A-Class) and PWD Class “A” registration.'),
+         ('Can you get MSEDCL load sanction for our plant?', 'Yes. We handle MSEDCL and PWD liaisoning for new connections and load enhancement up to 5000 KVA.'),
+         ('Do you offer annual maintenance contracts?', 'Yes. Our electrical AMC covers preventive and breakdown maintenance, including 22 kV indoor and outdoor substations.'),
+         ('Can you share documents for vendor registration?', 'Yes. Request our company profile through the form and we will send the licence, registration and statutory details.')]
+    body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
+    body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), CONTACT)
+    body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
+    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/hero-substation.jpg" alt="Outdoor electrical substation" width="800" height="500"><figcaption>Representative image</figcaption></figure>')
+    canon = SITE
+    title = "Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane & Raigad"
+    meta = "Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC."
+    return head(title, meta, canon, [BIZ, faq_ld(F)]) + tophead(True) + body + "\n" + FOOTER + "\n" + MBAR + "\n" + SCRIPT + "\n</body>\n</html>\n"
+
+def simple_page(slug, title, meta, h1, intro, body, extra_js="", contact=True, crumb=""):
+    canon = SITE + slug + ".php"
+    ld = [BIZ, {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE},{"@type":"ListItem","position":2,"name":crumb or h1,"item":canon}]}]
+    page = head(title, meta, canon, ld) + tophead(False) + f"""
+<main id="top">
+<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+ <div><p class="crumb"><a href="{HOME}">Home</a> › {esc(crumb or h1)}</p><h1>{esc(h1)}</h1><p>{esc(intro)}</p></div>
+</div></section>
+{body}
+""" + (CONTACT if contact else "") + "\n</main>\n" + FOOTER + "\n" + MBAR + "\n" + SCRIPT + extra_js + "\n</body>\n</html>\n"
+    return page if contact else page.replace('href="#contact"', f'href="{HOME}#contact"')
+
+CALC_BODY = """<section class="band calc"><div class="wrap">
+ <h2>1. List your electrical loads</h2>
+ <p class="lead">Add each machine or group of equipment with its rating. Use the quick-add buttons, then edit the numbers.</p>
+ <div class="ctl" id="pre"></div>
+ <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Equipment</th><th>Qty</th><th>Rating</th><th>Unit</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="ctl"><button class="btn btn-line" type="button" id="add" style="color:light-dark(#173d1e,#9bd59b)">+ Add a row</button></div>
+ <h2 style="margin-top:1.4em">2. Assumptions</h2>
+ <div class="set">
+  <label>Demand factor (%)<input id="df" type="number" min="10" max="100" value="80" inputmode="numeric"></label>
+  <label>Power factor<input id="pf" type="number" min="0.5" max="1" step="0.01" value="0.9" inputmode="decimal"></label>
+ </div>
+ <p style="color:var(--mute);font-size:15px">Demand factor is the share of connected load running at the same time. 70–80% is a common starting point for industrial units.</p>
+ <h2 style="margin-top:1.4em">3. Your estimate</h2>
+ <div class="res" aria-live="polite">
+  <div><b id="o1">0 kW</b><span>Connected load</span></div>
+  <div><b id="o2">0 kVA</b><span>Estimated maximum demand</span></div>
+  <div><b id="o3">–</b><span>Suggested transformer (with 20% margin)</span></div>
+ </div>
+ <p style="color:var(--mute);font-size:14px">This is a rough planning estimate. The sanctioned load, supply voltage (HT or LT) and transformer rating are confirmed by our engineer after a site survey and as per MSEDCL requirements.</p>
+ <button class="btn btn-red" type="button" id="sendest">Send this estimate to our engineer</button>
+ <h2 style="margin-top:1.6em">Documents to keep ready for a new connection or load enhancement</h2>
+ <ul><li>Site address and existing connection details, if any</li><li>Required load in KW / KVA (your estimate above)</li><li>Single-line diagram or electrical drawing, if available</li><li>The date by which you need supply</li></ul>
+ <p>See how we handle <a href="{u_msedcl}">MSEDCL load sanction</a> and <a href="{u_insp}">electrical inspector approval</a>.</p>
+</div></section>"""
+CALC_JS = """<script>
+{
+const $=id=>document.getElementById(id);
+const P=[['Motor',1,7.5,'kW'],['Motor (HP)',1,10,'HP'],['Lighting',1,5,'kW'],['AC unit',1,2,'kW'],['Heater / oven',1,15,'kW'],['Compressor',1,22,'kW']];
+const T=[63,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500];
+const rows=$('rows');
+const row=(n='',q=1,r='',un='kW')=>{const tr=document.createElement('tr');tr.innerHTML=`<td><input aria-label="Equipment" value="${n}"></td><td><input aria-label="Quantity" type="number" min="0" value="${q}" inputmode="numeric"></td><td><input aria-label="Rating" type="number" min="0" step="0.1" value="${r}" inputmode="decimal"></td><td><select aria-label="Unit"><option${un=='kW'?' selected':''}>kW</option><option${un=='HP'?' selected':''}>HP</option></select></td><td><button type="button" class="x" aria-label="Remove row">×</button></td>`;rows.appendChild(tr);calc();};
+$('pre').innerHTML=P.map((p,i)=>`<button type="button" class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" data-i="${i}">+ ${p[0]}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)row(...P[b.dataset.i])});
+$('add').addEventListener('click',()=>row());
+rows.addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.closest('tr').remove();calc()}});
+document.addEventListener('input',e=>{if(e.target.closest('.calc'))calc()});
+let last={};
+function calc(){let kw=0;const items=[];for(const tr of rows.rows){const [n,q,r,u]=tr.querySelectorAll('input,select');const k=(+q.value||0)*(+r.value||0)*(u.value=='HP'?0.746:1);kw+=k;if(k)items.push(`${n.value||'Load'}: ${q.value} x ${r.value} ${u.value}`)}
+ const df=Math.min(100,Math.max(10,+$('df').value||80))/100,pf=Math.min(1,Math.max(0.5,+$('pf').value||0.9));const kva=kw*df/pf;const need=kva*1.2;const t=T.find(x=>x>=need);
+ $('o1').textContent=kw.toFixed(1)+' kW';$('o2').textContent=Math.round(kva)+' kVA';$('o3').textContent=kva?(t?t+' kVA':'Above 2500 kVA'):'–';
+ last={kw,kva,t,items,df,pf}}
+$('sendest').addEventListener('click',()=>{if($('s'))$('s').value='MSEDCL Load Sanction';$('k').value=Math.round(last.kva||0);
+ $('m').value=`Load estimate: connected ${last.kw.toFixed(1)} kW, max demand ~${Math.round(last.kva)} kVA (DF ${Math.round(last.df*100)}%, PF ${last.pf}).\\n`+last.items.join('\\n');
+ $('contact').scrollIntoView();setTimeout(()=>$('n').focus({preventScroll:true}),400)});
+row('Motor',4,7.5,'kW');row('Lighting',1,5,'kW');
+}
+</script>"""
+CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
+ <article>
+  <h2>Work on industrial electrical projects</h2>
+  <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
+  <h2>Who we look for</h2>
+  <ul><li><b>ITI Electricians</b> – site installation, cabling, panel and maintenance work</li><li>Other site and supervisory roles from time to time</li></ul>
+  <h2>How to apply</h2>
+  <p>Send us a WhatsApp message or email with:</p>
+  <ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>
+ </article>
+ <aside><div class="card"><h3>Apply now</h3>
+  <a class="btn btn-red wa" data-wa="Hello Safeline Electricals, I want to apply for a job. Name: , Qualification/ITI trade: , Experience: , Location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
+  <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">Email your CV</a>
+  <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
+ </div></aside>
+</div></section>"""
+EXTRA_PAGES = ["load-calculator", "careers"]
+
+if os.path.exists(OUT): shutil.rmtree(OUT)
+os.makedirs(os.path.join(OUT, "img"))
+for f in os.listdir(os.path.join(os.path.dirname(__file__), "img")):
+    pass
+shutil.rmtree(os.path.join(OUT, "img")); shutil.copytree(os.path.join(os.path.dirname(__file__), "img"), os.path.join(OUT, "img"))
+open(os.path.join(OUT, "index" + EXT), "w", encoding="utf-8").write(home_page())
+for s in S:
+    open(os.path.join(OUT, u(s["slug"])), "w", encoding="utf-8").write(service_page(s))
+open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(simple_page("load-calculator",
+    f"Electrical Load & Transformer Size Calculator | Safeline Electricals, Navi Mumbai",
+    "Estimate your connected load, maximum demand (kVA) and transformer size before applying for an MSEDCL new connection or load enhancement. Free tool by Safeline Electricals, Navi Mumbai.",
+    "Electrical load & transformer size calculator", "A quick planning estimate of your connected load, maximum demand and transformer size – before you apply for a new connection or load enhancement.",
+    CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator"))
+open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(simple_page("careers",
+    "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
+    "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
+    "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
+    CAREERS_BODY, contact=False, crumb="Careers"))
+
+if MODE == "deploy":
+    from datetime import date
+    urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES]
+    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    rules = "".join(f"Redirect 301 /{a} {SITE}{b}\n" for a, b in REDIRECTS.items())
+    open(os.path.join(OUT, ".htaccess"), "w").write(
+        "# Safeline Electricals – redirects old duplicate service URLs to the pages that should rank\n"
+        "RewriteEngine On\n# Force https and non-www\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} ^www\\. [NC]\nRewriteRule ^(.*)$ https://safelineelectricals.com/$1 [L,R=301]\n"
+        "# /index.php -> /\nRewriteCond %{THE_REQUEST} \\s/index\\.php[\\s?] [NC]\nRewriteRule ^index\\.php$ https://safelineelectricals.com/ [L,R=301]\n\n" + rules)
+    shutil.copy(os.path.join(os.path.dirname(__file__), "send.php"), OUT)
+print(MODE, sorted(os.listdir(OUT)))
