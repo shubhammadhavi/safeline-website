@@ -12,6 +12,8 @@
 <meta property="og:title" content="Statutory Details &amp; Registrations | Safeline Electricals"><meta property="og:description" content="Statutory details of Safeline Electricals: Government electrical contractor licence MC-11434 (A-Class), PWD Class A registration, MSME, Udyam and NSIC registration, PF &amp; ESIC, bank solvency.">
 <meta property="og:url" content="https://safelineelectricals.com/statuary.php"><meta property="og:image" content="https://safelineelectricals.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17047299447"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17047299447');gtag('event','conversion',{'send_to':'AW-17047299447/xde1CMLT-8caEPfK5MA_','transaction_id':''});</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PLWTPGRV');</script>
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
 <link rel="icon" href="img/emblem.png">
@@ -180,6 +182,7 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 .mbar a.q{background:var(--red);color:#fff}
 @media(max-width:860px){.mbar{display:grid}}
 
+.hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
 .dir .mono{color:#fff}
 footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
 @media(max-width:960px){footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -378,7 +381,9 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
-const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(x){}};window.sfTrack=track;
+const ADSLEAD="";
+const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}));
+ if(ADSLEAD&&window.gtag&&['generate_lead','contact_call','contact_whatsapp'].includes(e))gtag('event','conversion',{send_to:ADSLEAD});}catch(x){}};window.sfTrack=track;
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
  if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');else if(h.startsWith('mailto:'))track('contact_email');});
 const ddb=$('ddb'),ddp=$('ddp');

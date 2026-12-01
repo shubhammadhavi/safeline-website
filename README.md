@@ -34,6 +34,8 @@ python3 build.py preview   # writes ../preview (.html files, for local viewing)
 
 - `GTM_ID` – Google Tag Manager container. Set to the live site's existing `GTM-PLWTPGRV`; set `""` to switch tracking off.
 - `GSC_VERIFY` – Google Search Console HTML-tag verification code, if you verify that way.
+- `ADS_ID` / `ADS_CONVERSION` – the Google Ads tag the live site already uses. `ADS_CONVERSION_MODE = "pageview"` copies the old site (a "Purchase" conversion on every page load); set it to `"leads"` to fire the conversion only on form sends, phone clicks and WhatsApp clicks – agree this with whoever runs Google Ads first.
+- `HOME_TITLE` / `HOME_H1` / `HOME_META` – the homepage keeps the live site's wording.
 - The site pushes these events to the dataLayer: `contact_call`, `contact_whatsapp`, `contact_email`, `generate_lead` (form sent, with `service`) and `calculator_estimate` (with `kva`). In Tag Manager, add a GA4 event tag for each with a Custom Event trigger of the same name.
 
 ## SEO notes

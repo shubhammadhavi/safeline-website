@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane &amp; Raigad</title>
-<meta name="description" content="Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC.">
+<title>Electrical Contractor in Navi Mumbai | Safeline Electricals</title>
+<meta name="description" content="Safeline Electricals is a licensed electrical contractor in Navi Mumbai offering electrical AMC, substation work, HT/LT systems, earthing, LT panels and industrial electrical services.">
 <link rel="canonical" href="https://safelineelectricals.com/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
-<meta property="og:title" content="Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane &amp; Raigad"><meta property="og:description" content="Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC.">
+<meta property="og:title" content="Electrical Contractor in Navi Mumbai | Safeline Electricals"><meta property="og:description" content="Safeline Electricals is a licensed electrical contractor in Navi Mumbai offering electrical AMC, substation work, HT/LT systems, earthing, LT panels and industrial electrical services.">
 <meta property="og:url" content="https://safelineelectricals.com/"><meta property="og:image" content="https://safelineelectricals.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17047299447"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17047299447');gtag('event','conversion',{'send_to':'AW-17047299447/xde1CMLT-8caEPfK5MA_','transaction_id':''});</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PLWTPGRV');</script>
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
 <link rel="icon" href="img/emblem.png">
@@ -180,6 +182,7 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 .mbar a.q{background:var(--red);color:#fff}
 @media(max-width:860px){.mbar{display:grid}}
 
+.hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
 .dir .mono{color:#fff}
 footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
 @media(max-width:960px){footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -297,7 +300,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 </div></header><main id="top">
 <section class="hero"><div class="wrap">
  <div>
-  <h1>A-Class licensed electrical contractor in Navi Mumbai – HT &amp; LT works since 1997</h1>
+  <h1>Safeline Electrical Contractor in Navi Mumbai</h1><p class="sub">A-Class licensed · HT &amp; LT works since 1997</p>
   <p>Substations, LT panels, HT cabling up to 33 kV, MSEDCL load sanction and electrical AMC – executed by an A-Class Government licensed contractor based in Taloja MIDC, Navi Mumbai, serving Navi Mumbai, Thane &amp; Raigad.</p>
   <div class="cta">
    <a class="btn btn-red" href="#contact" data-svc=""><svg aria-hidden="true" focusable="false" class="i"><use href="#i-quote"/></svg>Request a quote</a>
@@ -463,7 +466,9 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
-const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(x){}};window.sfTrack=track;
+const ADSLEAD="";
+const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}));
+ if(ADSLEAD&&window.gtag&&['generate_lead','contact_call','contact_whatsapp'].includes(e))gtag('event','conversion',{send_to:ADSLEAD});}catch(x){}};window.sfTrack=track;
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
  if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');else if(h.startsWith('mailto:'))track('contact_email');});
 const ddb=$('ddb'),ddp=$('ddp');

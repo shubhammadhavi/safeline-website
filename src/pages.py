@@ -7,6 +7,18 @@ GTM_ID = "GTM-PLWTPGRV"
 # Google Search Console HTML-tag verification code (the content="..." value). Leave "" if verified another way.
 GSC_VERIFY = ""
 
+# Google Ads tag that the live site loads on every page.
+ADS_ID = "AW-17047299447"
+ADS_CONVERSION = "AW-17047299447/xde1CMLT-8caEPfK5MA_"
+# "pageview" = fire the conversion on every page load, exactly like the old site (counts every visit as a "Purchase").
+# "leads"    = fire it only on real enquiries: form sent, phone click, WhatsApp click.
+ADS_CONVERSION_MODE = "pageview"
+
+# Homepage keeps the live site's title, H1 and description (it ranks for "electrical contractor navi mumbai").
+HOME_TITLE = "Electrical Contractor in Navi Mumbai | Safeline Electricals"
+HOME_H1 = "Safeline Electrical Contractor in Navi Mumbai"
+HOME_META = "Safeline Electricals is a licensed electrical contractor in Navi Mumbai offering electrical AMC, substation work, HT/LT systems, earthing, LT panels and industrial electrical services."
+
 UPDATED = "1 December 2026"
 
 # ---------------------------------------------------------------- clients

@@ -31,6 +31,7 @@ esc = html.escape
 STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
 STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
 STYLE += """
+.hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
 .dir .mono{color:#fff}
 footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
 @media(max-width:960px){footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -164,7 +165,9 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
-const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(x){}};window.sfTrack=track;
+const ADSLEAD=%s;
+const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}));
+ if(ADSLEAD&&window.gtag&&['generate_lead','contact_call','contact_whatsapp'].includes(e))gtag('event','conversion',{send_to:ADSLEAD});}catch(x){}};window.sfTrack=track;
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
  if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');else if(h.startsWith('mailto:'))track('contact_email');});
 const ddb=$('ddb'),ddp=$('ddp');
@@ -196,7 +199,7 @@ if($('f')){$('f').addEventListener('submit',ev=>{
 $('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}
 $('yr').textContent=new Date().getFullYear();
 }
-</script>""" % ("true" if MODE == "deploy" else "false")
+</script>""" % ("true" if MODE == "deploy" else "false", json.dumps(PG.ADS_CONVERSION if (MODE == "deploy" and PG.ADS_CONVERSION_MODE == "leads") else ""))
 HONEYPOT = '<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'
 CONTACT = CONTACT.replace('<div id="fields">', '<div id="fields">' + HONEYPOT)
 if MODE == "deploy":
@@ -207,6 +210,12 @@ if MODE == "deploy":
 GSC = f'\n<meta name="google-site-verification" content="{PG.GSC_VERIFY}">' if PG.GSC_VERIFY else ""
 GTM = (f"\n<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{PG.GTM_ID}');</script>"
        if PG.GTM_ID and MODE == "deploy" else "")
+ADS = ""
+if PG.ADS_ID and MODE == "deploy":
+    ADS = (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={PG.ADS_ID}"></script>'
+           f"\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{PG.ADS_ID}');"
+           + (f"gtag('event','conversion',{{'send_to':'{PG.ADS_CONVERSION}','transaction_id':''}});" if PG.ADS_CONVERSION_MODE == "pageview" else "")
+           + "</script>")
 def head(title, meta, canon, ld):
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -221,7 +230,7 @@ def head(title, meta, canon, ld):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">{GSC}{GTM}
+<meta name="twitter:card" content="summary_large_image">{GSC}{ADS}{GTM}
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -326,7 +335,7 @@ def home_page():
     body = h[h.index("<main"):h.index("</main>") + len("</main>")]
     # hero H1 keeps the "Electrical Contractor in Navi Mumbai" phrase the old homepage ranked for
     body = body.replace("<h1>HT &amp; LT electrical contracting for industry, since 1997</h1>",
-                        "<h1>A-Class licensed electrical contractor in Navi Mumbai – HT &amp; LT works since 1997</h1>")
+                        f"<h1>{esc(PG.HOME_H1)}</h1><p class=\"sub\">A-Class licensed · HT &amp; LT works since 1997</p>")
     body = body.replace("in Taloja MIDC, Navi Mumbai.</p>", "in Taloja MIDC, Navi Mumbai, serving Navi Mumbai, Thane &amp; Raigad.</p>")
     cards = []
     icons = {"Substations & HT": "sub", "LT & building services": "panel", "Maintenance & approvals": "wrench", "Lighting & equipment": "light"}
@@ -356,8 +365,8 @@ def home_page():
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
     body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/hero-substation.webp" alt="Outdoor electrical substation with transformers and overhead structure" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
     canon = SITE
-    title = "Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane & Raigad"
-    meta = "Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC."
+    title = PG.HOME_TITLE
+    meta = PG.HOME_META
     return head(title, meta, canon, [BIZ, faq_ld(F)]) + tophead(True) + body + "\n" + FOOTER + "\n" + MBAR + "\n" + SCRIPT + "\n</body>\n</html>\n"
 
 def simple_page(slug, title, meta, h1, intro, body, extra_js="", contact=True, crumb="", ld_extra=None, noindex=False, mid=None):
