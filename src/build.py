@@ -30,10 +30,12 @@ esc = html.escape
 STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
 STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
 STYLE += """
+body{overflow-wrap:break-word}.crumb a,footer li a{display:inline-block;min-height:24px;line-height:24px}
+.x{transition:background-color .2s,color .2s}.x:hover{background:var(--soft);color:var(--ink)}
 .glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
-.glance .gb{padding:18px 24px 20px}.cap{font-size:12px;color:#7a857d;padding:6px 24px 0;margin:0}
+.glance .gb{padding:18px 24px 20px}.cap{font-size:13px;color:var(--mute);padding:6px 24px 0;margin:0}
 .svc>img{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:8/5;object-fit:cover;border-radius:10px 10px 0 0;height:auto}
-.hero figure{margin:0}.hero figcaption{font-size:12px;color:#b9d0b9;margin-top:6px}
+.hero figure{margin:0}.hero figcaption{font-size:13px;color:var(--mute);margin-top:6px}.scene{box-shadow:0 1px 3px #0000001a}
 .calc table input,.calc table select{margin:0;min-height:42px}
 .calc td{padding:8px 6px}.calc th{width:auto}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -47,15 +49,15 @@ STYLE += """
 .svc ul{columns:2;column-gap:28px}.svc li{break-inside:avoid}@media(max-width:600px){.svc ul{columns:1}}
 footer .copy{display:block}
 footer .sv{columns:2;column-gap:24px}footer .sv li{break-inside:avoid}
-.phero{background:var(--g);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.phero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .phero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
-.phero h1{color:#fff;font-size:clamp(28px,3.6vw,42px)}.phero p{color:#d5e4d5;font-size:17px;max-width:62ch}
-.phero .btn-line{color:#fff}.phero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.crumb{font-size:14px;color:#b9d0b9;margin:0 0 14px}.crumb a{color:#e6efe6}
-.glance{background:#fff;color:#18201a;border-radius:10px;padding:22px 24px}
-.glance b{display:block;font:700 15px Archivo,sans-serif;margin-bottom:10px;color:#173d1e}
-.glance ul{list-style:none;margin:0;padding:0}.glance li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #e6ebe6;font-size:15px}
-.glance li:first-child{border-top:0}.glance svg{color:#1f7a2e;margin-top:2px}
+.phero h1{color:var(--ink);font-size:clamp(28px,3.6vw,42px)}.phero p{color:var(--mute);font-size:17px;max-width:62ch}
+.phero .btn-line{color:var(--acc)}.phero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--acc)}
+.glance{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+.glance b{display:block;font:700 15px Archivo,sans-serif;margin-bottom:10px;color:var(--acc)}
+.glance ul{list-style:none;margin:0;padding:0}.glance li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.glance li:first-child{border-top:0}.glance svg{color:var(--acc2);margin-top:2px}
 @media(max-width:860px){.phero .wrap{grid-template-columns:minmax(0,1fr)}}
 .sv-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,56px);align-items:start}
 .sv-main article h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.sv-main article h2:first-child{margin-top:0}
@@ -122,13 +124,19 @@ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove
 if($('f')){$('f').addEventListener('submit',ev=>{
  ev.preventDefault();
  const v=k=>$(k).value.trim();
- if(!v('n')||!v('s')||v('p').replace(/\\D/g,'').length<10){$('err').textContent='Please add your name, a 10-digit phone number and the service you need.';return;}
+ const chk=[['n',!v('n'),'Please enter your name.'],['p',v('p').replace(/\\D/g,'').length<10,'Please enter a 10-digit phone number.'],['s',!v('s'),'Please select a service.']];
+ let first=null;
+ for(const [id,bad,msg] of chk){const el=$(id);el.removeAttribute('aria-invalid');const old=$(id+'-e');if(old)old.remove();
+  if(bad){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id+'-e');el.insertAdjacentHTML('afterend',`<span class="ferr" id="${id}-e">${msg}</span>`);first=first||el;}}
+ if(first){$('err').textContent='Please correct the highlighted fields.';first.focus();return;}
  $('err').textContent='';
+ const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='Sending…';
  const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:''};
- if(DEPLOY){try{fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).catch(()=>{})}catch(e){}}
+ const sent=DEPLOY?fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
  const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\\n');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
- $('fields').style.display='none';$('done').classList.add('show');
+ sent.then(res=>{btn.disabled=false;btn.textContent=bt;const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
+  if(!(res&&res.ok)){h.textContent='We could not email your enquiry';pp.textContent='Please send it to us on WhatsApp below (your details are filled in), or call us directly.';}$('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();});
 });
 $('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}
 $('yr').textContent=new Date().getFullYear();
@@ -209,7 +217,7 @@ def service_page(s):
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
  </div>
- <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.jpg" alt="{name}" width="400" height="250"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
+ <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.webp" alt="Representative photo – {name.lower()}" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
@@ -259,7 +267,7 @@ def home_page():
               "Lighting & equipment": "Outdoor lighting for industrial areas, plus equipment on hire."}
     for g in GROUPS:
         items = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S if s["group"] == g)
-        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.jpg" alt="" width="400" height="250" loading="lazy"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
+        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="Representative photo – {esc(g.lower())}" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
     body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + "</div>")
     body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
                         f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
@@ -275,7 +283,7 @@ def home_page():
     body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), CONTACT)
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
-    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/hero-substation.jpg" alt="Outdoor electrical substation" width="800" height="500"><figcaption>Representative image</figcaption></figure>')
+    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/hero-substation.webp" alt="Outdoor electrical substation with transformers and overhead structure" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
     canon = SITE
     title = "Safeline Electricals | A-Class Licensed Electrical Contractor in Navi Mumbai, Thane & Raigad"
     meta = "Safeline Electricals – Government licensed A-Class electrical contractor in Taloja MIDC, Navi Mumbai since 1997. Substations, HT/LT cabling up to 33 kV, LT panels, MSEDCL liaisoning and electrical AMC."
@@ -298,6 +306,7 @@ CALC_BODY = """<section class="band calc"><div class="wrap">
  <p class="lead">Add each machine or group of equipment with its rating. Use the quick-add buttons, then edit the numbers.</p>
  <div class="ctl" id="pre"></div>
  <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Equipment</th><th>Qty</th><th>Rating</th><th>Unit</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="empty" role="status" hidden style="color:var(--mute)">No loads added yet. Use the buttons above to add your equipment.</p>
  <div class="ctl"><button class="btn btn-line" type="button" id="add" style="color:light-dark(#173d1e,#9bd59b)">+ Add a row</button></div>
  <h2 style="margin-top:1.4em">2. Assumptions</h2>
  <div class="set">
@@ -323,17 +332,19 @@ const $=id=>document.getElementById(id);
 const P=[['Motor',1,7.5,'kW'],['Motor (HP)',1,10,'HP'],['Lighting',1,5,'kW'],['AC unit',1,2,'kW'],['Heater / oven',1,15,'kW'],['Compressor',1,22,'kW']];
 const T=[63,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500];
 const rows=$('rows');
-const row=(n='',q=1,r='',un='kW')=>{const tr=document.createElement('tr');tr.innerHTML=`<td><input aria-label="Equipment" value="${n}"></td><td><input aria-label="Quantity" type="number" min="0" value="${q}" inputmode="numeric"></td><td><input aria-label="Rating" type="number" min="0" step="0.1" value="${r}" inputmode="decimal"></td><td><select aria-label="Unit"><option${un=='kW'?' selected':''}>kW</option><option${un=='HP'?' selected':''}>HP</option></select></td><td><button type="button" class="x" aria-label="Remove row">×</button></td>`;rows.appendChild(tr);calc();};
+const row=(n='',q=1,r='',un='kW')=>{const tr=document.createElement('tr');tr.innerHTML=`<td><input aria-label="Equipment" value="${n}"></td><td><input aria-label="Quantity" type="number" min="0" value="${q}" inputmode="numeric"></td><td><input aria-label="Rating" type="number" min="0" step="0.1" value="${r}" inputmode="decimal"></td><td><select aria-label="Unit"><option${un=='kW'?' selected':''}>kW</option><option${un=='HP'?' selected':''}>HP</option></select></td><td><button type="button" class="x" aria-label="Remove row"><span aria-hidden="true">×</span></button></td>`;rows.appendChild(tr);calc();};
 $('pre').innerHTML=P.map((p,i)=>`<button type="button" class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" data-i="${i}">+ ${p[0]}</button>`).join('');
 $('pre').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)row(...P[b.dataset.i])});
 $('add').addEventListener('click',()=>row());
-rows.addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.closest('tr').remove();calc()}});
+rows.addEventListener('click',e=>{const x=e.target.closest('.x');if(x){const tr=x.closest('tr'),nx=tr.nextElementSibling||tr.previousElementSibling;tr.remove();calc();(nx?nx.querySelector('input'):$('add')).focus()}});
 document.addEventListener('input',e=>{if(e.target.closest('.calc'))calc()});
 let last={};
 function calc(){let kw=0;const items=[];for(const tr of rows.rows){const [n,q,r,u]=tr.querySelectorAll('input,select');const k=(+q.value||0)*(+r.value||0)*(u.value=='HP'?0.746:1);kw+=k;if(k)items.push(`${n.value||'Load'}: ${q.value} x ${r.value} ${u.value}`)}
  const df=Math.min(100,Math.max(10,+$('df').value||80))/100,pf=Math.min(1,Math.max(0.5,+$('pf').value||0.9));const kva=kw*df/pf;const need=kva*1.2;const t=T.find(x=>x>=need);
  $('o1').textContent=kw.toFixed(1)+' kW';$('o2').textContent=Math.round(kva)+' kVA';$('o3').textContent=kva?(t?t+' kVA':'Above 2500 kVA'):'–';
- last={kw,kva,t,items,df,pf}}
+ last={kw,kva,t,items,df,pf};
+ [...rows.rows].forEach((tr,i)=>{const nm=tr.querySelector('input').value.trim();tr.querySelector('.x').setAttribute('aria-label','Remove '+(nm||'row '+(i+1)))});
+ $('empty').hidden=rows.rows.length>0;$('tbl').hidden=rows.rows.length===0;$('sendest').disabled=!kva}
 $('sendest').addEventListener('click',()=>{if($('s'))$('s').value='MSEDCL Load Sanction';$('k').value=Math.round(last.kva||0);
  $('m').value=`Load estimate: connected ${last.kw.toFixed(1)} kW, max demand ~${Math.round(last.kva)} kVA (DF ${Math.round(last.df*100)}%, PF ${last.pf}).\\n`+last.items.join('\\n');
  $('contact').scrollIntoView();setTimeout(()=>$('n').focus({preventScroll:true}),400)});
@@ -358,24 +369,37 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
 </div></section>"""
 EXTRA_PAGES = ["load-calculator", "careers"]
 
+NAMES = {"n":"name","c":"company","p":"phone","e":"email","s":"service","l":"site","k":"load","t":"timeline","h":"source","m":"message"}
+def polish(h):
+    h = h.replace("light-dark(#173d1e,#9bd59b)", "var(--acc)").replace("light-dark(var(--g),#9bd59b)", "var(--acc)")
+    h = re.sub(r'<svg(?![^>]*aria-hidden)(?![^>]*role="img")', '<svg aria-hidden="true" focusable="false"', h)
+    h = re.sub(r'<thead>.*?</thead>', lambda m: m.group(0).replace("<th>", '<th scope="col">'), h, flags=re.S)
+    h = h.replace("<th>", '<th scope="row">')
+    for i, n in NAMES.items():
+        h = h.replace(f'id="{i}"', f'id="{i}" name="{n}"', 1) if f'for="{i}"' in h or f'<label>' in h else h
+    h = re.sub(r'<label>((?:(?!</label>).)*?)<(input|select|textarea) id="(\w+)"', r'<label for="\3">\1<\2 id="\3"', h, flags=re.S)
+    for i in ("n", "p", "s"):
+        h = h.replace(f'id="{i}"', f'id="{i}" aria-required="true"', 1) if f'for="{i}"' in h else h
+    return h
+
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, "img"))
 for f in os.listdir(os.path.join(os.path.dirname(__file__), "img")):
     pass
 shutil.rmtree(os.path.join(OUT, "img")); shutil.copytree(os.path.join(os.path.dirname(__file__), "img"), os.path.join(OUT, "img"))
-open(os.path.join(OUT, "index" + EXT), "w", encoding="utf-8").write(home_page())
+open(os.path.join(OUT, "index" + EXT), "w", encoding="utf-8").write(polish(home_page()))
 for s in S:
-    open(os.path.join(OUT, u(s["slug"])), "w", encoding="utf-8").write(service_page(s))
-open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(simple_page("load-calculator",
+    open(os.path.join(OUT, u(s["slug"])), "w", encoding="utf-8").write(polish(service_page(s)))
+open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(polish(simple_page("load-calculator",
     f"Electrical Load & Transformer Size Calculator | Safeline Electricals, Navi Mumbai",
     "Estimate your connected load, maximum demand (kVA) and transformer size before applying for an MSEDCL new connection or load enhancement. Free tool by Safeline Electricals, Navi Mumbai.",
     "Electrical load & transformer size calculator", "A quick planning estimate of your connected load, maximum demand and transformer size – before you apply for a new connection or load enhancement.",
-    CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator"))
-open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(simple_page("careers",
+    CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator")))
+open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(simple_page("careers",
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
     "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
-    CAREERS_BODY, contact=False, crumb="Careers"))
+    CAREERS_BODY, contact=False, crumb="Careers")))
 
 if MODE == "deploy":
     from datetime import date
