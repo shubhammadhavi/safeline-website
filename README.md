@@ -7,7 +7,7 @@ Redesign of [safelineelectricals.com](https://safelineelectricals.com) – A-Cla
 | Folder | What it is |
 |---|---|
 | `site/` | **Ready to upload.** Homepage, services overview, 18 service pages, About / Contact / Clients / Statutory / Tools / Products pages, 3 guides, privacy policy, 404 page, load calculator, careers, `send.php` (form mailer), `.htaccess` redirects, `sitemap.xml`, `robots.txt`, images. |
-| `src/` | Source: `services.py` (all service page content), `pages.py` (company pages, guides, settings, old-URL redirects), `build.py` (generator), `src_index.html` (homepage template + styles), `send.php`, `img/`. |
+| `src/` | Source: `services.py` (all service page content), `calcs.py` (power factor and HT/LT calculators; set `APFC_PRICE_PER_KVAR` to show cost and payback), `pages.py` (company pages, guides, settings, old-URL redirects), `build.py` (generator), `src_index.html` (homepage template + styles), `send.php`, `img/`. |
 
 Pages keep the **same `.php` URLs** as the old site so existing Google rankings carry over.
 

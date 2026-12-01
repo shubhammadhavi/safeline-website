@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HT or LT Connection? Quick Check for MSEDCL Supply | Safeline Electricals</title>
+<meta name="description" content="Free quick check: enter your load in kVA to see the likely MSEDCL supply voltage (LT, 11, 22 or 33 kV), the transformer and equipment your site needs, and the documents to keep ready.">
+<link rel="canonical" href="https://safelineelectricals.com/ht-lt-connection-check.php">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Safeline Electricals">
+<meta property="og:title" content="HT or LT Connection? Quick Check for MSEDCL Supply | Safeline Electricals"><meta property="og:description" content="Free quick check: enter your load in kVA to see the likely MSEDCL supply voltage (LT, 11, 22 or 33 kV), the transformer and equipment your site needs, and the documents to keep ready.">
+<meta property="og:url" content="https://safelineelectricals.com/ht-lt-connection-check.php"><meta property="og:image" content="https://safelineelectricals.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17047299447"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17047299447');gtag('event','conversion',{'send_to':'AW-17047299447/xde1CMLT-8caEPfK5MA_','transaction_id':''});</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PLWTPGRV');</script>
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Navi Mumbai">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://safelineelectricals.com/#business", "name": "Safeline Electricals", "url": "https://safelineelectricals.com/", "logo": "https://safelineelectricals.com/img/logo-header.png", "image": "https://safelineelectricals.com/img/logo-header.png", "telephone": "+91-9372156520", "email": "safelineelectricals@gmail.com", "foundingDate": "1997-02", "founder": {"@type": "Person", "name": "Harish Madavi"}, "address": {"@type": "PostalAddress", "streetAddress": "Plot No. ISP-10, Above Hotel Jaimatadi, Opp. Aditya Birla Company, MIDC Taloja Industrial Area", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 19.0558691, "longitude": 73.1055177}, "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://safelineelectricals.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://safelineelectricals.com/calculators.php"}, {"@type": "ListItem", "position": 3, "name": "HT or LT check", "item": "https://safelineelectricals.com/ht-lt-connection-check.php"}]}]}</script>
+<style>
+/* VOICE: plain, factual, engineering-firm serious; built for procurement & plant engineers.
+   IDEA: a contractor's prequalification file – licence, scope, clients, contact – laid out clearly.
+   PICTURE: a drawn outdoor substation (transformer, H-pole, lines) on the brand's deep green.
+   COLOUR and TYPE: logo green #14330a as the dominant field, white, logo red only for actions; Archivo + Inter.
+   LAYOUT: white header with logo → green hero with enquiry buttons → credentials strip → services → process → clients → about → form → footer. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0f1511);--soft:light-dark(#f3f6f2,#151d17);--ink:light-dark(#18201a,#e8ede8);--mute:light-dark(#4b5650,#b3bdb5);
+--line:light-dark(#dfe5df,#26322a);--hero:light-dark(#f6f8f5,#121a14);--acc:var(--acc);--acc2:light-dark(#1f7a2e,#8fd18f);--g:#173d1e;--g2:#0f2a14;--gl:light-dark(#e6efe4,#1b2a1e);--red:#d93a2b;--redh:#b92e21;--card:light-dark(#fff,#131b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn{cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--redh)}
+.btn-line:hover{background:light-dark(#eef3ee,#1b2a1e)}
+a{transition:color .2s}select,summary,label{cursor:pointer}input,textarea{cursor:text}
+.btn[disabled]{opacity:.6;cursor:wait}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.btn-line{border-color:currentColor;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none}
+
+/* top bar + header */
+.top{background:light-dark(#f3f5f2,#0c120e);color:var(--mute);border-bottom:1px solid var(--line);font-size:14px;padding:8px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top a{text-decoration:none;color:var(--ink);display:inline-block;min-height:24px;line-height:24px}.top a:hover{color:var(--acc)}
+@media(max-width:600px){.top .wrap>span:first-child{display:none}}
+header{position:sticky;top:0;z-index:20;background:#fff;color:#18201a;border-bottom:1px solid #e3e8e3;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo img{height:54px;width:auto;display:block}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:6px;transition:background-color .2s,color .2s}
+nav a:hover{background:#eef3ee;color:#173d1e}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #cfd8cf;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Inter;color:#18201a}
+@media(max-width:960px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3}
+ nav.open{display:flex}.menu{display:block}header .hq{display:none}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,50px);color:var(--ink)}
+.hero p{color:var(--mute);font-size:18px;max-width:56ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero .btn-line{color:var(--acc)}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink);padding:0;margin:0;list-style:none}
+.badges li{display:flex;gap:7px;align-items:center}
+.badges svg{color:var(--acc2)}
+.scene{width:100%;height:auto;display:block;border-radius:10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* credentials strip */
+.facts{background:var(--bg);border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facts div{border-left:3px solid var(--g);padding-left:14px}
+.facts b{display:block;font:700 24px Archivo,sans-serif;color:var(--acc)}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.svc .ic{width:46px;height:46px;border-radius:8px;background:var(--gl);color:var(--acc);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:26px;height:26px}
+.svc ul{margin:0 0 18px;padding-left:18px;color:var(--mute);font-size:15px}
+.svc li{margin:3px 0}
+.svc button{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--acc);font:600 15px Inter;padding:10px 0;cursor:pointer;min-height:44px}
+.svc button:hover{text-decoration:underline}
+@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* highlight: liaisoning */
+.hl{background:var(--gl)}
+.hl .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.hl ol{margin:0;padding-left:20px}.hl li{margin:6px 0}
+@media(max-width:760px){.hl .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;counter-reset:s;list-style:none;padding:0}
+.steps li{position:relative;padding:44px 18px 0 0}
+.steps li::before{content:"";position:absolute;top:13px;left:28px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li span.d{position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center}
+.steps li span.d svg{width:16px;height:16px}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 18px 46px}.steps li::before{top:30px;left:13px;right:auto;bottom:0;width:2px;height:auto}}
+
+/* clients */
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.cl h3{font-size:16px;color:var(--mute);font-family:Inter;font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 12px;font-size:14.5px}
+.chips small{color:var(--mute)}
+@media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}}
+
+/* about + credentials */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.dir{display:flex;gap:16px;align-items:center;margin:22px 0}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 22px Archivo;flex:none}
+.dir b{display:block;font-size:18px}.dir span{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:46%;font-weight:500;color:var(--mute)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 16px}
+
+/* contact */
+.ct{background:var(--soft);color:var(--ink);border-top:1px solid var(--line)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px)}
+.ct h2{color:var(--ink)}.ct p{color:var(--mute)}
+.cinfo{list-style:none;padding:0;margin:24px 0 0}
+.cinfo li{display:flex;gap:12px;margin:0 0 16px;color:var(--ink)}
+.cinfo svg{color:var(--acc2);margin-top:3px}
+.cinfo a{color:var(--acc)}
+form{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 3px #0000000d;border-radius:10px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+label i{color:var(--red);font-style:normal}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid light-dark(#c9d2c9,#34423a);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.err{color:light-dark(#b42318,#ff8a7a);font-size:14px;min-height:20px;margin:0 0 8px}
+[aria-invalid=true]{border-color:light-dark(#b42318,#ff8a7a)!important;box-shadow:0 0 0 1px light-dark(#b42318,#ff8a7a)}
+.ferr{display:block;color:light-dark(#b42318,#ff8a7a);font-weight:500;font-size:13px;margin-top:4px}
+.done{display:none;text-align:center;padding:12px 0}
+.done.show{display:block}
+.done .btn{margin:6px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:860px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--g2);color:#bcd0bc;padding:48px max(5vw,16px) 96px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .em{width:72px;height:72px;background:#fff;border-radius:50%;padding:4px;margin-bottom:12px}
+footer h3{color:#fff;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:underline}
+.copy{display:block;border-top:1px solid #2b4a30;margin-top:32px;padding-top:18px;font-size:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){footer{padding-bottom:48px}}
+
+/* mobile action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-top:1px solid #dfe5df;box-shadow:0 -4px 16px #0002}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;text-decoration:none;font:600 13px Inter;color:#173d1e}
+.mbar a.q{background:var(--red);color:#fff}
+@media(max-width:860px){.mbar{display:grid}}
+
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero .sub{font:600 clamp(18px,2vw,22px) Archivo,sans-serif;color:var(--acc2);margin:-4px 0 14px}
+.dir .mono{color:#fff}
+footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
+@media(max-width:960px){footer .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){footer .wrap:first-child{grid-template-columns:minmax(0,1fr)}}
+.note a{color:var(--acc)}
+.prose{max-width:760px}.prose h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.prose ul{padding-left:20px}.prose li{margin:6px 0}.prose a{color:var(--acc)}
+.prose table{margin:12px 0 18px}.meta{color:var(--mute);font-size:15px;margin:0}
+.src{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);font-size:15px}.src li{overflow-wrap:anywhere}
+.ctabox{margin-top:2em;background:var(--gl);border-radius:10px;padding:22px 24px}.ctabox h2{margin-top:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+.card2{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card)}.card2 h2,.card2 h3{margin-top:0}
+.plist{columns:2;column-gap:32px;padding-left:20px}.plist li{break-inside:avoid;margin:6px 0}@media(max-width:600px){.plist{columns:1}}
+.plist a{color:var(--acc)}
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
+.ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(820px,92vw);background:#fff;color:#18201a;border:1px solid #dfe5df;border-radius:10px;box-shadow:0 12px 32px #0000001f;padding:22px 24px;z-index:40}
+.ddg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ddh{font:700 13px Inter,sans-serif;color:#4b5650;margin:0 0 8px}
+.ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
+.ddp li a:hover{color:#173d1e;text-decoration:underline}
+.ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
+@media(max-width:960px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
+ .ddp{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:2px solid #dfe5df;border-radius:0;padding:4px 0 8px 14px;margin:0 0 6px 12px}
+ .ddg{grid-template-columns:minmax(0,1fr);gap:10px}}
+.sgroup{margin-top:40px}.sgroup:first-of-type{margin-top:28px}.sgroup>h2{font-size:clamp(22px,2.4vw,28px)}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.scard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.scard:hover,.scard:focus-within{border-color:#b9c7b9;box-shadow:0 6px 18px #0000001a}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.scard div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.scard h3{font-size:18px;margin-bottom:8px}.scard h3 a{color:var(--ink);text-decoration:none;display:inline-block;min-height:24px}
+footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 a:hover{text-decoration:underline}
+.scard h3 a::after{content:"";position:absolute;inset:0}
+.scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
+.scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
+.sjump a:hover{background:var(--soft)}
+@media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scards{grid-template-columns:minmax(0,1fr)}}
+body{overflow-wrap:break-word}.crumb a,footer li a{display:inline-block;min-height:24px;line-height:24px}
+.x{transition:background-color .2s,color .2s}.x:hover{background:var(--soft);color:var(--ink)}
+.glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.glance .gb{padding:18px 24px 20px}.cap{font-size:13px;color:var(--mute);padding:6px 24px 0;margin:0}
+.svc>img{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:8/5;object-fit:cover;border-radius:10px 10px 0 0;height:auto}
+.hero figure{margin:0}.hero figcaption{font-size:13px;color:var(--mute);margin-top:6px}.scene{box-shadow:0 1px 3px #0000001a}
+.calc table input,.calc table select{margin:0;min-height:42px}
+.calc td{padding:8px 6px}.calc th{width:auto}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.res div{background:var(--gl);border-radius:8px;padding:14px 16px}.res b{display:block;font:700 clamp(22px,3vw,30px) Archivo,sans-serif;color:var(--acc);white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.ctl button{min-height:44px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}
+.x{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);min-height:42px;min-width:42px;cursor:pointer;font-size:18px}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.svc ul a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.svc ul a:hover{color:var(--acc);border-color:currentColor}
+.svc ul{columns:2;column-gap:28px}.svc li{break-inside:avoid}@media(max-width:600px){.svc ul{columns:1}}
+footer .copy{display:block}
+footer .sv{columns:2;column-gap:24px}footer .sv li{break-inside:avoid}
+.phero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.phero h1{color:var(--ink);font-size:clamp(28px,3.6vw,42px)}.phero p{color:var(--mute);font-size:17px;max-width:62ch}
+.phero .btn-line{color:var(--acc)}.phero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--acc)}
+.glance{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+.glance b{display:block;font:700 15px Archivo,sans-serif;margin-bottom:10px;color:var(--acc)}
+.glance ul{list-style:none;margin:0;padding:0}.glance li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.glance li:first-child{border-top:0}.glance svg{color:var(--acc2);margin-top:2px}
+@media(max-width:860px){.phero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sv-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,56px);align-items:start}
+.sv-main article h2{font-size:clamp(22px,2.4vw,28px);margin-top:1.6em}.sv-main article h2:first-child{margin-top:0}
+.sv-main article ul{padding-left:20px}.sv-main article li{margin:5px 0}
+.sv-main article a{color:var(--acc)}
+table.spec th{width:38%}
+.areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.areas li{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.areas b{display:block;color:var(--ink);font-size:16px}
+aside .card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card);margin-bottom:20px}
+aside .card .btn{width:100%;margin-top:10px}aside .card .btn-line{color:var(--acc)}
+aside h3{font-size:17px}aside ul{list-style:none;padding:0;margin:0}aside li a{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}
+aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color:var(--acc)}
+@media(min-width:961px){aside{position:sticky;top:96px}}
+@media(max-width:960px){.sv-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 12.5l5 5L20 6.5"/></symbol>
+ <symbol id="i-quote" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+ <symbol id="i-sub" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 21V9h16v12M8 9V5M12 9V3M16 9V5M3 21h18M8 13h8v4H8z"/></symbol>
+ <symbol id="i-panel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 3h14v18H5zM12 3v18M8 7h1M8 11h1M15 7h1M15 11h1M8 16h1M15 16h1"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M15 4a5 5 0 0 0-5.8 6.4L3 16.6 7.4 21l6.2-6.2A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/></symbol>
+ <symbol id="i-light" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21V8M8 21h8M6 4h12l-2 4H8zM9 11l-3 2M15 11l3 2"/></symbol>
+ <symbol id="i-lift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 17h12v-4h4l3 4v2H2zM6 13l6-9M10 4h5v3h-5M5 21a1.5 1.5 0 1 0 0-.1M17 21a1.5 1.5 0 1 0 0-.1"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+<div class="top"><div class="wrap">
+ <span>Plot No. ISP-10, MIDC Taloja Industrial Area, Navi Mumbai 410208</span>
+ <span><a href="tel:+919372156520">+91 93721 56520</a> &nbsp;·&nbsp; <a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></span>
+</div></div>
+
+<header><div class="wrap">
+ <a class="logo" href="/" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services<svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ddp" id="ddp" hidden><div class="ddg"><div><p class="ddh">Substations &amp; HT</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div><div><p class="ddh">LT &amp; building services</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li></ul></div><div><p class="ddh">Maintenance &amp; approvals</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul></div><div><p class="ddh">Lighting &amp; equipment</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul></div></div><a class="ddall" href="services.php">View all services →</a></div></div><a href="profile.php">About</a><a href="clients.php">Clients</a><a href="blog.php">Guides</a><a href="calculators.php">Calculators</a><a href="contact.php">Contact</a></nav>
+ <a class="btn btn-red hq" href="#contact" data-svc="">Request a quote</a>
+</div></header>
+<main id="top">
+<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+ <div><p class="crumb"><a href="/">Home</a> › <a href="calculators.php">Calculators</a> › HT or LT check</p><h1>HT or LT connection? Quick check</h1><p>Enter your load to see the likely supply voltage, what your site will need and the documents to keep ready.</p></div>
+</div></section>
+<section class="band calc"><div class="wrap">
+ <div class="ab">
+ <div>
+  <h2 style="margin-top:0">1. Tell us about your requirement</h2>
+  <label for="q_kva">Required load (kVA)<input id="q_kva" type="number" min="1" inputmode="decimal" value="450"></label>
+  <p class="meta" style="margin-top:-6px">Not sure? Estimate it with the <a href="load-calculator.php" style="color:var(--acc)">load calculator</a>.</p>
+  <label for="q_type">Connection<select id="q_type"><option value="new">New connection</option><option value="add">Load increase on an existing connection</option></select></label>
+  <label for="q_area">Area<select id="q_area"><option value="nm">Navi Mumbai / Taloja / Panvel</option><option value="22">Thane, Kalyan, Vasai, Palghar or Pen (Raigad) circle</option><option value="oth">Other area in Maharashtra</option></select></label>
+  <label for="q_when">Power needed by<select id="q_when"><option>Within 3 months</option><option>3–6 months</option><option>More than 6 months</option><option>Just planning</option></select></label>
+ </div>
+ <div>
+  <h2 style="margin-top:0">2. What to expect</h2>
+  <div class="res" style="grid-template-columns:repeat(2,minmax(0,1fr))" aria-live="polite">
+   <div><b id="o_v">–</b><span>Likely supply voltage</span></div>
+   <div><b id="o_tx">–</b><span>Transformer you would need</span></div>
+  </div>
+  <div id="o_note" style="font-size:15px"></div>
+  <h3 style="margin-top:16px">Your site will need</h3><ul id="o_need" style="padding-left:20px"></ul>
+  <h3>Keep these documents ready</h3>
+  <ul style="padding-left:20px"><li>Proof of ownership of the premises</li><li>Industrial registration / DIC certificate (for industrial units)</li><li>Single-line diagram or electrical drawing, if available</li><li id="o_bill" hidden>A recent electricity bill for the existing connection</li></ul>
+  <button class="btn btn-red" type="button" id="qsend">Discuss this with our engineer</button>
+ </div>
+ </div>
+ <p class="meta" style="margin-top:20px">Based on the contract demand limits MSEDCL published from MERC's Standards of Performance Regulations, 2014. Limits change from time to time and MSEDCL confirms the supply voltage when it assesses your application. Read more in <a href="guide-ht-vs-lt-connection.php" style="color:var(--acc)">HT or LT connection: which one do you need?</a></p>
+ <p>Related: <a href="msedcl-load-sanction-navi-mumbai.php" style="color:var(--acc)">MSEDCL load sanction</a> · <a href="electrical-substation-installation-navi-mumbai.php" style="color:var(--acc)">Substation work</a> · <a href="calculators.php" style="color:var(--acc)">All calculators</a></p>
+</div></section>
+<section class="band ct" id="contact"><div class="wrap">
+ <div>
+  <h2>Tell us about your requirement</h2>
+  <p>Share the scope and site location. Our engineer will call you back to discuss it and plan a site visit.</p>
+  <ul class="cinfo">
+   <li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-phone"/></svg><span><a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></span></li>
+   <li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg><span><a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener">WhatsApp: +91 93721 56520</a></span></li>
+   <li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-mail"/></svg><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></li>
+   <li><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pin"/></svg><span>Plot No. ISP-10, above Hotel Jaimatadi, opp. Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208<br><a href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
+  </ul>
+ </div>
+ <form id="f" novalidate>
+  <div id="fields"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+   <div class="row">
+    <label for="n">Your name <i>*</i><input id="n" aria-required="true" name="name" autocomplete="name"></label>
+    <label for="c">Company<input id="c" name="company" autocomplete="organization"></label>
+   </div>
+   <div class="row">
+    <label for="p">Phone <i>*</i><input id="p" aria-required="true" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label for="e">Email<input id="e" name="email" type="email" autocomplete="email"></label>
+   </div>
+   <div class="row">
+    <label for="s">Service <i>*</i><select id="s" aria-required="true" name="service"><option value="">Select a service</option><option>Electrical AMC</option><option>Substation Work</option><option>Liaisoning – MSEDCL &amp; PWD</option><option>MSEDCL Load Sanction</option><option>Electrical Inspector Approval</option><option>Transformer Installation</option><option>Earthing System</option><option>L.T. Panels</option><option>Cable Tray</option><option>Street Light Poles</option><option>Boom Lift Rental</option><option>High Mast Lighting</option><option>HT / LT Cable up to 33 kV</option><option>22/11 kV RMU</option><option>HT Joint Kit</option><option>Kiosk (HT Metering Unit)</option><option>DG Sets</option><option>Overhead Line Works up to 33 kV</option><option>Power factor correction (APFC)</option><option>Company profile / vendor registration documents</option><option>Other</option></select></label>
+    <label for="l">Site location<input id="l" name="site" placeholder="e.g. Taloja MIDC"></label>
+   </div>
+   <div class="row"><label for="k">Approx. load (kVA)<input id="k" name="load" inputmode="decimal" placeholder="If known"></label><label for="t">Needed by<select id="t" name="timeline"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div><label for="h">How did you hear about us?<select id="h" name="source"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label><label for="m">Requirement<textarea id="m" name="message" placeholder="Scope, load (KVA), drawings or BOQ available, timeline"></textarea></label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
+   <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy.php">privacy policy</a>.</p>
+  </div>
+  <div class="done" id="done" aria-live="polite">
+   <h3>Thank you – we've received your enquiry.</h3>
+   <p style="color:var(--mute)">Our engineer will call you back. For a faster response, also send it on WhatsApp or call us.</p>
+   <a class="btn btn-red" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg>Send on WhatsApp</a>
+   <a class="btn btn-line" href="tel:+919372156520" style="color:var(--acc)">Call +91 93721 56520</a>
+   <p><button type="button" id="edit" class="btn" style="background:none;color:var(--mute)">Edit enquiry</button></p>
+  </div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div>
+  <img class="em" src="img/emblem.png" alt="" width="72" height="72">
+  <p><b style="color:#fff">Safeline Electricals</b><br>A-Class Government licensed electrical contractor, Navi Mumbai. Est. 1997.</p>
+ </div>
+ <div><h3><a href="services.php" style="color:#fff">Services</a></h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div>
+ <div><h3>Company</h3><ul><li><a href="profile.php">About us</a></li><li><a href="clients.php">Our clients</a></li><li><a href="statuary.php">Statutory details</a></li><li><a href="tools.php">Tools &amp; plant</a></li><li><a href="product.php">Products we supply</a></li><li><a href="blog.php">Guides</a></li><li><a href="calculators.php">Free calculators</a></li><li><a href="careers.php">Careers</a></li><li><a href="privacy-policy.php">Privacy policy</a></li></ul></div><div><h3>Contact</h3><ul>
+  <li><a href="tel:+919372156520">+91 93721 56520</a></li>
+  <li><a href="tel:+918104861607">+91 81048 61607</a></li>
+  <li><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></li>
+  <li>MIDC Taloja, Navi Mumbai 410208</li>
+  
+ </ul></div>
+</div>
+<div class="wrap copy">© <span id="yr">2026</span> Safeline Electricals. All rights reserved.</div>
+</footer>
+<div class="mbar">
+ <a href="tel:+919372156520"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-phone"/></svg>Call</a>
+ <a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+ <a class="q" href="#contact" data-svc=""><svg aria-hidden="true" focusable="false" class="i"><use href="#i-quote"/></svg>Get quote</a>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const WA='919372156520',DEPLOY=true;
+for(const a of document.querySelectorAll('a.wa'))a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa||'Hello Safeline Electricals, I would like a quotation for: ')}`;
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-svc]');
+ if(t&&$('s')){
+  if(t.dataset.svc)$('s').value=t.dataset.svc;
+  if(t.tagName==='BUTTON'){ev.preventDefault();$('contact').scrollIntoView();}
+  setTimeout(()=>$('n').focus({preventScroll:true}),400);
+ }
+});
+const ADSLEAD="";
+const track=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}));
+ if(ADSLEAD&&window.gtag&&['generate_lead','contact_call','contact_whatsapp'].includes(e))gtag('event','conversion',{send_to:ADSLEAD});}catch(x){}};window.sfTrack=track;
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');else if(h.startsWith('mailto:'))track('contact_email');});
+const ddb=$('ddb'),ddp=$('ddp');
+if(ddb){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
+ ddb.addEventListener('click',()=>setDD(ddp.hidden));
+ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))setDD(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddp.hidden){setDD(false);ddb.focus()}});
+ ddp.addEventListener('focusout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('.dd'))setDD(false)});}
+const nav=$('nav'),menu=$('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+if($('f')){$('f').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const v=k=>$(k).value.trim();
+ const chk=[['n',!v('n'),'Please enter your name.'],['p',v('p').replace(/\D/g,'').length<10,'Please enter a 10-digit phone number.'],['s',!v('s'),'Please select a service.']];
+ let first=null;
+ for(const [id,bad,msg] of chk){const el=$(id);el.removeAttribute('aria-invalid');const old=$(id+'-e');if(old)old.remove();
+  if(bad){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id+'-e');el.insertAdjacentHTML('afterend',`<span class="ferr" id="${id}-e">${msg}</span>`);first=first||el;}}
+ if(first){$('err').textContent='Please correct the highlighted fields.';first.focus();return;}
+ $('err').textContent='';
+ const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='Sending…';
+ const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:''};
+ const sent=DEPLOY?fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
+ const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
+ $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ sent.then(res=>{btn.disabled=false;btn.textContent=bt;track('generate_lead',{service:d.service});const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
+  if(!(res&&res.ok)){h.textContent='We could not email your enquiry';pp.textContent='Please send it to us on WhatsApp below (your details are filled in), or call us directly.';}$('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();});
+});
+$('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show')});}
+$('yr').textContent=new Date().getFullYear();
+}
+</script><script>
+{
+const $=id=>document.getElementById(id);
+const T=[63,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000];
+let last=null;
+function run(){
+ const kva=+$('q_kva').value||0,area=$('q_area').value,type=$('q_type').value;
+ let v,need,note='',tx='–';
+ const ht=['A substation with a transformer sized for your load','HT metering kiosk','HT switchgear (RMU or VCB panel)','HT cabling with joints and terminations','Earthing system, tested','PWD Electrical Inspector approval before charging'];
+ if(!kva){v='–';need=[];}
+ else if(kva<=187){v='LT (415 V)';need=['LT metering and main switch','LT distribution panel','Earthing system','Wiring test and completion report'];note='Loads up to about 187 kVA are normally supplied at LT.';}
+ else if(kva<=3000){v='11 kV';need=ht;}
+ else if(kva<=7500){v='22 kV';need=ht;}
+ else if(kva<=10000){v='33 kV';need=ht;if(area==='22')note='Your area is in an MSEDCL circle with a 22 kV network, so a load this size may be supplied at 22 kV or from a dedicated feeder – MSEDCL decides.';}
+ else {v='EHV (66 kV+)';need=['Supply from the transmission network (MSETCL) – a separate process'];note='Loads above 10,000 kVA are normally supplied at extra high voltage.';}
+ if(kva>187&&kva<=10000){const t=T.find(x=>x>=kva*1.2);tx=t?t+' kVA':'More than one transformer';}
+ if(kva>5000&&kva<=10000) note+=(note?' ':'')+'We handle MSEDCL load sanction up to 5000 KVA – contact us to discuss larger loads.';
+ if(type==='add'&&kva>187) note+=(note?' ':'')+'If your existing connection is LT, moving to HT means building a substation.';
+ $('o_v').textContent=v;$('o_tx').textContent=tx;$('o_note').textContent=note;
+ $('o_need').innerHTML=need.map(x=>'<li>'+x+'</li>').join('');$('o_bill').hidden=type!=='add';
+ $('qsend').disabled=!kva;
+ last={kva,v,tx,type,area:$('q_area').selectedOptions[0].text,when:$('q_when').value};
+}
+document.addEventListener('input',e=>{if(e.target.closest('.calc'))run()});
+document.addEventListener('change',e=>{if(e.target.closest('.calc'))run()});
+$('qsend').addEventListener('click',()=>{if(!last||!last.kva)return;window.sfTrack&&sfTrack('calculator_estimate',{tool:'ht_lt_check',kva:last.kva});
+ $('s').value='MSEDCL Load Sanction';$('k').value=last.kva;if($('t'))$('t').value=last.when==='Within 3 months'?'1–3 months':'Just planning';
+ $('m').value=`${last.type==='add'?'Load increase':'New connection'} of about ${last.kva} kVA in ${last.area}. Likely supply: ${last.v}${last.tx!=='–'?', transformer about '+last.tx:''}. Power needed: ${last.when}.`;
+ $('contact').scrollIntoView();setTimeout(()=>$('n').focus({preventScroll:true}),400)});
+run();
+}
+</script>
+</body>
+</html>

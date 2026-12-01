@@ -5,6 +5,7 @@ import sys, os, re, json, shutil, html
 sys.path.insert(0, os.path.dirname(__file__))
 from services import S, LOC, GROUPS, REDIRECTS
 import pages as PG
+import calcs as CL
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "preview"
 EXT = ".php" if MODE == "deploy" else ".html"
@@ -131,7 +132,7 @@ FOOTER = cut("<footer>", "</footer>")
 MBAR = cut('<div class="mbar">', "</div>")
 STEPS = cut('<ol class="steps">', "</ol>")
 
-OPTS = [s["name"] for s in S] + ["Company profile / vendor registration documents", "Other"]
+OPTS = [s["name"] for s in S] + ["Power factor correction (APFC)", "Company profile / vendor registration documents", "Other"]
 SELECT = '<option value="">Select a service</option>' + "".join(f"<option>{esc(o)}</option>" for o in OPTS)
 CONTACT = CONTACT.replace('<select id="s"></select>', f'<select id="s">{SELECT}</select>')
 CONTACT = CONTACT.replace('You can attach it on WhatsApp after sending.</p>', f'You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy{EXT}">privacy policy</a>.</p>')
@@ -139,7 +140,7 @@ EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="dec
  '<label>Needed by<select id="t"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div>'
  '<label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label>')
 CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
-COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Load calculator","load-calculator"),("Careers","careers"),("Privacy policy","privacy-policy")]
+COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
 footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
 FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
 FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
@@ -256,7 +257,7 @@ def services_menu():
 
 NAV_RE = re.compile(r'<nav id="nav">.*?</nav>', re.S)
 def tophead(home):
-    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="load-calculator{EXT}">Load calculator</a><a href="contact{EXT}">Contact</a></nav>', TOPHEAD)
+    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="calculators{EXT}">Calculators</a><a href="contact{EXT}">Contact</a></nav>', TOPHEAD)
     if not home:
         t = t.replace('href="#top"', f'href="{HOME}"')
         for a in ["process", "clients", "about"]:
@@ -274,6 +275,12 @@ AREAS = """<ul class="areas">
 <li><b>Thane</b>Thane district, including Ambarnath</li>
 <li><b>Mumbai</b>Including Wadala; other states depending on project scope</li></ul>"""
 
+def tool_card(slug):
+    t = CL.TOOL_CARDS.get(slug)
+    if not t: return ""
+    return (f'<div class="card"><p class="meta" style="margin:0 0 4px">Free tool</p><h3>{esc(t[1])}</h3>'
+            f'<p style="color:var(--mute);font-size:15px;margin:0">{esc(t[2])}</p>'
+            f'<a class="btn btn-line" href="{t[0]}{EXT}">Open the calculator</a></div>')
 def service_page(s):
     canon = SITE + s["slug"] + ".php"
     others = "".join(f'<li><a href="{u(o["slug"])}"{" aria-current=page" if o is s else ""}>{esc(o["name"])}</a></li>' for o in S)
@@ -324,6 +331,7 @@ def service_page(s):
    <a class="btn btn-red" href="#contact" data-svc="{name}">Request a quote</a>
    <a class="btn btn-line" href="tel:+919372156520">Call +91 93721 56520</a>
   </div>
+  {tool_card(s["slug"])}
   <div class="card"><h3>Our services</h3><ul>{others}</ul></div>
  </aside>
 </div></section>
@@ -456,7 +464,7 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
 </div></section>"""
-EXTRA_PAGES = ["services", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PG.GUIDES]
+EXTRA_PAGES = ["services", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PG.GUIDES]
 def band(inner, soft=False): return f'<section class="band"{" style=\"background:var(--soft)\"" if soft else ""}><div class="wrap">{inner}</div></section>'
 REG_ROWS = [("Government electrical contractor licence","MC-11434 (A-Class)"),("P.W.D. registration","Class “A” (unlimited value of work)"),
             ("MSME certificate","MH27A0057241"),("Udyam registration","Micro enterprise"),("NSIC certificate","NSIC/MUM-AD/GP/RS/S-108MH"),
@@ -547,7 +555,7 @@ PRIVACY = f"""<section class="band"><div class="wrap"><article class="prose">
 <h2>Changes</h2><p>We may update this policy. The date at the top shows the latest version.</p>
 </article></div></section>"""
 NOTFOUND = f"""<section class="band"><div class="wrap prose"><p>The page may have moved or the address may be mistyped. These links will help:</p>
-<ul><li><a href="{HOME}">Home</a></li><li><a href="services{EXT}">All services</a></li><li><a href="load-calculator{EXT}">Load calculator</a></li><li><a href="contact{EXT}">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li></ul></div></section>"""
+<ul><li><a href="{HOME}">Home</a></li><li><a href="services{EXT}">All services</a></li><li><a href="calculators{EXT}">Free calculators</a></li><li><a href="contact{EXT}">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li></ul></div></section>"""
 
 def services_body():
     ids = {g: re.sub(r"[^a-z]+", "-", g.lower()).strip("-") for g in GROUPS}
@@ -588,11 +596,28 @@ open(os.path.join(OUT, "services" + EXT), "w", encoding="utf-8").write(polish(si
     f"All services of Safeline Electricals, A-Class licensed electrical contractor in {LOC}: substations, transformers, HT/LT cabling up to 33 kV, L.T. panels, earthing, MSEDCL liaisoning, electrical AMC, lighting and boom lift rental.",
     "Our services", f"HT and LT electrical works, approvals and maintenance for industry across {LOC} – choose a service for scope, specifications and FAQs.",
     services_body(), crumb="Services")))
+def hub_body():
+    cards = "".join(f'<article class="scard"><div><h3><a href="{sl}{EXT}">{esc(t)}</a></h3><p>{esc(d)}</p><span aria-hidden="true">Open →</span></div></article>' for sl, t, d in CL.CALC_HUB)
+    return band(f'<div class="scards">{cards}</div><p class="meta" style="margin-top:20px">Free planning estimates. Our engineer confirms every figure after a site survey.</p>')
+open(os.path.join(OUT, "calculators" + EXT), "w", encoding="utf-8").write(polish(simple_page("calculators",
+    "Free Electrical Calculators – Power Factor, HT/LT, Load | Safeline Electricals", "Free calculators from Safeline Electricals, Navi Mumbai: power factor savings and APFC size, HT or LT connection check, and load & transformer size.",
+    "Free electrical calculators", "Quick planning tools for plant owners and engineers in Maharashtra.", hub_body(), crumb="Calculators")))
+pf_js = CL.PF_JS.replace("__PRICE__", json.dumps(CL.APFC_PRICE_PER_KVAR))
+open(os.path.join(OUT, "power-factor-calculator" + EXT), "w", encoding="utf-8").write(polish(simple_page("power-factor-calculator",
+    "Power Factor Calculator – Savings & APFC Panel Size | Safeline Electricals, Navi Mumbai",
+    "Free power factor calculator: enter kWh and kVAh from your electricity bill to see your power factor, the extra you are billed each month, and the APFC capacitor size needed.",
+    "Power factor savings calculator", "Find out how much a low power factor adds to your electricity bill, and the capacitor (APFC) panel size that fixes it.",
+    fill(CL.PF_BODY), pf_js, crumb="Power factor calculator", mid=("Calculators","calculators"))))
+open(os.path.join(OUT, "ht-lt-connection-check" + EXT), "w", encoding="utf-8").write(polish(simple_page("ht-lt-connection-check",
+    "HT or LT Connection? Quick Check for MSEDCL Supply | Safeline Electricals",
+    "Free quick check: enter your load in kVA to see the likely MSEDCL supply voltage (LT, 11, 22 or 33 kV), the transformer and equipment your site needs, and the documents to keep ready.",
+    "HT or LT connection? Quick check", "Enter your load to see the likely supply voltage, what your site will need and the documents to keep ready.",
+    fill(CL.HTLT_BODY), CL.HTLT_JS, crumb="HT or LT check", mid=("Calculators","calculators"))))
 open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(polish(simple_page("load-calculator",
     f"Electrical Load & Transformer Size Calculator | Safeline Electricals, Navi Mumbai",
     "Estimate your connected load, maximum demand (kVA) and transformer size before applying for an MSEDCL new connection or load enhancement. Free tool by Safeline Electricals, Navi Mumbai.",
     "Electrical load & transformer size calculator", "A quick planning estimate of your connected load, maximum demand and transformer size – before you apply for a new connection or load enhancement.",
-    CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator")))
+    CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator", mid=("Calculators","calculators"))))
 def W(name, html_): open(os.path.join(OUT, name + EXT), "w", encoding="utf-8").write(polish(html_))
 W("profile", simple_page("profile", f"About Safeline Electricals – Electrical Contractor in Navi Mumbai since 1997", f"Safeline Electricals: A-Class Government licensed electrical contractor in MIDC Taloja, Navi Mumbai, established 1997 by Harish Madavi. Electrical, mechanical and civil work for government, PSU and industry.",
   "About Safeline Electricals", "A-Class Government licensed electrical contractor, established in 1997 in MIDC Taloja, Navi Mumbai.", about_body(), crumb="About us"))
