@@ -30,6 +30,34 @@ esc = html.escape
 STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
 STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
 STYLE += """
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
+.ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(820px,92vw);background:#fff;color:#18201a;border:1px solid #dfe5df;border-radius:10px;box-shadow:0 12px 32px #0000001f;padding:22px 24px;z-index:40}
+.ddg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ddh{font:700 13px Inter,sans-serif;color:#4b5650;margin:0 0 8px}
+.ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
+.ddp li a:hover{color:#173d1e;text-decoration:underline}
+.ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
+@media(max-width:960px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
+ .ddp{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:2px solid #dfe5df;border-radius:0;padding:4px 0 8px 14px;margin:0 0 6px 12px}
+ .ddg{grid-template-columns:minmax(0,1fr);gap:10px}}
+.sgroup{margin-top:40px}.sgroup:first-of-type{margin-top:28px}.sgroup>h2{font-size:clamp(22px,2.4vw,28px)}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.scard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.scard:hover,.scard:focus-within{border-color:#b9c7b9;box-shadow:0 6px 18px #0000001a}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.scard div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.scard h3{font-size:18px;margin-bottom:8px}.scard h3 a{color:var(--ink);text-decoration:none;display:inline-block;min-height:24px}
+footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 a:hover{text-decoration:underline}
+.scard h3 a::after{content:"";position:absolute;inset:0}
+.scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
+.scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
+.sjump a:hover{background:var(--soft)}
+@media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scards{grid-template-columns:minmax(0,1fr)}}
 body{overflow-wrap:break-word}.crumb a,footer li a{display:inline-block;min-height:24px;line-height:24px}
 .x{transition:background-color .2s,color .2s}.x:hover{background:var(--soft);color:var(--ink)}
 .glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
@@ -91,7 +119,7 @@ EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="dec
  '<label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>Other</option></select></label>')
 CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
 footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
-FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', '<div><h3>Services</h3>')
+FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
 FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
 TOPHEAD = TOPHEAD.replace('src="logo.png"', 'src="img/logo-header.png"').replace('<a href="#clients">Clients</a>', '<a href="#clients">Clients</a><a href="load-calculator{x}">Load calculator</a>'.replace('{x}', EXT))
 FOOTER = FOOTER.replace('<li><a href="#contact">Careers – send your CV</a></li>', f'<li><a href="load-calculator{EXT}">Load &amp; transformer calculator</a></li><li><a href="careers{EXT}">Careers</a></li>')
@@ -118,6 +146,12 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
+const ddb=$('ddb'),ddp=$('ddp');
+if(ddb){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
+ ddb.addEventListener('click',()=>setDD(ddp.hidden));
+ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))setDD(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddp.hidden){setDD(false);ddb.focus()}});
+ ddp.addEventListener('focusout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('.dd'))setDD(false)});}
 const nav=$('nav'),menu=$('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
@@ -174,11 +208,19 @@ def head(title, meta, canon, ld):
 {SPRITE}
 """
 
+def services_menu():
+    cols = "".join(
+        f'<div><p class="ddh">{esc(g)}</p><ul>' + "".join(f'<li><a href="{u(x["slug"])}">{esc(x["name"])}</a></li>' for x in S if x["group"] == g) + "</ul></div>"
+        for g in GROUPS)
+    return (f'<div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services'
+            f'<svg class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
+            f'<div class="ddp" id="ddp" hidden><div class="ddg">{cols}</div><a class="ddall" href="services{EXT}">View all services →</a></div></div>')
+
 def tophead(home):
-    t = TOPHEAD
+    t = TOPHEAD.replace('<a href="#services">Services</a>', services_menu())
     if not home:
         t = t.replace('href="#top"', f'href="{HOME}"')
-        for a in ["services", "process", "clients", "about"]:
+        for a in ["process", "clients", "about"]:
             t = t.replace(f'href="#{a}"', f'href="{HOME}#{a}"')
     return t
 
@@ -202,7 +244,7 @@ def service_page(s):
            "areaServed": ["Navi Mumbai", "Thane", "Raigad"], "url": canon},
           {"@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
-              {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "#services"},
+              {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "services.php"},
               {"@type": "ListItem", "position": 3, "name": s["name"], "item": canon}]},
           faq_ld(s["faq"])]
     name = esc(s["name"])
@@ -210,7 +252,7 @@ def service_page(s):
 <main id="top">
 <section class="phero"><div class="wrap">
  <div>
-  <p class="crumb"><a href="{HOME}">Home</a> › <a href="{HOME}#services">Services</a> › {name}</p>
+  <p class="crumb"><a href="{HOME}">Home</a> › <a href="services{EXT}">Services</a> › {name}</p>
   <h1>{esc(s["h1"])}</h1>
   <p>{esc(s["intro"])}</p>
   <div class="cta">
@@ -269,7 +311,7 @@ def home_page():
     for g in GROUPS:
         items = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S if s["group"] == g)
         cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="Representative photo – {esc(g.lower())}" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
-    body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + "</div>")
+    body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + f'</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="services{EXT}">View all services</a></p>')
     body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
                         f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
     G = ['Indian Oil Corporation Ltd. <small>– Taloja, Vashi, Turbhe, Wadala</small>','MIDC <small>– Ambarnath &amp; Alibaug divisions</small>','Steel Authority of India Ltd. <small>– Kalamboli</small>','Central Warehousing Corporation <small>– Dronagiri, Kalamboli</small>','Maharashtra State Warehousing Corporation <small>– Taloja</small>','Indian Institute of Geomagnetism <small>– Navi Mumbai, Alibaug</small>','Police Headquarters, Kalamboli']
@@ -368,7 +410,19 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
 </div></section>"""
-EXTRA_PAGES = ["load-calculator", "careers"]
+EXTRA_PAGES = ["services", "load-calculator", "careers"]
+def services_body():
+    ids = {g: re.sub(r"[^a-z]+", "-", g.lower()).strip("-") for g in GROUPS}
+    jump = '<nav class="sjump" aria-label="Service categories">' + "".join(f'<a href="#{ids[g]}">{esc(g)}</a>' for g in GROUPS) + "</nav>"
+    out = []
+    for g in GROUPS:
+        cards = "".join(
+            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]]}.webp" alt="" width="400" height="250" loading="lazy" decoding="async">'
+            f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
+            for x in S if x["group"] == g)
+        out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
+    return f'<section class="band"><div class="wrap">{jump}{"".join(out)}</div></section>'
+
 
 NAMES = {"n":"name","c":"company","p":"phone","e":"email","s":"service","l":"site","k":"load","t":"timeline","h":"source","m":"message"}
 def polish(h):
@@ -391,6 +445,11 @@ shutil.rmtree(os.path.join(OUT, "img")); shutil.copytree(os.path.join(os.path.di
 open(os.path.join(OUT, "index" + EXT), "w", encoding="utf-8").write(polish(home_page()))
 for s in S:
     open(os.path.join(OUT, u(s["slug"])), "w", encoding="utf-8").write(polish(service_page(s)))
+open(os.path.join(OUT, "services" + EXT), "w", encoding="utf-8").write(polish(simple_page("services",
+    f"Electrical Contracting Services in {LOC} | Safeline Electricals",
+    f"All services of Safeline Electricals, A-Class licensed electrical contractor in {LOC}: substations, transformers, HT/LT cabling up to 33 kV, L.T. panels, earthing, MSEDCL liaisoning, electrical AMC, lighting and boom lift rental.",
+    "Our services", f"HT and LT electrical works, approvals and maintenance for industry across {LOC} – choose a service for scope, specifications and FAQs.",
+    services_body(), crumb="Services")))
 open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(polish(simple_page("load-calculator",
     f"Electrical Load & Transformer Size Calculator | Safeline Electricals, Navi Mumbai",
     "Estimate your connected load, maximum demand (kVA) and transformer size before applying for an MSEDCL new connection or load enhancement. Free tool by Safeline Electricals, Navi Mumbai.",

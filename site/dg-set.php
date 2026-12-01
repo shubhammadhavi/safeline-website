@@ -15,7 +15,7 @@
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://safelineelectricals.com/#business", "name": "Safeline Electricals", "url": "https://safelineelectricals.com/", "logo": "https://safelineelectricals.com/img/logo-header.png", "image": "https://safelineelectricals.com/img/logo-header.png", "telephone": "+91-9372156520", "email": "safelineelectricals@gmail.com", "foundingDate": "1997-02", "founder": {"@type": "Person", "name": "Harish Madavi"}, "address": {"@type": "PostalAddress", "streetAddress": "Plot No. ISP-10, Above Hotel Jaimatadi, Opp. Aditya Birla Company, MIDC Taloja Industrial Area", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 19.0558691, "longitude": 73.1055177}, "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"]}, {"@type": "Service", "name": "DG Set Supply & Installation in Navi Mumbai, Thane & Raigad", "serviceType": "DG Sets", "description": "DG set supply, installation, testing, commissioning, repairs and maintenance in Navi Mumbai, Thane & Raigad – Kirloskar, Cummins, Mahindra, Eicher, Ashok Leyland, Honda and more.", "provider": {"@id": "https://safelineelectricals.com/#business"}, "areaServed": ["Navi Mumbai", "Thane", "Raigad"], "url": "https://safelineelectricals.com/dg-set.php"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://safelineelectricals.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://safelineelectricals.com/#services"}, {"@type": "ListItem", "position": 3, "name": "DG Sets", "item": "https://safelineelectricals.com/dg-set.php"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you service DG sets you didn't install?", "acceptedAnswer": {"@type": "Answer", "text": "Contact us with the make and rating – we provide repairs, spares and preventive maintenance for DG sets."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Electrician", "@id": "https://safelineelectricals.com/#business", "name": "Safeline Electricals", "url": "https://safelineelectricals.com/", "logo": "https://safelineelectricals.com/img/logo-header.png", "image": "https://safelineelectricals.com/img/logo-header.png", "telephone": "+91-9372156520", "email": "safelineelectricals@gmail.com", "foundingDate": "1997-02", "founder": {"@type": "Person", "name": "Harish Madavi"}, "address": {"@type": "PostalAddress", "streetAddress": "Plot No. ISP-10, Above Hotel Jaimatadi, Opp. Aditya Birla Company, MIDC Taloja Industrial Area", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 19.0558691, "longitude": 73.1055177}, "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"]}, {"@type": "Service", "name": "DG Set Supply & Installation in Navi Mumbai, Thane & Raigad", "serviceType": "DG Sets", "description": "DG set supply, installation, testing, commissioning, repairs and maintenance in Navi Mumbai, Thane & Raigad – Kirloskar, Cummins, Mahindra, Eicher, Ashok Leyland, Honda and more.", "provider": {"@id": "https://safelineelectricals.com/#business"}, "areaServed": ["Navi Mumbai", "Thane", "Raigad"], "url": "https://safelineelectricals.com/dg-set.php"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://safelineelectricals.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://safelineelectricals.com/services.php"}, {"@type": "ListItem", "position": 3, "name": "DG Sets", "item": "https://safelineelectricals.com/dg-set.php"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you service DG sets you didn't install?", "acceptedAnswer": {"@type": "Answer", "text": "Contact us with the make and rating – we provide repairs, spares and preventive maintenance for DG sets."}}]}]}</script>
 <style>
 /* VOICE: plain, factual, engineering-firm serious; built for procurement & plant engineers.
    IDEA: a contractor's prequalification file – licence, scope, clients, contact – laid out clearly.
@@ -178,6 +178,34 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 .mbar a.q{background:var(--red);color:#fff}
 @media(max-width:860px){.mbar{display:grid}}
 
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
+.ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(820px,92vw);background:#fff;color:#18201a;border:1px solid #dfe5df;border-radius:10px;box-shadow:0 12px 32px #0000001f;padding:22px 24px;z-index:40}
+.ddg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ddh{font:700 13px Inter,sans-serif;color:#4b5650;margin:0 0 8px}
+.ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
+.ddp li a:hover{color:#173d1e;text-decoration:underline}
+.ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
+@media(max-width:960px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
+ .ddp{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:2px solid #dfe5df;border-radius:0;padding:4px 0 8px 14px;margin:0 0 6px 12px}
+ .ddg{grid-template-columns:minmax(0,1fr);gap:10px}}
+.sgroup{margin-top:40px}.sgroup:first-of-type{margin-top:28px}.sgroup>h2{font-size:clamp(22px,2.4vw,28px)}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.scard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.scard:hover,.scard:focus-within{border-color:#b9c7b9;box-shadow:0 6px 18px #0000001a}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.scard div{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.scard h3{font-size:18px;margin-bottom:8px}.scard h3 a{color:var(--ink);text-decoration:none;display:inline-block;min-height:24px}
+footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 a:hover{text-decoration:underline}
+.scard h3 a::after{content:"";position:absolute;inset:0}
+.scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
+.scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
+.sjump a:hover{background:var(--soft)}
+@media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scards{grid-template-columns:minmax(0,1fr)}}
 body{overflow-wrap:break-word}.crumb a,footer li a{display:inline-block;min-height:24px;line-height:24px}
 .x{transition:background-color .2s,color .2s}.x:hover{background:var(--soft);color:var(--ink)}
 .glance{padding:0;overflow:hidden}.glance>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
@@ -249,14 +277,14 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
  <a class="logo" href="/" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
  <nav id="nav">
-  <a href="/#services">Services</a><a href="/#process">How we work</a><a href="/#clients">Clients</a><a href="load-calculator.php">Load calculator</a><a href="/#about">About</a><a href="#contact">Contact</a>
+  <div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services<svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ddp" id="ddp" hidden><div class="ddg"><div><p class="ddh">Substations &amp; HT</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div><div><p class="ddh">LT &amp; building services</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li></ul></div><div><p class="ddh">Maintenance &amp; approvals</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul></div><div><p class="ddh">Lighting &amp; equipment</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul></div></div><a class="ddall" href="services.php">View all services →</a></div></div><a href="/#process">How we work</a><a href="/#clients">Clients</a><a href="load-calculator.php">Load calculator</a><a href="/#about">About</a><a href="#contact">Contact</a>
  </nav>
  <a class="btn btn-red hq" href="#contact" data-svc="">Request a quote</a>
 </div></header>
 <main id="top">
 <section class="phero"><div class="wrap">
  <div>
-  <p class="crumb"><a href="/">Home</a> › <a href="/#services">Services</a> › DG Sets</p>
+  <p class="crumb"><a href="/">Home</a> › <a href="services.php">Services</a> › DG Sets</p>
   <h1>DG Set Supply &amp; Installation in Navi Mumbai, Thane &amp; Raigad</h1>
   <p>Supply, installation, testing, commissioning, emergency repairs, spares and preventive maintenance of diesel generator sets.</p>
   <div class="cta">
@@ -351,7 +379,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
   <img class="em" src="img/emblem.png" alt="" width="72" height="72">
   <p><b style="color:#fff">Safeline Electricals</b><br>A-Class Government licensed electrical contractor, Navi Mumbai. Est. 1997.</p>
  </div>
- <div><h3>Services</h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div>
+ <div><h3><a href="services.php" style="color:#fff">Services</a></h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div>
  <div><h3>Contact</h3><ul>
   <li><a href="tel:+919372156520">+91 93721 56520</a></li>
   <li><a href="tel:+918104861607">+91 81048 61607</a></li>
@@ -380,6 +408,12 @@ document.addEventListener('click',ev=>{
   setTimeout(()=>$('n').focus({preventScroll:true}),400);
  }
 });
+const ddb=$('ddb'),ddp=$('ddp');
+if(ddb){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
+ ddb.addEventListener('click',()=>setDD(ddp.hidden));
+ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))setDD(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddp.hidden){setDD(false);ddb.focus()}});
+ ddp.addEventListener('focusout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('.dd'))setDD(false)});}
 const nav=$('nav'),menu=$('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
