@@ -155,6 +155,7 @@ def head(title, meta, canon, ld):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{canon}">

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Earthing System Installation Services in Navi Mumbai, Thane &amp; Raigad | Reliable Electrical Safety Solutions</title>
 <meta name="description" content="Earthing system installation in Navi Mumbai, Thane &amp; Raigad – plate, pipe, rod, strip and chemical earthing for industrial, commercial and residential sites.">
 <link rel="canonical" href="https://safelineelectricals.com/earthing-system-installation-navi-mumbai.php">
@@ -21,10 +22,10 @@
    PICTURE: a drawn outdoor substation (transformer, H-pole, lines) on the brand's deep green.
    COLOUR and TYPE: logo green #14330a as the dominant field, white, logo red only for actions; Archivo + Inter.
    LAYOUT: white header with logo → green hero with enquiry buttons → credentials strip → services → process → clients → about → form → footer. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#0f1511);--soft:light-dark(#f3f6f2,#151d17);--ink:light-dark(#18201a,#e8ede8);--mute:light-dark(#4b5650,#b3bdb5);
 --line:light-dark(#dfe5df,#26322a);--hero:light-dark(#f6f8f5,#121a14);--acc:var(--acc);--acc2:light-dark(#1f7a2e,#8fd18f);--g:#173d1e;--g2:#0f2a14;--gl:light-dark(#e6efe4,#1b2a1e);--red:#d93a2b;--redh:#b92e21;--card:light-dark(#fff,#131b15)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
