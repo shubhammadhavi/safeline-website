@@ -16,6 +16,10 @@ RedirectMatch 301 ^/liasoning\.php$ https://safelineelectricals.com/liasoning-wo
 RedirectMatch 301 ^/earthing\-system\.php$ https://safelineelectricals.com/earthing-system-installation-navi-mumbai.php
 RedirectMatch 301 ^/lt\-panels\.php$ https://safelineelectricals.com/lt-panels-supplying-navi-mumbai.php
 RedirectMatch 301 ^/cabal\-tray\.php$ https://safelineelectricals.com/cable-tray-laying-installation-in-navi-mumbai.php
+RedirectMatch 301 ^/high\-mast\-lighting\-solutions\.php$ https://safelineelectricals.com/high-mast-lighting.php
+RedirectMatch 301 ^/projects\.php$ https://safelineelectricals.com/clients.php
+RedirectMatch 301 ^/demo\.php$ https://safelineelectricals.com/
+RedirectMatch 301 ^/default\.php$ https://safelineelectricals.com/
 RedirectMatch 301 ^/chart\.php$ https://safelineelectricals.com/profile.php
 RedirectMatch 301 ^/certificates\.php$ https://safelineelectricals.com/statuary.php
 RedirectMatch 301 ^/links\.php$ https://safelineelectricals.com/services.php

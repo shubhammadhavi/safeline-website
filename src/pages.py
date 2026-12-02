@@ -155,6 +155,7 @@ dict(slug="guide-earthing-testing",
 
 # ---------------------------------------------------------------- old URLs -> new pages (301)
 OLD_REDIRECTS = {
+ "high-mast-lighting-solutions.php": "high-mast-lighting.php", "projects.php": "clients.php", "demo.php": "", "default.php": "",
  "chart.php": "profile.php", "certificates.php": "statuary.php", "links.php": "services.php", "index-2.html": "",
  "amc-electrical-contractors-navi-mumbai-2.php": "amc-electrical-contractors-navi-mumbai.php",
  "government-licensed-electrical-contractor.php": "statuary.php", "electrical-contractor.php": "",
