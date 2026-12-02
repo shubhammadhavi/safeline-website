@@ -60,7 +60,7 @@ footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) m
 .ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
 .ddp li a:hover{color:#173d1e;text-decoration:underline}
 .ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
-@media(max-width:960px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
+@media(max-width:1100px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
  .ddp{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:2px solid #dfe5df;border-radius:0;padding:4px 0 8px 14px;margin:0 0 6px 12px}
  .ddg{grid-template-columns:minmax(0,1fr);gap:10px}}
 .sgroup{margin-top:40px}.sgroup:first-of-type{margin-top:28px}.sgroup>h2{font-size:clamp(22px,2.4vw,28px)}
@@ -132,7 +132,7 @@ FOOTER = cut("<footer>", "</footer>")
 MBAR = cut('<div class="mbar">', "</div>")
 STEPS = cut('<ol class="steps">', "</ol>")
 
-OPTS = [s["name"] for s in S] + ["Power factor correction (APFC)", "Company profile / vendor registration documents", "Other"]
+OPTS = [s["name"] for s in S] + ["Power factor correction (APFC)", "Product supply", "Company profile / vendor registration documents", "Other"]
 SELECT = '<option value="">Select a service</option>' + "".join(f"<option>{esc(o)}</option>" for o in OPTS)
 CONTACT = CONTACT.replace('<select id="s"></select>', f'<select id="s">{SELECT}</select>')
 CONTACT = CONTACT.replace('You can attach it on WhatsApp after sending.</p>', f'You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy{EXT}">privacy policy</a>.</p>')
@@ -257,7 +257,7 @@ def services_menu():
 
 NAV_RE = re.compile(r'<nav id="nav">.*?</nav>', re.S)
 def tophead(home):
-    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="calculators{EXT}">Calculators</a><a href="contact{EXT}">Contact</a></nav>', TOPHEAD)
+    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="product{EXT}">Products</a><a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="calculators{EXT}">Calculators</a><a href="contact{EXT}">Contact</a></nav>', TOPHEAD)
     if not home:
         t = t.replace('href="#top"', f'href="{HOME}"')
         for a in ["process", "clients", "about"]:
@@ -523,7 +523,7 @@ def product_body():
         li = "".join(f'<li>{f"""<a href="{u(sl)}">{esc(n)}</a>""" if sl else esc(n)}</li>' for n, sl in items)
         out.append(f'<div class="card2"><h2 style="font-size:20px">{esc(g)}</h2><ul class="plist" style="columns:1">{li}</ul></div>')
     return band(f"""<div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))">{"".join(out)}</div>
-<p style="margin-top:22px"><a class="btn btn-red" href="#contact" data-svc="Other">Request a supply quotation</a></p>""")
+<p style="margin-top:22px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
 def blog_body():
     cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><span aria-hidden="true">Read guide →</span></div></article>' for g in PG.GUIDES)
     return band(f'<div class="scards">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
@@ -567,7 +567,7 @@ def services_body():
             f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
             for x in S if x["group"] == g)
         out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
-    return f'<section class="band"><div class="wrap">{jump}{"".join(out)}</div></section>'
+    return f'<section class="band"><div class="wrap">{jump}{"".join(out)}<p style="margin-top:32px;font-size:17px">Need materials only? <a href="product{EXT}" style="color:var(--acc);font-weight:600">See the products we supply →</a></p></div></section>'
 
 
 NAMES = {"n":"name","c":"company","p":"phone","e":"email","s":"service","l":"site","k":"load","t":"timeline","h":"source","m":"message"}

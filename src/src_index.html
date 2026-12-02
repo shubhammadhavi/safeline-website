@@ -48,11 +48,12 @@ header{position:sticky;top:0;z-index:20;background:#fff;color:#18201a;border-bot
 header .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
 .logo img{height:54px;width:auto;display:block}
 nav{margin-left:auto;display:flex;gap:4px}
-nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:6px;transition:background-color .2s,color .2s}
+nav a{text-decoration:none;font-weight:500;white-space:nowrap;padding:10px 12px;border-radius:6px;transition:background-color .2s,color .2s}
 nav a:hover{background:#eef3ee;color:#173d1e}
 .menu{display:none;margin-left:auto;background:none;border:1px solid #cfd8cf;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Inter;color:#18201a}
-@media(max-width:960px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3}
+@media(max-width:1100px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3}
  nav.open{display:flex}.menu{display:block}header .hq{display:none}}
+header .hq{white-space:nowrap}
 
 /* hero */
 .hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(40px,6vw,80px) max(5vw,16px)}
