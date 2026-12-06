@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Truck-mounted boom lift</p><h1>Truck-mounted boom lift: when it&#x27;s the right call, and why it&#x27;s safer than a ladder or scaffold</h1><p>Safeline Electricals runs a 13 m diesel truck-mounted boom lift across Navi Mumbai, Thane and Raigad, with our own operating crew, from Rs 10,000 per day for an 8-hour shift. This post covers what it&#x27;s actually good for, what it isn&#x27;t, and the safety case for using one.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 5 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 5 min read</p>
 <h2>What it gets used for</h2><p>Most of our <a href="truck-mounted-boom-lift-rental-service-for-industrial.php">boom lift work</a> falls into a few buckets:</p>
 <ul>
 <li><b><a href="street-light-pole-light-installation-navi-mumbai.php">Street light</a> and <a href="high-mast-lighting.php">high mast lighting</a></b> — fixture replacement, lamp changes, alignment, wiring repairs</li>

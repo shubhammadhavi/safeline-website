@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Earthing testing for factories</p><h1>Earthing testing for factories: why, when and what to check</h1><p>An earthing system cannot be checked by looking at it. Pits corrode, joints loosen and soil dries out, so the only way to know your earthing still protects people and equipment is to test it.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 4 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 1 December 2026 · 4 min read</p>
 <h2>Why earthing matters</h2><p>Earthing gives fault current a safe, low-resistance path to the ground so that protective devices trip quickly and exposed metal parts do not become live. A poor earth can mean electric shock risk, equipment damage, nuisance tripping and failed audits or insurance inspections.</p><h2>Which rules apply</h2><p>In India, electrical safety is governed by the <b>Central Electricity Authority (Measures relating to Safety and Electric Supply) Regulations, 2023</b>, which replaced the 2010 regulations. The code of practice for earthing is <b>IS 3043</b>, revised in 2018; BIS has drafted a further revision to align it with the 2023 regulations, adding guidance on measuring touch and step voltages and the continuity resistance of protective conductors.</p><h2>What gets tested</h2><ul>
 <li><b>Earth electrode resistance</b> of each pit, measured with an earth tester</li>
 <li><b>Continuity</b> of earthing conductors and bonding between equipment and the earth bus</li>

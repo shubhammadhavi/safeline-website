@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Electrical Inspector approval in Maharashtra</p><h1>Electrical Inspector approval in Maharashtra: plan approval and charging permission explained</h1><p>Your substation is built and the transformer is on site, but supply cannot be released until the Electrical Inspector says so. This guide explains the two separate approvals, what each one needs, and where projects usually lose weeks.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 7 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 7 min read</p>
 <h2>The one thing most people get wrong</h2><p>Electrical Inspector approval is not a single clearance. It is <b>two separate applications at two different stages</b>, and the second one cannot be made until the first is granted. The Maharashtra inspectorate lists them separately as <b>plan approval of electrical installation</b> and <b>permission for charging of electrical installation</b>.</p>
 <p>Projects get delayed because the owner treats it as one step at the end. By then the installation is already built — and if it was built to a layout the Inspector would not have approved, the changes are expensive.</p><h2>Who needs Inspector approval</h2><ul>
 <li><b>Installations above the notified voltage</b> — under Regulation 45 of the CEA (Measures relating to Safety and Electric Supply) Regulations, 2023, such an installation must be inspected and tested by the Electrical Inspector before supply commences, and again before supply recommences after a shutdown of six months or more.</li>

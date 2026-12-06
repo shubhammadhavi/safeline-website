@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Electrical and safety compliance for warehouses and cold storages in Kalamboli, Panvel and Dronagiri</p><h1>Electrical and safety compliance for warehouses and cold storages in Kalamboli, Panvel and Dronagiri</h1><p>Warehouses and cold storages around Kalamboli, Panvel, Taloja, and the Dronagiri–JNPT corridor combine high fire-load packaging with continuous refrigeration, MHE battery charging, and high-bay lighting. Here is what statutory inspectors and insurers check.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 6 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 6 min read</p>
 <h2>1. Maharashtra Fire Act &amp;amp; Fire NOC requirements</h2><p>Under the <b>Maharashtra Fire Prevention and Life Safety Measures Act, 2006</b>, warehouses (Group H storage occupancy under NBC) require a <b>Provisional Fire NOC</b> at planning and a <b>Final Fire NOC</b> before occupancy. Once operational, owners must also submit bi-annual <b>Form B</b> compliance certificates (January and July) through a licensed agency.</p>
 <p>Because electrical short circuits and overloaded panels are leading ignition risks in storage facilities, fire authorities and property insurers routinely ask for an <b>Electrical Safety Audit</b> and thermal scanning report alongside Fire NOC renewals.</p><h2>2. Electrical Inspector &amp;amp; CEA 2023 safety rules</h2><ul>
 <li><b>Buildings taller than 15 m or HT loads</b> — require <a href="guide-electrical-inspector-approval-maharashtra.php">Electrical Inspector plan approval and charging permission</a> before supply is released.</li>

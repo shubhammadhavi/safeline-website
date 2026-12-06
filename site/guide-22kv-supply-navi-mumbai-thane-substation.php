@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Why most Navi Mumbai and Thane industries get 22 kV supply (and what it means for your substation)</p><h1>Why most Navi Mumbai and Thane industries get 22 kV supply (and what it means for your substation)</h1><p>If you are moving or expanding a factory from Mumbai or another state into Navi Mumbai, Taloja MIDC, or Thane, one surprise is common: your HT supply is 22 kV, not 11 kV. Here is why MSEDCL uses 22 kV across this belt and what changes in your substation.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 5 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 5 min read</p>
 <h2>Where MSEDCL runs 22 kV networks</h2><p>Under MSEDCL's Commercial Circular 311 and network planning, several high-density industrial circles around Mumbai — including <b>Vashi, Thane, Kalyan, Vasai and Pen (Raigad)</b> — operate primarily on a <b>22 kV HT distribution network</b> rather than 11 kV.</p>
 <p>In practical terms, whether your plant is in TTC MIDC (Turbhe, Mahape, Rabale), Taloja MIDC, Ambernath, or Khopoli, an HT connection will almost always be sanctioned at 22 kV (or 33 kV for very large loads).</p><h2>What changes in your substation equipment</h2><p>Specifying 11 kV equipment for a 22 kV feeder is an expensive mistake. Everything on the primary side must be rated for 22 kV (24 kV equipment class):</p>
 <ul>

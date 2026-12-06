@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Monsoon and coastal corrosion checklist for factory electrical systems in Navi Mumbai</p><h1>Monsoon and coastal corrosion checklist for factory electrical systems in Navi Mumbai</h1><p>Navi Mumbai&#x27;s coastal humidity, heavy June–September monsoon, and chemical-belt air in Taloja, Pawne, and TTC MIDC punish electrical equipment. Most monsoon shutdowns are preventable if panels, terminations, and earthing are checked before the rains arrive.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 5 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 5 min read</p>
 <h2>Why Navi Mumbai plants see more electrical faults in monsoon</h2><p>High relative humidity combined with industrial dust and salt-laden air creates conductive films across insulators, busbars, and cable terminations. Under Regulation 43 and Chapter IV of the CEA Safety Regulations 2023, installations must be kept free from unsafe leakage currents and maintained with verifiable insulation and earthing values.</p><h2>Pre-monsoon &amp;amp; coastal inspection checklist</h2><ul>
 <li><b><a href="lt-panels-supplying-navi-mumbai.php">LT panels &amp; switchgear</a></b> — check door gaskets, clean dust/salt deposits, verify space heaters and thermostats inside outdoor/semi-outdoor panels, and tighten busbar/lug terminations.</li>
 <li><b>Insulation Resistance (IR) &amp; <a href="ht-joint-kit.php">HT terminations</a></b> — megger-test HT/LT feeders and inspect outdoor 22 kV terminations, lightning arresters, and cable glands for moisture ingress or tracking marks.</li>

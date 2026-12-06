@@ -226,6 +226,9 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard h3 a:focus-visible{outline:none}.scard:has(a:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
 .scard p{color:var(--mute);font-size:15px;margin:0 0 14px}
 .scard span{margin-top:auto;font-weight:600;color:var(--acc);font-size:15px}
+.scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scard .scfoot span{margin-top:0}
+.scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -307,7 +310,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › <a href="blog.php">Guides</a> › Setting up power for a factory in Taloja or TTC MIDC</p><h1>Setting up power for a factory in Taloja or TTC MIDC: MSEDCL and MIDC checklist</h1><p>Getting an industrial power connection in Navi Mumbai&#x27;s MIDC belts involves coordinating MIDC plot records, MSEDCL&#x27;s local circle offices, and the Electrical Inspector. This checklist covers what factory owners in Taloja MIDC and TTC MIDC (Turbhe, Mahape, Rabale, Pawne) need ready before applying.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Updated 1 December 2026 · 6 min read</p>
+<section class="band"><div class="wrap"><article class="prose"><p class="meta">By Safeline Electricals · Published 6 December 2026 · 6 min read</p>
 <h2>Know your local MSEDCL jurisdiction</h2><p>Industrial areas in Navi Mumbai fall under MSEDCL's <b>Bhandup Urban Zone</b> and <b>Vashi Circle</b> (headquartered at Vidyut Building, Vashi). Taloja MIDC is handled through the <b>Panvel Urban Division / Taloja MIDC Sub-division</b>, while TTC MIDC units (Turbhe, Pawne, Mahape, Rabale) route through Vashi Circle divisions.</p>
 <p>Confirming your exact sub-division and feeder early matters because technical feasibility depends on the nearest 22 kV or 11 kV switching station (such as Navade in Taloja) and available bay capacity.</p><h2>MIDC and statutory documents to keep ready</h2><p>Before submitting the A-1 application on MSEDCL's Web Self Service (WSS) portal or through Maharashtra's <b>MAITRI / MIDC Single Window Clearance</b> system, keep these ready:</p>
 <ul>
