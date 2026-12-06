@@ -132,7 +132,7 @@ aside li a:hover{color:light-dark(var(--g),#9bd59b)}aside li a[aria-current]{fon
 """
 SPRITE = cut('<svg width="0"', "</svg>")
 SCENE = cut('<svg class="scene"', "</svg>")
-TOPHEAD = cut('<div class="top">', "</div></header>")
+TOPHEAD = cut('<header>', "</div></header>")
 CONTACT = cut('<section class="band ct" id="contact">', "</section>")
 FOOTER = cut("<footer>", "</footer>")
 MBAR = cut('<div class="mbar">', "</div>")

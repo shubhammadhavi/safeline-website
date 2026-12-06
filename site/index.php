@@ -298,11 +298,6 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
  <symbol id="i-lift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 17h12v-4h4l3 4v2H2zM6 13l6-9M10 4h5v3h-5M5 21a1.5 1.5 0 1 0 0-.1M17 21a1.5 1.5 0 1 0 0-.1"/></symbol>
  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 </svg>
-<div class="top"><div class="wrap">
- <span>Plot No. ISP-10, MIDC Taloja Industrial Area, Navi Mumbai 410208</span>
- <span><a href="tel:+919372156520">+91 93721 56520</a> &nbsp;·&nbsp; <a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></span>
-</div></div>
-
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
