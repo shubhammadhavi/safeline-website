@@ -33,6 +33,9 @@ STYLE = cut("<style>", "</style>")[len("<style>"):-len("</style>")]
 STYLE = STYLE.replace(".sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))", ".sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
 STYLE += """
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.cl-logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:26px;list-style:none;padding:0}
+.cl-logos li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;min-height:72px}
+.cl-logos img{max-width:100%;max-height:48px;width:auto;height:auto;object-fit:contain;display:block}
 .gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
 .gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 @media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -375,7 +378,8 @@ def home_page():
          ('Can you share documents for vendor registration?', 'Yes. Request our company profile through the form and we will send the licence, registration and statutory details.')]
     body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
     body = body.replace('Request company profile</a>', f'Request company profile</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">More about us</a>', 1)
-    body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
+    logos = '<ul class="cl-logos">' + "".join(f'<li><img src="img/clients/{i}.webp" alt="Safeline Electricals client logo" width="160" height="98" loading="lazy" decoding="async"></li>' for i in range(1, 23)) + '</ul>'
+    body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
         f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
         for g in PG.GUIDES[-3:][::-1]

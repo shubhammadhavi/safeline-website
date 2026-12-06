@@ -184,6 +184,9 @@ footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:under
 @media(max-width:860px){.mbar{display:grid}}
 
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.cl-logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:26px;list-style:none;padding:0}
+.cl-logos li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;min-height:72px}
+.cl-logos img{max-width:100%;max-height:48px;width:auto;height:auto;object-fit:contain;display:block}
 .gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
 .gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 @media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
