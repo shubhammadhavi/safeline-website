@@ -2,6 +2,7 @@
    python3 build.py preview  -> out_preview/ (.html links, for the artifact preview)
    python3 build.py deploy   -> out_deploy/  (.php file names = same URLs as the live site)"""
 import sys, os, re, json, shutil, html
+from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 from services import S, LOC, GROUPS, REDIRECTS
 import pages as PG
@@ -13,6 +14,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site" if M
 SITE = "https://safelineelectricals.com/"
 HOME = "/" if MODE == "deploy" else "index.html"
 BY = {s["slug"]: s for s in S}
+TODAY_IST = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+PUB_GUIDES = [g for g in PG.GUIDES if g.get("publish_date", "2026-12-01") <= TODAY_IST]
 PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical-substation-installation-navi-mumbai":"stock/substation-yard",
  "liasoning-work-MSEDCL-PWD-navi-mumbai":"stock/engineers-drawings","msedcl-load-sanction-navi-mumbai":"stock/transformer-yard","electrical-inspector-approval-navi-mumbai":"stock/site-survey",
  "transformer-installation-navi-mumbai":"stock/transformer-yard","earthing-system-installation-navi-mumbai":"stock/concrete-work","lt-panels-supplying-navi-mumbai":"stock/switchgear",
@@ -393,7 +396,7 @@ def home_page():
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
         f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
-        for g in PG.GUIDES[-3:][::-1]
+        for g in PUB_GUIDES[-3:][::-1]
     )
     guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), guides_band + CONTACT)
@@ -512,7 +515,7 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
 </div></section>"""
-EXTRA_PAGES = ["services", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PG.GUIDES]
+EXTRA_PAGES = ["services", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
 def band(inner, soft=False): return f'<section class="band"{" style=\"background:var(--soft)\"" if soft else ""}><div class="wrap">{inner}</div></section>'
 REG_ROWS = [("Government electrical contractor licence","MC-11434 (A-Class)"),("P.W.D. registration","Class “A” (unlimited value of work)"),
             ("MSME certificate","MH27A0057241"),("Udyam registration","Micro enterprise"),("NSIC certificate","NSIC/MUM-AD/GP/RS/S-108MH"),
@@ -573,7 +576,7 @@ def product_body():
     return band(f"""<div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))">{"".join(out)}</div>
 <p style="margin-top:22px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
 def blog_body():
-    cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>' for g in PG.GUIDES)
+    cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>' for g in PUB_GUIDES)
     return band(f'<div class="scards">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
 def guide_page(g):
     canon = SITE + g["slug"] + ".php"
@@ -682,7 +685,7 @@ W("product", simple_page("product", "Electrical Products We Supply | Safeline El
   "Products we supply", "Electrical equipment and materials we supply, with or without installation.", product_body(), crumb="Products"))
 W("blog", simple_page("blog", "Guides for Electrical Projects in Maharashtra | Safeline Electricals", "Practical guides from Safeline Electricals: MSEDCL new connection and load sanction, choosing an HT or LT connection, and earthing testing for factories.",
   "Guides", "Practical guides for plant owners and engineers planning electrical work in Maharashtra.", blog_body(), crumb="Guides"))
-for g in PG.GUIDES: W(g["slug"], guide_page(g))
+for g in PUB_GUIDES: W(g["slug"], guide_page(g))
 W("privacy-policy", simple_page("privacy-policy", "Privacy Policy | Safeline Electricals", "How Safeline Electricals collects, uses and protects personal information shared through this website, WhatsApp, phone and email.",
   "Privacy policy", "How we handle the information you share with us.", PRIVACY, contact=False, crumb="Privacy policy"))
 W("404", simple_page("404", "Page not found | Safeline Electricals", "The page you are looking for could not be found.", "Page not found", "Sorry, we couldn't find that page.", NOTFOUND, contact=False, crumb="Page not found", noindex=True))

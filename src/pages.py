@@ -352,6 +352,217 @@ dict(slug="guide-warehouse-cold-storage-electrical-safety-navi-mumbai",
  sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Regulations 43, 44 & 45", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
           ("Chief Electrical Inspector, Maharashtra – online services & approvals", "https://www.ceimah.in/online-services"),
           ("Maharashtra Fire Prevention and Life Safety Measures Act, 2006 – Form B & Fire NOC compliance", "https://mahafireservice.gov.in")]),
+
+dict(slug="guide-msedcl-kvah-billing-power-factor-apfc-payback",
+ date="7 December 2026",
+ publish_date="2026-12-07",
+ title="Power Factor & kVAh Billing in MSEDCL: How APFC Panels Pay Back | Safeline Electricals",
+ meta="How MSEDCL kVAh billing works for HT and LT (>20 kW) industries in Maharashtra, why poor power factor inflates bills, and how APFC panels pay back.",
+ h1="Power factor and kVAh billing in MSEDCL: how APFC panels pay back in months",
+ short="Why kVAh billing penalises low power factor automatically and how to size an APFC panel.",
+ intro="Under MSEDCL's kVAh tariff structure, a poor power factor no longer shows up as a separate penalty line—it quietly inflates every billed unit. Here is how kVAh billing works for Maharashtra factories and how an APFC panel recovers the cost.",
+ minutes=5,
+ sections=[
+  ("Why kVAh billing replaced separate PF penalties", """<p>Under MERC tariff orders, MSEDCL bills all <b>HT consumers</b> and <b>LT commercial/industrial consumers above 20 kW</b> on apparent energy (<b>kVAh</b>) rather than active energy (kWh) alone. Because <code>kVAh = kWh ÷ Power Factor</code>, running at 0.85 PF instead of 0.99 PF increases your billed units by roughly <b>16%</b> for the exact same machine output.</p>
+<p>Note that over-compensation (leading power factor from oversized fixed capacitors left on at night) also increases kVAh—which is why automatic switching matters.</p>"""),
+  ("Sizing an APFC panel for your plant", """<ul>
+<li>Check 3–6 months of MSEDCL bills for average kWh, kVAh, and maximum demand (kVA).</li>
+<li>Use our <a href="{u:power-factor-calculator}">power factor &amp; APFC calculator</a> to estimate the kVAr bank required and monthly savings.</li>
+<li>For plants with VFDs, welding, or DC drives, specify <b>detuned (7% or 14% reactor) APFC panels</b> so harmonics do not blow capacitors.</li></ul>
+<p>We design, supply, and commission <a href="{u:lt-panels-supplying-navi-mumbai}">LT &amp; APFC panels in Navi Mumbai</a> and cover routine capacitor health checks under our <a href="{u:amc-electrical-contractors-navi-mumbai}">electrical AMC</a>.</p>"""),
+ ],
+ sources=[("MSEDCL Multi-Year Tariff (MYT) Order – Case No. 217 of 2024", "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf"),
+          ("MSEDCL Conditions of Supply", "https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf")]),
+
+dict(slug="guide-transformer-oil-testing-bdv-dga-maintenance",
+ date="8 December 2026",
+ publish_date="2026-12-08",
+ title="Transformer Oil Testing (BDV, Moisture & DGA) for Industrial Plants | Safeline Electricals",
+ meta="IS 335 and IS 1866 limits for transformer oil BDV testing in India, when to filter oil, silica gel breather checks, and preventive substation maintenance.",
+ h1="Transformer oil testing (BDV, moisture and DGA) for industrial substations",
+ short="IS 1866 BDV limits for 11/22/33 kV transformers, silica gel checks and when to filter oil.",
+ intro="Insulating oil is both the coolant and the primary insulation inside your substation transformer. When moisture or sludge builds up, breakdown voltage drops silently until a winding flashes over. Here is what plant engineers should test and when.",
+ minutes=5,
+ sections=[
+  ("IS 335 vs IS 1866: which standard applies", """<p>In India, <b>IS 335</b> governs new unused mineral insulating oil, while <b>IS 1866</b> is the code of practice for testing and maintaining oil in service inside operating transformers. Breakdown Voltage (BDV) is measured per IS 6792 across a 2.5 mm electrode gap at 2 kV/sec.</p>"""),
+  ("Minimum BDV limits for 11 kV, 22 kV and 33 kV transformers", """<ul>
+<li><b>In-service limit (up to 72.5 kV class):</b> minimum <b>30 kV</b> per IS 1866; good plant practice is to filter once BDV drops below <b>40 kV</b>.</li>
+<li><b>New / freshly filtered oil:</b> minimum <b>60 kV</b> before energising a new or overhauled transformer.</li>
+<li><b>Silica gel breather:</b> blue/orange crystals indicate dry air; if crystals turn pink/white, moisture is entering the conservator tank—replace immediately.</li></ul>
+<p>If BDV falls below limit, online or offline <b>vacuum dehydration filtration</b> restores dielectric strength. See our <a href="{u:transformer-installation-navi-mumbai}">transformer installation &amp; maintenance</a> and <a href="{u:amc-electrical-contractors-navi-mumbai}">electrical AMC</a> services.</p>"""),
+ ],
+ sources=[("MSEDCL Specification for Insulating Oil (IS 335)", "https://www.mahadiscom.in/supplier/wp-content/uploads/2020/02/NEW-INSULATING-OIL-as-per-IS-335-amended-2018.pdf"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-dg-set-installation-cei-approval-maharashtra",
+ date="9 December 2026",
+ publish_date="2026-12-09",
+ title="DG Set Installation & CEI Approval in Maharashtra: Earthing & Noise Norms | Safeline Electricals",
+ meta="CPCB 75 dBA noise limit, separate neutral and body earthing, interlocking, and Electrical Inspector approval for diesel generator sets in Maharashtra.",
+ h1="DG set installation and Electrical Inspector approval in Maharashtra: earthing, acoustics and changeover",
+ short="CPCB 75 dBA rules, 4-pit earthing, AMF interlocking and CEI energisation approval.",
+ intro="A diesel generator set is not plug-and-play—in Maharashtra it requires its own Electrical Inspector plan approval and energisation clearance, proper earthing, and CPCB acoustic compliance. Here is what to plan before the DG arrives on site.",
+ minutes=5,
+ sections=[
+  ("1. CPCB noise and exhaust norms", """<p>Under CPCB Environment (Protection) rules, new DG sets up to 1,000 kVA must meet a maximum sound limit of <b>75 dB(A) at 1 metre</b> using an integral acoustic canopy. If installed inside a plant room or near residential boundaries, ambient Noise Pollution Rules (2000) also apply—requiring proper exhaust stack height and acoustic attenuation.</p>"""),
+  ("2. Earthing, interlocking and CEI approval", """<ul>
+<li><b>Dedicated earthing:</b> provide separate <b>neutral earthing</b> (2 pits) and <b>body/frame earthing</b> (2 pits) per IS 3043 and CEA Regulations 2023.</li>
+<li><b>Changeover interlocking:</b> mechanical and electrical interlocking on AMF/synchronising panels so the DG can never back-feed into MSEDCL's grid.</li>
+<li><b>Electrical Inspector filing:</b> submit DG room layout, SLD, earthing layout, and factory test certificates for <a href="{u:guide-electrical-inspector-approval-maharashtra}">plan approval and charging permission</a>.</li></ul>
+<p>Explore our <a href="{u:dg-set}">DG set installation</a> and <a href="{u:electrical-inspector-approval-navi-mumbai}">Electrical Inspector approval</a> services in Navi Mumbai, Thane, and Raigad.</p>"""),
+ ],
+ sources=[("CPCB Noise Limit for Diesel Generator Sets (75 dBA at 1m)", "https://ngms.delhi.gov.in/pdf_files/noiselimit_diesegenset.pdf"),
+          ("Chief Electrical Inspector, Maharashtra – online services", "https://www.ceimah.in/online-services"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-22kv-ht-cable-laying-trenching-joint-kit-mistakes",
+ date="10 December 2026",
+ publish_date="2026-12-10",
+ title="22 kV HT Cable Laying, Trenching & Joint Kit Mistakes to Avoid | Safeline Electricals",
+ meta="IS 1255 underground HT cable laying depth (1.05m for 22-33 kV), sand bedding, brick protection, bending radius and 22 kV joint kit failures.",
+ h1="22 kV HT cable laying, trenching and jointing kit mistakes that cause breakdowns",
+ short="IS 1255 trench depths, sand cushioning, bending radius and termination errors.",
+ intro="Most underground 22 kV cable faults do not happen because the cable was defective—they happen at the joint or because rocks in a shallow trench punctured the sheath months later. Here are the IS 1255 rules that prevent premature failures.",
+ minutes=5,
+ sections=[
+  ("IS 1255 trench depth and cushioning rules", """<ul>
+<li><b>Minimum depth:</b> <b>1.05 m</b> (1050 mm) from ground level to top of cable for 22 kV–33 kV cables (0.90 m for 11 kV; 0.75 m for LT).</li>
+<li><b>Sand bedding:</b> 75 mm of clean screened river sand below the cable and 75 mm above it to protect the outer sheath and dissipate heat.</li>
+<li><b>Mechanical cover:</b> red clay bricks or RCC tiles laid transversely above the sand, plus warning tape and permanent route/joint markers.</li></ul>"""),
+  ("Jointing and termination mistakes", """<ul>
+<li>Exceeding minimum bending radius during pulling (typically 12D–15D for XLPE armoured cables).</li>
+<li>Improper semi-con stripping or moisture trapped inside 24 kV heat-shrink / cold-shrink <a href="{u:ht-joint-kit}">HT joint kits</a>.</li>
+<li>Skipping the <b>DC high-voltage pressure test / IR test</b> after laying and jointing.</li></ul>
+<p>See our <a href="{u:ht-lt-cable-upto-33kv}">HT / LT cable laying up to 33 kV</a> and <a href="{u:ht-joint-kit}">HT joint kit</a> execution services.</p>"""),
+ ],
+ sources=[("IS 1255 Underground Cable Laying Practice (REC / Standard Trenching Spec)", "https://www.recpdcl.in/assets/data/pdf/SPA_Hosakote_Appendix_E_19082025.pdf"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-22kv-rmu-vs-vcb-panel-substation",
+ date="11 December 2026",
+ publish_date="2026-12-11",
+ title="22 kV RMU vs VCB Panel for Industrial Substations: Which to Specify? | Safeline Electricals",
+ meta="Comparing 22 kV SF6 Ring Main Units (RMU) vs Vacuum Circuit Breaker (VCB) panels for factory substations in Navi Mumbai, Taloja and TTC MIDC.",
+ h1="22 kV RMU vs VCB panel: which should you specify for your industrial substation?",
+ short="Footprint, protection relays, MSEDCL metering kiosk compatibility and cost.",
+ intro="When planning a 22 kV substation in Taloja, TTC, or Thane, plant engineers often ask whether to buy a compact Ring Main Unit (RMU) or a conventional VCB panel. The right choice depends on load size, space, and future expansion.",
+ minutes=5,
+ sections=[
+  ("When a 22 kV RMU makes sense", """<p>A <a href="{u:22-11-kv-rmu}">22/11 kV RMU</a> is factory-sealed (typically SF6 insulated), compact, and weather-resistant. It is ideal when substation space is tight, for single-transformer plants up to ~1600–2000 kVA, or where MSEDCL requires a loop-in loop-out (LILO) ring feeder arrangement.</p>"""),
+  ("When a VCB panel is the better call", """<ul>
+<li><b>Multiple transformers or future bays:</b> extensible indoor VCB switchboards let you add outgoing feeders cleanly.</li>
+<li><b>Advanced protection &amp; metering:</b> numerical relays (overcurrent, earth fault, differential, SCADA telemetry) are easier to integrate and test on draw-out VCB panels.</li>
+<li><b>Serviceability:</b> vacuum interrupters and CTs/PTs are accessible for routine maintenance without disturbing sealed gas compartments.</li></ul>
+<p>We supply, erect, and commission both <a href="{u:22-11-kv-rmu}">22/11 kV RMUs</a> and <a href="{u:electrical-substation-installation-navi-mumbai}">complete 22 kV substations</a> alongside <a href="{u:kiosk}">HT metering kiosks</a>.</p>"""),
+ ],
+ sources=[("MSEDCL Commercial Circular 311 – 22 kV network circles", "https://www.mahadiscom.in/consumer/wp-content/uploads/2018/10/Comm_Cir_311.pdf"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Chapter VI", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-msedcl-load-enhancement-vs-new-connection",
+ date="12 December 2026",
+ publish_date="2026-12-12",
+ title="MSEDCL Load Enhancement vs New Connection for Expanding Factories | Safeline Electricals",
+ meta="When a running factory in Taloja or TTC MIDC adds machines: MSEDCL load enhancement vs new connection, contract demand revision, transformer headroom and CEI rules.",
+ h1="MSEDCL load enhancement vs new connection: when your factory adds machines",
+ short="Contract demand revision, transformer headroom and CEI approval for expansions.",
+ intro="Adding a new production line or chiller? Running above your sanctioned contract demand triggers MSEDCL demand penalties—and connecting extra transformer/switchgear capacity without approval violates CEA rules. Here is how to decide between load enhancement and a second connection.",
+ minutes=5,
+ sections=[
+  ("Load enhancement on your existing consumer number", """<p>If your existing transformer and <a href="{u:kiosk}">HT metering kiosk</a> have headroom (or you are upgrading within the same 22 kV feeder capacity), <b>load enhancement</b> on the existing MSEDCL consumer number is usually faster and avoids duplicating fixed meter/substation charges. Use our <a href="{u:load-calculator}">load &amp; transformer calculator</a> to check your new kVA demand.</p>"""),
+  ("What changes when you cross the LT ceiling or add a transformer", """<ul>
+<li><b>LT to HT jump:</b> if your enhanced demand crosses the LT limit, you must convert to an HT substation (see <a href="{u:guide-ht-vs-lt-connection}">HT or LT connection</a>).</li>
+<li><b>CEI approval for additions:</b> under Regulation 45 of CEA Safety Regulations 2023, any addition or alteration (second transformer, new VCB/panel) requires written <a href="{u:guide-electrical-inspector-approval-maharashtra}">Electrical Inspector approval</a> before energisation.</li>
+<li><b>Keep the plant running:</b> we plan <a href="{u:msedcl-load-sanction-navi-mumbai}">MSEDCL load sanction</a> and <a href="{u:liasoning-work-MSEDCL-PWD-navi-mumbai}">liaisoning</a> around your scheduled shutdowns so production does not stop.</li></ul>"""),
+ ],
+ sources=[("MSEDCL Conditions of Supply (Contract Demand & Load Enhancement)", "https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Regulation 45", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-thermography-ir-scanning-lt-ht-panels",
+ date="13 December 2026",
+ publish_date="2026-12-13",
+ title="Thermal Imaging (IR Scanning) of LT & HT Panels for Factories | Safeline Electricals",
+ meta="Why infrared thermography of LT panels, MCCs, busbars and HT switchgear catches loose terminations before an electrical fire or unplanned factory shutdown.",
+ h1="Thermography (IR scanning) of LT and HT panels: catching loose terminations before a shutdown",
+ short="How non-contact infrared scanning finds hidden hotspots under live load.",
+ intro="A loose lug or oxidised busbar joint inside a live MCC or PCC panel rarely trips a breaker—it heats up quietly until insulation melts or a phase-to-phase flashover shuts down the plant. Infrared thermography finds those hotspots while the plant stays running.",
+ minutes=4,
+ sections=[
+  ("What IR scanning reveals without shutting down", """<ul>
+<li><b>Loose or under-torqued lugs</b> on outgoing MCCBs, ACBs, and contactor terminals.</li>
+<li><b>Phase unbalance and overloaded neutrals</b> in main <a href="{u:lt-panels-supplying-navi-mumbai}">LT distribution panels</a>.</li>
+<li><b>Hot joints</b> on <a href="{u:transformer-installation-navi-mumbai}">transformer</a> bushings, isolator blades, and capacitor bank contactors.</li></ul>"""),
+  ("When to schedule thermography", """<p>Scan panels under normal peak load (at least 40–50% rated current so thermal anomalies show up clearly) once a year—ideally ahead of peak summer or monsoon—and keep the thermal report with your <a href="{u:guide-monsoon-coastal-corrosion-electrical-checklist-navi-mumbai}">preventive maintenance log</a> for fire and insurance audits.</p>
+<p>We include periodic panel inspection and torque/thermal checks in our <a href="{u:amc-electrical-contractors-navi-mumbai}">electrical AMC packages</a> across Navi Mumbai, Thane, and Raigad.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Regulation 32", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("Maharashtra Fire Prevention and Life Safety Measures Act, 2006", "https://mahafireservice.gov.in")]),
+
+dict(slug="guide-industrial-street-light-poles-high-mast-specs",
+ date="14 December 2026",
+ publish_date="2026-12-14",
+ title="Industrial Street Light Poles & High Mast Lighting: Foundation & Earthing | Safeline Electricals",
+ meta="Design and installation checklist for industrial street light poles and 16m-30m high mast lighting in MIDC yards: concrete foundation, wind load, earthing and boom lift maintenance.",
+ h1="Industrial street light poles and high mast lighting: spacing, earthing and foundation specs",
+ short="Octagonal poles vs high masts, anchor bolts, dedicated earthing and lantern carriage care.",
+ intro="Poor yard lighting creates security blind spots and forklift/truck hazards at night. Whether you are lighting an MIDC internal road or a logistics yard, getting the foundation, earthing, and control gear right avoids leaning poles and recurring lamp failures.",
+ minutes=5,
+ sections=[
+  ("Street light poles vs high mast towers", """<ul>
+<li><b><a href="{u:street-light-pole-light-installation-navi-mumbai}">Octagonal / tubular street light poles</a> (6 m–12 m):</b> best for internal plant roads, perimeter walls, and pathways—typically spaced at 2.5× to 3× pole height.</li>
+<li><b><a href="{u:high-mast-lighting}">High mast lighting</a> (16 m–30 m):</b> best for wide container yards, loading bays, and open storage where fewer foundations and uniform glare-free coverage are needed.</li></ul>"""),
+  ("Foundation, lightning protection and maintenance", """<ul>
+<li>Pour M20/M25 RCC foundations sized for coastal wind load, with J-bolt templates checked before concreting.</li>
+<li>Provide dedicated <a href="{u:earthing-system-installation-navi-mumbai}">earthing</a> at every pole/mast plus a lightning finial on high masts.</li>
+<li>Service high-mast winches/wire ropes annually, and use a <a href="{u:truck-mounted-boom-lift-rental-service-for-industrial}">13 m truck-mounted boom lift</a> for safe street-light fixture replacements.</li></ul>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("BIS draft revision of IS 3043 (earthing code of practice)", "https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf")]),
+
+dict(slug="guide-cable-tray-sizing-perforated-vs-ladder-factories",
+ date="15 December 2026",
+ publish_date="2026-12-15",
+ title="Cable Tray Sizing & Installation in Factories: Perforated vs Ladder | Safeline Electricals",
+ meta="Choosing between perforated and ladder cable trays in industrial plants: separating HT, LT and control cables, hot-dip GI thickness, fill ratio and tray earthing.",
+ h1="Cable tray sizing and routing in factories: perforated vs ladder trays and earthing continuity",
+ short="Separating HT/LT/control runs, derating factors, hot-dip GI vs pre-galvanised and bonding.",
+ intro="Messy overhead cable runs overheat cables, trap dust, and make fault tracing a nightmare. Choosing the right tray type, width, and earthing bonding keeps factory power distribution safe and expandable.",
+ minutes=5,
+ sections=[
+  ("Perforated vs ladder cable trays", """<ul>
+<li><b>Ladder trays:</b> higher strength and maximum airflow—standard for heavy <a href="{u:ht-lt-cable-upto-33kv}">HT and main LT armoured power cables</a> across long pipe-rack spans.</li>
+<li><b>Perforated trays:</b> continuous bottom support—ideal for smaller LT branch feeders, instrumentation, and control cables.</li></ul>"""),
+  ("Sizing, separation and earthing rules", """<ul>
+<li>Leave <b>25–30% spare width</b> for future machines and avoid stacking power cables multiple layers deep (which reduces current-carrying capacity).</li>
+<li>Route control/data cables on separate trays or with metallic dividers away from high-current HT/LT power cables.</li>
+<li>Use <b>hot-dip galvanised (HDG)</b> trays for outdoor or coastal/chemical zones like Taloja MIDC, and bond every tray joint with earth continuity jumpers tied to your <a href="{u:earthing-system-installation-navi-mumbai}">earthing system</a>.</li></ul>
+<p>See our <a href="{u:cable-tray-laying-installation-in-navi-mumbai}">cable tray laying &amp; installation</a> service for industrial plants.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Chapter IV & Earthing", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("IS 1255 Power Cable Installation Guidelines (REC Spec)", "https://www.recpdcl.in/assets/data/pdf/SPA_Hosakote_Appendix_E_19082025.pdf")]),
+
+dict(slug="guide-prequalify-a-class-electrical-contractor-maharashtra",
+ date="16 December 2026",
+ publish_date="2026-12-16",
+ title="How to Prequalify an A-Class Licensed Electrical Contractor in Maharashtra | Safeline Electricals",
+ meta="Vendor prequalification checklist for procurement & plant engineers in Maharashtra: CEI A-Class licence, PWD registration, supervisor permits, testing instruments and PSU track record.",
+ h1="How to choose an A-Class Government licensed electrical contractor in Maharashtra",
+ short="What procurement and plant teams should verify before awarding HT/LT or AMC work.",
+ intro="When awarding a 22 kV substation, factory wiring, or annual maintenance contract, the lowest quote is expensive if the contractor lacks the licence to sign CEI/MSEDCL test reports. Here is a practical vendor prequalification checklist.",
+ minutes=5,
+ sections=[
+  ("1. Verify statutory licences and permits", """<ul>
+<li><b>Government Electrical Contractor Licence (Class A / HT):</b> required to execute and certify installations above medium voltage (e.g., 11/22/33 kV substations) and submit test reports to MSEDCL and the Electrical Inspector.</li>
+<li><b>Licensed Electrical Supervisors &amp; Wiremen:</b> check that site work is supervised by permit-holding personnel.</li>
+<li><b>Statutory registrations:</b> GST, PAN, PF/ESIC (for on-site manpower compliance), and MSME/NSIC or PWD registration where applicable.</li></ul>"""),
+  ("2. Check testing instruments, safety gear and local track record", """<ul>
+<li><b>In-house testing tools:</b> verify the contractor owns calibrated earth testers, 5 kV/1 kV meggers, tong testers, and relay/oil test access rather than outsourcing basic checks (see our <a href="{u:tools}">tools &amp; plant list</a>).</li>
+<li><b>MSEDCL &amp; CEI liaisoning experience:</b> local familiarity with Vashi, Panvel, and Thane circles cuts weeks off <a href="{u:liasoning-work-MSEDCL-PWD-navi-mumbai}">approvals</a>.</li>
+<li><b>Relevant industrial/PSU references:</b> review completed work for similar kVA loads (see <a href="{u:clients}">our clients</a> and <a href="{u:statuary}">statutory details</a>).</li></ul>
+<p>Need our prequalification documents for vendor registration? <a href="{u:contact}">Request our company profile</a> or call <a href="tel:+919372156520">+91 93721 56520</a>.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("Chief Electrical Inspector, Maharashtra – Licensing & Online Services", "https://www.ceimah.in/online-services"),
+          ("MSEDCL Conditions of Supply", "https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf")]),
 ]
 
 # ---------------------------------------------------------------- old URLs -> new pages (301)
