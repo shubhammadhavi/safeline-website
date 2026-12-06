@@ -214,7 +214,7 @@ footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) m
 .ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
 .hslide{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#122416;box-shadow:0 10px 28px rgba(15,42,20,.14)}
 .hslide .hs-track{position:relative;aspect-ratio:8/5;width:100%}
-.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;display:block}
+.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;display:block}
 .hslide img.on{opacity:1;z-index:1}
 .hslide .hs-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .hslide .hs-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}

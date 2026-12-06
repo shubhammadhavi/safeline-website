@@ -63,7 +63,7 @@ footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) m
 .ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
 .hslide{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#122416;box-shadow:0 10px 28px rgba(15,42,20,.14)}
 .hslide .hs-track{position:relative;aspect-ratio:8/5;width:100%}
-.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;display:block}
+.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;display:block}
 .hslide img.on{opacity:1;z-index:1}
 .hslide .hs-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .hslide .hs-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -421,7 +421,7 @@ def home_page():
         f'<button type="button" class="hs-nav hs-prev" aria-label="Previous photo">‹</button>'
         f'<button type="button" class="hs-nav hs-next" aria-label="Next photo">›</button></div>'
         f'<figcaption class="hs-bar"><span id="hs-cap">{esc(slides[0][1])}</span><span class="hs-dots">{dots}</span></figcaption></figure>'
-        f'<script>(function(){{const r=document.getElementById("hslide");if(!r)return;const im=r.querySelectorAll("img"),dt=r.querySelectorAll(".hs-dots button"),cap=document.getElementById("hs-cap");let i=0,t;function go(n){{im[i].classList.remove("on");dt[i].classList.remove("on");i=(n+im.length)%im.length;im[i].classList.add("on");dt[i].classList.add("on");cap.textContent=im[i].alt}}function start(){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;clearInterval(t);t=setInterval(()=>go(i+1),4000)}}r.querySelector(".hs-prev").onclick=()=>{{go(i-1);start()}};r.querySelector(".hs-next").onclick=()=>{{go(i+1);start()}};dt.forEach((b,k)=>b.onclick=()=>{{go(k);start()}});r.onmouseenter=()=>clearInterval(t);r.onmouseleave=start;start()}})()</script>'
+        f'<script>(function(){{const r=document.getElementById("hslide");if(!r)return;const im=r.querySelectorAll("img"),dt=r.querySelectorAll(".hs-dots button"),cap=document.getElementById("hs-cap");let i=0,t;function go(n){{im[i].classList.remove("on");dt[i].classList.remove("on");i=(n+im.length)%im.length;im[i].classList.add("on");dt[i].classList.add("on");cap.textContent=im[i].alt}}function start(){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;clearInterval(t);t=setInterval(()=>go(i+1),2000)}}r.querySelector(".hs-prev").onclick=()=>{{go(i-1);start()}};r.querySelector(".hs-next").onclick=()=>{{go(i+1);start()}};dt.forEach((b,k)=>b.onclick=()=>{{go(k);start()}});r.onmouseenter=()=>clearInterval(t);r.onmouseleave=start;start()}})()</script>'
     )
     body = body.replace(SCENE, hero_slide)
     canon = SITE
