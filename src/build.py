@@ -491,7 +491,7 @@ def about_body():
   <p style="margin-top:8px"><a class="btn btn-red" href="#contact" data-svc="Company profile / vendor registration documents">Request company profile</a></p>
  </div></div>""") + band(gallery_html(), soft=True)
 def gallery_html():
-    items = "".join(f'<li><figure><img src="img/photos/stock/{f}.webp" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>' for f, c in PG.GALLERY)
+    items = "".join(f'<li><figure><img src="img/photos/stock/{f if "." in f else f + ".webp"}" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>' for f, c in PG.GALLERY)
     return f'<h2>Electrical, mechanical and civil work</h2><p class="meta">Representative images</p><ul class="gal">{items}</ul>'
 def contact_body():
     return band(f"""<div class="g3">
