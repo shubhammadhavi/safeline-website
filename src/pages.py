@@ -245,6 +245,104 @@ dict(slug="guide-truck-mounted-boom-lift-safety-uses",
  ],
  sources=[("IIT Delhi study on fatal accidents in Indian construction (falls, electrocutions and collapsing scaffolding)", "https://mediaindia.eu/society/construction-workplace-safety/"),
           ("Karnataka Department of Factories, Boilers and Industrial Safety — 25% of industrial fatalities caused by falls from height", "https://timesofindia.indiatimes.com/city/bengaluru/25-of-industrial-fatalities-caused-by-falls-from-heights-in-karnataka-dept/articleshow/125772223.cms")]),
+
+dict(slug="guide-taloja-ttc-midc-msedcl-power-connection-checklist",
+ title="Setting Up Power in Taloja or TTC MIDC, Navi Mumbai: MSEDCL & MIDC Checklist | Safeline Electricals",
+ meta="Step-by-step power connection checklist for factories in Taloja MIDC and TTC MIDC (Turbhe, Mahape, Rabale, Pawne): MSEDCL Vashi & Panvel circles, MIDC documents, 22 kV supply and timelines.",
+ h1="Setting up power for a factory in Taloja or TTC MIDC: MSEDCL and MIDC checklist",
+ short="Local MSEDCL offices, MIDC documents, 22 kV norms and how to avoid charging delays.",
+ intro="Getting an industrial power connection in Navi Mumbai's MIDC belts involves coordinating MIDC plot records, MSEDCL's local circle offices, and the Electrical Inspector. This checklist covers what factory owners in Taloja MIDC and TTC MIDC (Turbhe, Mahape, Rabale, Pawne) need ready before applying.",
+ minutes=6,
+ sections=[
+  ("Know your local MSEDCL jurisdiction", """<p>Industrial areas in Navi Mumbai fall under MSEDCL's <b>Bhandup Urban Zone</b> and <b>Vashi Circle</b> (headquartered at Vidyut Building, Vashi). Taloja MIDC is handled through the <b>Panvel Urban Division / Taloja MIDC Sub-division</b>, while TTC MIDC units (Turbhe, Pawne, Mahape, Rabale) route through Vashi Circle divisions.</p>
+<p>Confirming your exact sub-division and feeder early matters because technical feasibility depends on the nearest 22 kV or 11 kV switching station (such as Navade in Taloja) and available bay capacity.</p>"""),
+  ("MIDC and statutory documents to keep ready", """<p>Before submitting the A-1 application on MSEDCL's Web Self Service (WSS) portal or through Maharashtra's <b>MAITRI / MIDC Single Window Clearance</b> system, keep these ready:</p>
+<ul>
+<li><b>MIDC occupancy proof</b> — Plot Allotment Letter, Possession Receipt, or registered MIDC Lease Agreement</li>
+<li><b>Company KYC</b> — Company PAN, incorporation certificate / MoA &amp; AoA, and Board Resolution authorising the signatory</li>
+<li><b>Statutory clearances</b> — DIC / Udyam registration or Factory Licence, and MPCB Consent to Establish (where applicable)</li>
+<li><b>Load estimate &amp; SLD</b> — total connected load, proposed contract demand in kVA, and an <a href="{u:load-calculator}">initial transformer/load estimate</a></li></ul>"""),
+  ("LT vs 22 kV HT in Taloja and TTC MIDC", """<p>Small sheds and workshops under the LT ceiling can take 415 V supply, while larger plants in Taloja and TTC MIDC typically take <b>22 kV High Tension (HT)</b> supply (see <a href="{u:guide-ht-vs-lt-connection}">HT or LT connection: which one does your plant need?</a>).</p>
+<p>If your unit needs HT supply, plan your <a href="{u:electrical-substation-installation-navi-mumbai}">substation</a> yard, <a href="{u:kiosk}">HT metering kiosk</a>, and <a href="{u:transformer-installation-navi-mumbai}">transformer installation</a> early — MSEDCL releases the connection only after the Electrical Inspector grants charging permission.</p>"""),
+  ("How to avoid weeks of delay", """<ul>
+<li>Apply for Electrical Inspector <b>plan approval</b> before ordering the transformer or pouring the substation plinth (see <a href="{u:guide-electrical-inspector-approval-maharashtra}">Electrical Inspector approval in Maharashtra</a>).</li>
+<li>Pay MSEDCL's online feasibility/quotation demand note promptly so line-extension or bay work is scheduled without losing queue priority.</li>
+<li>Submit the licensed contractor's Test Report and APFC power-factor details together so meter installation is not held back for paperwork.</li></ul>
+<p>Need help with <a href="{u:msedcl-load-sanction-navi-mumbai}">MSEDCL load sanction</a> or <a href="{u:liasoning-work-MSEDCL-PWD-navi-mumbai}">MSEDCL liaisoning in Navi Mumbai</a>? Share your MIDC plot number and estimated kVA load with our team.</p>"""),
+ ],
+ sources=[("MSEDCL Bhandup Urban Zone (Vashi Circle & Panvel Urban Division)", "https://www.mahadiscom.in/wp-content/uploads/2019/03/Bhandup_english.pdf"),
+          ("MSEDCL Web Self Service (WSS) – New Connection Portal", "https://wss.mahadiscom.in/wss/wss?uiActionName=getNewConnectionRequest&Lang=English"),
+          ("MIDC Single Window Clearance Services", "https://services.midcindia.org/services/"),
+          ("MAITRI – Maharashtra Single Window Portal", "https://maitri.maharashtra.gov.in")]),
+
+dict(slug="guide-22kv-supply-navi-mumbai-thane-substation",
+ title="Why Navi Mumbai & Thane Industries Get 22 kV Supply (And What Changes) | Safeline Electricals",
+ meta="Why MSEDCL supplies most industrial units in Navi Mumbai, Taloja, TTC and Thane at 22 kV instead of 11 kV, and what changes for your RMU, transformer, kiosk and Electrical Inspector approval.",
+ h1="Why most Navi Mumbai and Thane industries get 22 kV supply (and what it means for your substation)",
+ short="How 22 kV distribution in Vashi, Taloja, Thane and Raigad affects your RMU, transformer and clearances.",
+ intro="If you are moving or expanding a factory from Mumbai or another state into Navi Mumbai, Taloja MIDC, or Thane, one surprise is common: your HT supply is 22 kV, not 11 kV. Here is why MSEDCL uses 22 kV across this belt and what changes in your substation.",
+ minutes=5,
+ sections=[
+  ("Where MSEDCL runs 22 kV networks", """<p>Under MSEDCL's Commercial Circular 311 and network planning, several high-density industrial circles around Mumbai — including <b>Vashi, Thane, Kalyan, Vasai and Pen (Raigad)</b> — operate primarily on a <b>22 kV HT distribution network</b> rather than 11 kV.</p>
+<p>In practical terms, whether your plant is in TTC MIDC (Turbhe, Mahape, Rabale), Taloja MIDC, Ambernath, or Khopoli, an HT connection will almost always be sanctioned at 22 kV (or 33 kV for very large loads).</p>"""),
+  ("What changes in your substation equipment", """<p>Specifying 11 kV equipment for a 22 kV feeder is an expensive mistake. Everything on the primary side must be rated for 22 kV (24 kV equipment class):</p>
+<ul>
+<li><b><a href="{u:22-11-kv-rmu}">22 kV RMU (Ring Main Unit)</a> or VCB</b> — switchgear, SF6/vacuum breakers, and busbars must carry 24 kV insulation class and matching fault-level ratings.</li>
+<li><b><a href="{u:kiosk}">HT Metering Kiosk</a></b> — CTs and PTs inside the metering cubicle must match 22 kV ratio and MSEDCL accuracy specifications.</li>
+<li><b><a href="{u:transformer-installation-navi-mumbai}">Step-down Transformer</a></b> — primary winding rated 22 kV / 433 V (unless you specify a dual-ratio 22/11 kV transformer for future relocation).</li>
+<li><b><a href="{u:ht-lt-cable-upto-33kv}">HT Cables</a> &amp; <a href="{u:ht-joint-kit}">Joint Kits</a></b> — 22 kV (E) grade XLPE armoured cable and 24 kV heat-shrink / cold-shrink termination kits.</li></ul>"""),
+  ("Clearances, earthing and Electrical Inspector checks", """<p>Higher voltage requires larger physical clearances inside the substation room or outdoor yard, proper fencing/interlocking under Chapter VI of the CEA Safety Regulations 2023, and separate neutral and body <a href="{u:earthing-system-installation-navi-mumbai}">earthing pits</a>.</p>
+<p>Your Electrical Inspector <b>plan approval</b> drawing must explicitly show 22 kV clearances and protection settings before you procure equipment (see <a href="{u:guide-electrical-inspector-approval-maharashtra}">plan approval and charging permission</a>).</p>"""),
+  ("Why 22 kV helps your plant long-term", """<p>Compared to 11 kV, a 22 kV feeder carries twice the power for the same current, which means lower line losses, better voltage regulation during peak industrial shifts, and cleaner headroom if you later apply for a load enhancement.</p>"""),
+ ],
+ sources=[("MSEDCL Commercial Circular 311 – 22 kV network circles and wheeling losses", "https://www.mahadiscom.in/consumer/wp-content/uploads/2018/10/Comm_Cir_311.pdf"),
+          ("MSEDCL Guidelines – contract demand limits by voltage (MERC SoP Regulations)", "https://www.mahadiscom.in/consumer/wp-content/uploads/2019/09/Guidelines-Non-SoP.pdf"),
+          ("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf")]),
+
+dict(slug="guide-monsoon-coastal-corrosion-electrical-checklist-navi-mumbai",
+ title="Monsoon & Coastal Corrosion Electrical Checklist for Navi Mumbai Factories | Safeline Electricals",
+ meta="Pre-monsoon and coastal humidity electrical maintenance checklist for factories in Navi Mumbai, Taloja MIDC, Pawne and TTC: earthing pits, IR testing, LT panels, HT terminations and AMC.",
+ h1="Monsoon and coastal corrosion checklist for factory electrical systems in Navi Mumbai",
+ short="Preventing moisture tracking, corroded earth pits and monsoon breakdowns in Taloja and TTC.",
+ intro="Navi Mumbai's coastal humidity, heavy June–September monsoon, and chemical-belt air in Taloja, Pawne, and TTC MIDC punish electrical equipment. Most monsoon shutdowns are preventable if panels, terminations, and earthing are checked before the rains arrive.",
+ minutes=5,
+ sections=[
+  ("Why Navi Mumbai plants see more electrical faults in monsoon", """<p>High relative humidity combined with industrial dust and salt-laden air creates conductive films across insulators, busbars, and cable terminations. Under Regulation 43 and Chapter IV of the CEA Safety Regulations 2023, installations must be kept free from unsafe leakage currents and maintained with verifiable insulation and earthing values.</p>"""),
+  ("Pre-monsoon &amp; coastal inspection checklist", """<ul>
+<li><b><a href="{u:lt-panels-supplying-navi-mumbai}">LT panels &amp; switchgear</a></b> — check door gaskets, clean dust/salt deposits, verify space heaters and thermostats inside outdoor/semi-outdoor panels, and tighten busbar/lug terminations.</li>
+<li><b>Insulation Resistance (IR) &amp; <a href="{u:ht-joint-kit}">HT terminations</a></b> — megger-test HT/LT feeders and inspect outdoor 22 kV terminations, lightning arresters, and cable glands for moisture ingress or tracking marks.</li>
+<li><b><a href="{u:transformer-installation-navi-mumbai}">Transformers</a></b> — check silica gel breather colour (replace if pink), inspect oil level and gaskets, and test transformer oil BDV (breakdown voltage) before peak humidity.</li>
+<li><b><a href="{u:earthing-system-installation-navi-mumbai}">Earthing pits &amp; bonding</a></b> — inspect GI/copper strips for corrosion at bolted joints, clean chamber covers, and record dry-season vs wet-season values (see <a href="{u:guide-earthing-testing}">earthing testing for factories</a>).</li>
+<li><b><a href="{u:cable-tray-laying-installation-in-navi-mumbai}">Cable trays</a> &amp; trenches</b> — clear blocked drainage in outdoor cable trenches so underground cables do not sit submerged for months.</li></ul>"""),
+  ("Keep a dated maintenance log", """<p>Under Regulation 32 of the CEA Safety Regulations 2023, periodic testing and inspection records are part of statutory compliance for both LV and HV installations. Logging IR values, earth resistance, and thermal/torque checks during a planned shutdown avoids emergency breakdowns during heavy rain.</p>
+<p>Our <a href="{u:amc-electrical-contractors-navi-mumbai}">electrical AMC service in Navi Mumbai</a> includes scheduled pre-monsoon preventive maintenance and 24x7 breakdown support across Taloja, TTC, and Thane.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Regulations 32, 43 & Chapter IV", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("BIS draft revision of IS 3043 (Code of practice for earthing)", "https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf")]),
+
+dict(slug="guide-warehouse-cold-storage-electrical-safety-navi-mumbai",
+ title="Electrical & Safety Compliance for Warehouses in Kalamboli, Panvel & Dronagiri | Safeline Electricals",
+ meta="Electrical safety, Fire NOC, Form B, RCCB/ELCB protection, DG backup and lighting compliance for warehouses and cold storages in Kalamboli, Panvel, Taloja and Dronagiri (JNPT).",
+ h1="Electrical and safety compliance for warehouses and cold storages in Kalamboli, Panvel and Dronagiri",
+ short="Fire NOC, Electrical Inspector rules, RCCB protection and DG/lighting checks for logistics hubs.",
+ intro="Warehouses and cold storages around Kalamboli, Panvel, Taloja, and the Dronagiri–JNPT corridor combine high fire-load packaging with continuous refrigeration, MHE battery charging, and high-bay lighting. Here is what statutory inspectors and insurers check.",
+ minutes=6,
+ sections=[
+  ("1. Maharashtra Fire Act &amp; Fire NOC requirements", """<p>Under the <b>Maharashtra Fire Prevention and Life Safety Measures Act, 2006</b>, warehouses (Group H storage occupancy under NBC) require a <b>Provisional Fire NOC</b> at planning and a <b>Final Fire NOC</b> before occupancy. Once operational, owners must also submit bi-annual <b>Form B</b> compliance certificates (January and July) through a licensed agency.</p>
+<p>Because electrical short circuits and overloaded panels are leading ignition risks in storage facilities, fire authorities and property insurers routinely ask for an <b>Electrical Safety Audit</b> and thermal scanning report alongside Fire NOC renewals.</p>"""),
+  ("2. Electrical Inspector &amp; CEA 2023 safety rules", """<ul>
+<li><b>Buildings taller than 15 m or HT loads</b> — require <a href="{u:guide-electrical-inspector-approval-maharashtra}">Electrical Inspector plan approval and charging permission</a> before supply is released.</li>
+<li><b>Residual current protection (Regulation 44)</b> — CEA Safety Regulations 2023 mandate RCD/RCCB/ELCB protection (30 mA sensitivity on final/socket circuits, and graded earth-leakage protection on distribution boards) to prevent shock and electrical fires.</li>
+<li><b>Earthing &amp; loop impedance (Regulation 43)</b> — dedicated <a href="{u:earthing-system-installation-navi-mumbai}">earthing pits</a> for main LT panels, dock levellers, racking structures, and forklift charging bays so protective devices trip immediately on fault.</li></ul>"""),
+  ("3. Cold storage DG backup, panels and high-bay lighting", """<ul>
+<li><b><a href="{u:dg-set}">DG sets</a> &amp; changeover</b> — cold storages cannot afford compressor downtime; DG sets have their own CEI plan approval and energisation filing, plus interlocking on AMF/synchronising panels.</li>
+<li><b><a href="{u:lt-panels-supplying-navi-mumbai}">LT &amp; APFC panels</a></b> — size main breakers and <a href="{u:power-factor-calculator}">APFC capacitor banks</a> for compressor starting currents and harmonic loads from VFD drives.</li>
+<li><b>High-bay &amp; yard lighting</b> — schedule <a href="{u:truck-mounted-boom-lift-rental-service-for-industrial}">boom lift</a> or scissor-lift maintenance for external <a href="{u:high-mast-lighting}">high mast</a> and loading-bay fixtures instead of unsafe makeshift ladders.</li></ul>
+<p>Setting up or auditing a warehouse in Kalamboli, Panvel, or Dronagiri? <a href="{u:contact}">Talk to our engineers</a> for turnkey LT/HT execution, Electrical Inspector clearance, and preventive AMC.</p>"""),
+ ],
+ sources=[("CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 – Regulations 43, 44 & 45", "https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf"),
+          ("Chief Electrical Inspector, Maharashtra – online services & approvals", "https://www.ceimah.in/online-services"),
+          ("Maharashtra Fire Prevention and Life Safety Measures Act, 2006 – Form B & Fire NOC compliance", "https://mahafireservice.gov.in")]),
 ]
 
 # ---------------------------------------------------------------- old URLs -> new pages (301)
