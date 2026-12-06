@@ -376,7 +376,12 @@ def home_page():
     body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
     body = body.replace('Request company profile</a>', f'Request company profile</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">More about us</a>', 1)
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
-    body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), CONTACT)
+    latest = "".join(
+        f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
+        for g in PG.GUIDES[-3:][::-1]
+    )
+    guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
+    body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), guides_band + CONTACT)
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
     body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/stock/transformer-yard.webp" alt="High-voltage transformer at an outdoor substation" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
     canon = SITE
