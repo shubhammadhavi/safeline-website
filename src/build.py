@@ -61,6 +61,17 @@ footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) m
 .ddg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .ddh{font:700 13px Inter,sans-serif;color:#4b5650;margin:0 0 8px}
 .ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;text-decoration:none;color:#18201a;border-radius:4px}
+.hslide{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#122416;box-shadow:0 10px 28px rgba(15,42,20,.14)}
+.hslide .hs-track{position:relative;aspect-ratio:8/5;width:100%}
+.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;display:block}
+.hslide img.on{opacity:1;z-index:1}
+.hslide .hs-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.hslide .hs-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hslide .hs-dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:background-color .2s,transform .2s}
+.hslide .hs-dots button.on{background:var(--g);transform:scale(1.25)}
+.hslide .hs-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(15,42,20,.62);color:#fff;font:700 18px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;opacity:.85;transition:opacity .2s,background-color .2s}
+.hslide .hs-nav:hover{opacity:1;background:rgba(15,42,20,.9)}
+.hslide .hs-prev{left:10px}.hslide .hs-next{right:10px}
 .ddp li a:hover{color:#173d1e;text-decoration:underline}
 .ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
 @media(max-width:1100px){.dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
@@ -387,7 +398,32 @@ def home_page():
     guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), guides_band + CONTACT)
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
-    body = body.replace(SCENE, '<figure><img class="scene" src="img/photos/stock/transformer-yard.webp" alt="High-voltage transformer at an outdoor substation" width="800" height="500" fetchpriority="high"><figcaption>Representative image</figcaption></figure>')
+    slides = [
+        ("stock/transformer-yard.webp", "High-voltage transformer at an outdoor substation"),
+        ("stock/substation-yard.webp", "22 kV / 33 kV outdoor substation yard"),
+        ("stock/switchgear.webp", "Industrial LT & HT switchgear panels"),
+        ("stock/engineers-drawings.webp", "Engineers reviewing substation drawings & approvals"),
+        ("stock/site-survey.webp", "Site survey and load inspection"),
+        ("stock/engineering-team.webp", "Safeline engineering & execution team"),
+        ("stock/hv-switchgear-yard.jpg", "High-voltage switchgear installation"),
+        ("stock/outdoor-transformer-unit.jpg", "Outdoor distribution transformer unit"),
+        ("stock/electrical-switchgear-bay.jpg", "Electrical switchgear bay"),
+        ("stock/high-mast-lamp.jpg", "Industrial high-mast lighting installation"),
+        ("hero-substation.webp", "Substation erection, testing and commissioning"),
+    ]
+    imgs = "".join(
+        f'<img src="img/photos/{f}" alt="{esc(c)}" width="800" height="500" class="{"on" if i==0 else ""}" {"fetchpriority=\"high\"" if i==0 else "loading=\"lazy\" decoding=\"async\""}>'
+        for i, (f, c) in enumerate(slides)
+    )
+    dots = "".join(f'<button type="button" aria-label="Show photo {i+1}" class="{"on" if i==0 else ""}"></button>' for i in range(len(slides)))
+    hero_slide = (
+        f'<figure class="hslide" id="hslide"><div class="hs-track">{imgs}'
+        f'<button type="button" class="hs-nav hs-prev" aria-label="Previous photo">‹</button>'
+        f'<button type="button" class="hs-nav hs-next" aria-label="Next photo">›</button></div>'
+        f'<figcaption class="hs-bar"><span id="hs-cap">{esc(slides[0][1])}</span><span class="hs-dots">{dots}</span></figcaption></figure>'
+        f'<script>(function(){{const r=document.getElementById("hslide");if(!r)return;const im=r.querySelectorAll("img"),dt=r.querySelectorAll(".hs-dots button"),cap=document.getElementById("hs-cap");let i=0,t;function go(n){{im[i].classList.remove("on");dt[i].classList.remove("on");i=(n+im.length)%im.length;im[i].classList.add("on");dt[i].classList.add("on");cap.textContent=im[i].alt}}function start(){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;clearInterval(t);t=setInterval(()=>go(i+1),4000)}}r.querySelector(".hs-prev").onclick=()=>{{go(i-1);start()}};r.querySelector(".hs-next").onclick=()=>{{go(i+1);start()}};dt.forEach((b,k)=>b.onclick=()=>{{go(k);start()}});r.onmouseenter=()=>clearInterval(t);r.onmouseleave=start;start()}})()</script>'
+    )
+    body = body.replace(SCENE, hero_slide)
     canon = SITE
     title = PG.HOME_TITLE
     meta = PG.HOME_META
