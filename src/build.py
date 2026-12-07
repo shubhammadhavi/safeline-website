@@ -297,6 +297,22 @@ AREAS = """<ul class="areas">
 <li><b>Mumbai</b>Andheri MIDC, Wadala, Chembur &amp; Greater Mumbai</li></ul>
 <p class="meta" style="margin-top:12px"><b>Across Maharashtra (large &amp; turnkey projects):</b> Pune, Nashik, Chhatrapati Sambhajinagar, Nagpur, Kolhapur and other MIDC hubs — plus outstation projects depending on scope (<a href="electrical-contractor-in-maharashtra.php" style="color:var(--acc)">details</a>).</p>"""
 
+CLIENT_LOGOS = [
+    ("1.webp", "Hikal"), ("2.webp", "IDBI Bank"), ("3.webp", "Indian Institute of Geomagnetism"), ("4.webp", "MJ Biopharm Pvt. Ltd."),
+    ("5.webp", "MIDC"), ("6.webp", "United Van Der Horst Ltd."), ("7.webp", "Asian Paints"), ("8.webp", "Shirke"),
+    ("9.webp", "Bhushan Steel"), ("10.webp", "Central Warehousing Corporation"), ("11.webp", "Deepak Fertilisers and Petrochemicals"),
+    ("12.webp", "Exide Industries"), ("13.webp", "Indian Oil Corporation Ltd."), ("23.jpg", "Mahanagar Gas Ltd. (MGL)"), ("14.webp", "Infocity"),
+    ("15.webp", "Kala Jyothi"), ("16.webp", "Lubrizol India"), ("17.webp", "Maharashtra State Warehousing Corporation"),
+    ("18.webp", "Namco Industries"), ("19.webp", "Powerika"), ("20.webp", "Rohm and Haas India"),
+    ("21.webp", "Steel Authority of India Ltd."), ("22.webp", "Tatsuno India"),
+]
+
+def client_logos_html():
+    return '<ul class="cl-logos">' + "".join(
+        f'<li><img src="img/clients/{f}" alt="{esc(n)} - Safeline Electricals client" width="160" height="98" loading="lazy" decoding="async"></li>'
+        for f, n in CLIENT_LOGOS
+    ) + '</ul>'
+
 def tool_card(slug):
     t = CL.TOOL_CARDS.get(slug)
     if not t: return ""
@@ -383,7 +399,7 @@ def home_page():
     body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + f'</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="services{EXT}">View all services</a></p>')
     body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
                         f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
-    G = ['Indian Oil Corporation Ltd. <small>– Taloja, Vashi, Turbhe, Wadala</small>','MIDC <small>– Ambarnath &amp; Alibaug divisions</small>','Steel Authority of India Ltd. <small>– Kalamboli</small>','Central Warehousing Corporation <small>– Dronagiri, Kalamboli</small>','Maharashtra State Warehousing Corporation <small>– Taloja</small>','Indian Institute of Geomagnetism <small>– Navi Mumbai, Alibaug</small>','Police Headquarters, Kalamboli']
+    G = ['Indian Oil Corporation Ltd. <small>– Taloja, Vashi, Turbhe, Wadala</small>','Mahanagar Gas Ltd. (MGL)','MIDC <small>– Ambarnath &amp; Alibaug divisions</small>','Steel Authority of India Ltd. <small>– Kalamboli</small>','Central Warehousing Corporation <small>– Dronagiri, Kalamboli</small>','Maharashtra State Warehousing Corporation <small>– Taloja</small>','Indian Institute of Geomagnetism <small>– Navi Mumbai, Alibaug</small>','Police Headquarters, Kalamboli']
     P = ['Asian Paints','Exide Industries','Deepak Fertilizers &amp; Petrochemicals','Lubrizol India','Hikal','Rohm and Haas India','Bombay Breweries','Tatsuno India','Namco Industries <small>– Khopoli</small>','Omiya India','Technova Imaging Systems','Bhushan Steel','Powerika','M J Biopharmaceuticals']
     body = body.replace('<ul class="chips" id="gov"></ul>', '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in G) + "</ul>")
     body = body.replace('<ul class="chips" id="pvt"></ul>', '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in P) + "</ul>")
@@ -394,16 +410,7 @@ def home_page():
          ('Can you share documents for vendor registration?', 'Yes. Request our company profile through the form and we will send the licence, registration and statutory details.')]
     body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
     body = body.replace('Request company profile</a>', f'Request company profile</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">More about us</a>', 1)
-    CLIENT_LOGOS = [
-        (1, "Hikal"), (2, "IDBI Bank"), (3, "Indian Institute of Geomagnetism"), (4, "MJ Biopharm Pvt. Ltd."),
-        (5, "MIDC"), (6, "United Van Der Horst Ltd."), (7, "Asian Paints"), (8, "Shirke"),
-        (9, "Bhushan Steel"), (10, "Central Warehousing Corporation"), (11, "Deepak Fertilisers and Petrochemicals"),
-        (12, "Exide Industries"), (13, "Indian Oil Corporation Ltd."), (14, "Infocity"),
-        (15, "Kala Jyothi"), (16, "Lubrizol India"), (17, "Maharashtra State Warehousing Corporation"),
-        (18, "Namco Industries"), (19, "Powerika"), (20, "Rohm and Haas India"),
-        (21, "Steel Authority of India Ltd."), (22, "Tatsuno India"),
-    ]
-    logos = '<ul class="cl-logos">' + "".join(f'<li><img src="img/clients/{i}.webp" alt="{esc(n)} - Safeline Electricals client" width="160" height="98" loading="lazy" decoding="async"></li>' for i, n in CLIENT_LOGOS) + '</ul>'
+    logos = client_logos_html()
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
         f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
@@ -566,6 +573,7 @@ def clients_body():
     p = "".join(f"<li>{esc(n)}{f' <small>– {esc(w)}</small>' if w else ''}</li>" for n, w in PG.PVT)
     return band(f"""<div class="cl" style="margin-top:0"><div><h2 style="font-size:24px">Government &amp; PSU</h2><ul class="chips">{g}</ul></div>
 <div><h2 style="font-size:24px">Industry</h2><ul class="chips">{p}</ul></div></div>
+{client_logos_html()}
 <p style="margin-top:28px;color:var(--mute)">Work for these organisations has included substations, HT/LT cabling, panels, earthing, lighting, liaisoning and maintenance across <a href="electrical-contractor-in-mumbai{EXT}" style="color:var(--acc)">Mumbai</a>, Navi Mumbai, Thane and Raigad. See our <a href="statuary{EXT}" style="color:var(--acc)">statutory details</a>, <a href="calculators{EXT}" style="color:var(--acc)">free calculators</a>, or <a href="#contact" style="color:var(--acc)">request a quote</a>.</p>""")
 def statutory_body():
     return band(f"""<div class="ab"><div>{reg_table()}</div>

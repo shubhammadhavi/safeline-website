@@ -22,7 +22,7 @@ HOME_META = "Safeline Electricals is a top A-Class Government licensed electrica
 UPDATED = "1 December 2026"
 
 # ---------------------------------------------------------------- clients
-GOV = [("Indian Oil Corporation Ltd.", "Taloja, Vashi, Turbhe, Wadala"), ("MIDC", "Ambarnath & Alibaug divisions"),
+GOV = [("Indian Oil Corporation Ltd.", "Taloja, Vashi, Turbhe, Wadala"), ("Mahanagar Gas Ltd. (MGL)", ""), ("MIDC", "Ambarnath & Alibaug divisions"),
        ("Steel Authority of India Ltd.", "Kalamboli"), ("Central Warehousing Corporation", "Dronagiri, Kalamboli"),
        ("Maharashtra State Warehousing Corporation", "Taloja"), ("Indian Institute of Geomagnetism", "Navi Mumbai, Alibaug"),
        ("Police Headquarters", "Kalamboli")]
