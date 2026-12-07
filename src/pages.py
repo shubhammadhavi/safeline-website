@@ -15,9 +15,9 @@ ADS_CONVERSION = "AW-17047299447/xde1CMLT-8caEPfK5MA_"
 ADS_CONVERSION_MODE = "pageview"
 
 # Homepage keeps the live site's title, H1 and description (it ranks for "electrical contractor navi mumbai").
-HOME_TITLE = "Electrical Contractor in Navi Mumbai | Safeline Electricals"
-HOME_H1 = "Safeline Electrical Contractor in Navi Mumbai"
-HOME_META = "Safeline Electricals is a licensed electrical contractor in Navi Mumbai offering electrical AMC, substation work, HT/LT systems, earthing, LT panels and industrial electrical services."
+HOME_TITLE = "Top A-Class Electrical Contractor in Mumbai & Navi Mumbai | Safeline Electricals"
+HOME_H1 = "Top A-Class Electrical Contractor in Mumbai & Navi Mumbai"
+HOME_META = "Safeline Electricals is a top A-Class Government licensed electrical contractor in Mumbai & Navi Mumbai (est. 1997). HT/LT works up to 33 kV, substations, MSEDCL & PWD liaisoning, LT panels and electrical AMC."
 
 UPDATED = "1 December 2026"
 

@@ -160,7 +160,7 @@ EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="dec
  '<label>Needed by<select id="t"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div>'
  '<label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label>')
 CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
-COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
+COMPANY = [("About us","profile"),("Mumbai electrical contractor","electrical-contractor-in-mumbai"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
 footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
 FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
 FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
@@ -307,7 +307,7 @@ def service_page(s):
     secs = "".join(f"<h2>{esc(h)}</h2>{fill(b)}" for h, b in s["sections"])
     ld = [BIZ,
           {"@type": "Service", "name": s["h1"], "serviceType": s["name"], "description": s["meta"], "provider": {"@id": SITE + "#business"},
-           "areaServed": ["Navi Mumbai", "Thane", "Raigad"], "url": canon},
+           "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "Raigad", "Maharashtra"], "url": canon},
           {"@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
               {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "services.php"},
@@ -326,7 +326,7 @@ def service_page(s):
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
  </div>
- <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.webp" alt="Representative photo – {name.lower()}" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
+ <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.webp" alt="{name} electrical contracting in Mumbai and Navi Mumbai" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
@@ -377,7 +377,7 @@ def home_page():
               "Lighting & equipment": "Outdoor lighting for industrial areas, plus equipment on hire."}
     for g in GROUPS:
         items = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S if s["group"] == g)
-        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="Representative photo – {esc(g.lower())}" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
+        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="{esc(g)} electrical contracting services in Mumbai and Navi Mumbai" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
     body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + f'</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="services{EXT}">View all services</a></p>')
     body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
                         f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
@@ -392,7 +392,16 @@ def home_page():
          ('Can you share documents for vendor registration?', 'Yes. Request our company profile through the form and we will send the licence, registration and statutory details.')]
     body = body.replace('<div id="faq"></div>', '<div>' + faq_html(F) + '</div>')
     body = body.replace('Request company profile</a>', f'Request company profile</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">More about us</a>', 1)
-    logos = '<ul class="cl-logos">' + "".join(f'<li><img src="img/clients/{i}.webp" alt="Safeline Electricals client logo" width="160" height="98" loading="lazy" decoding="async"></li>' for i in range(1, 23)) + '</ul>'
+    CLIENT_LOGOS = [
+        (1, "Hikal"), (2, "IDBI Bank"), (3, "Indian Institute of Geomagnetism"), (4, "MJ Biopharm Pvt. Ltd."),
+        (5, "MIDC"), (6, "United Van Der Horst Ltd."), (7, "Asian Paints"), (8, "Shirke"),
+        (9, "Bhushan Steel"), (10, "Central Warehousing Corporation"), (11, "Deepak Fertilisers and Petrochemicals"),
+        (12, "Exide Industries"), (13, "Indian Oil Corporation Ltd."), (14, "Infocity"),
+        (15, "Kala Jyothi"), (16, "Lubrizol India"), (17, "Maharashtra State Warehousing Corporation"),
+        (18, "Namco Industries"), (19, "Powerika"), (20, "Rohm and Haas India"),
+        (21, "Steel Authority of India Ltd."), (22, "Tatsuno India"),
+    ]
+    logos = '<ul class="cl-logos">' + "".join(f'<li><img src="img/clients/{i}.webp" alt="{esc(n)} - Safeline Electricals client" width="160" height="98" loading="lazy" decoding="async"></li>' for i, n in CLIENT_LOGOS) + '</ul>'
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
         f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
@@ -515,7 +524,7 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
 </div></section>"""
-EXTRA_PAGES = ["services", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
+EXTRA_PAGES = ["services", "electrical-contractor-in-mumbai", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
 def band(inner, soft=False): return f'<section class="band"{" style=\"background:var(--soft)\"" if soft else ""}><div class="wrap">{inner}</div></section>'
 REG_ROWS = [("Government electrical contractor licence","MC-11434 (A-Class)"),("P.W.D. registration","Class “A” (unlimited value of work)"),
             ("MSME certificate","MH27A0057241"),("Udyam registration","Micro enterprise"),("NSIC certificate","NSIC/MUM-AD/GP/RS/S-108MH"),
@@ -555,7 +564,7 @@ def clients_body():
     p = "".join(f"<li>{esc(n)}{f' <small>– {esc(w)}</small>' if w else ''}</li>" for n, w in PG.PVT)
     return band(f"""<div class="cl" style="margin-top:0"><div><h2 style="font-size:24px">Government &amp; PSU</h2><ul class="chips">{g}</ul></div>
 <div><h2 style="font-size:24px">Industry</h2><ul class="chips">{p}</ul></div></div>
-<p style="margin-top:28px;color:var(--mute)">Work for these organisations has included substations, HT/LT cabling, panels, earthing, lighting, liaisoning and maintenance across Navi Mumbai, Mumbai, Thane and Raigad.</p>""")
+<p style="margin-top:28px;color:var(--mute)">Work for these organisations has included substations, HT/LT cabling, panels, earthing, lighting, liaisoning and maintenance across <a href="electrical-contractor-in-mumbai{EXT}" style="color:var(--acc)">Mumbai</a>, Navi Mumbai, Thane and Raigad. See our <a href="statuary{EXT}" style="color:var(--acc)">statutory details</a>, <a href="calculators{EXT}" style="color:var(--acc)">free calculators</a>, or <a href="#contact" style="color:var(--acc)">request a quote</a>.</p>""")
 def statutory_body():
     return band(f"""<div class="ab"><div>{reg_table()}</div>
 <div class="prose"><h2 style="margin-top:0">Certificates and documents</h2>
@@ -615,7 +624,7 @@ def services_body():
     out = []
     for g in GROUPS:
         cards = "".join(
-            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]]}.webp" alt="" width="400" height="250" loading="lazy" decoding="async">'
+            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]]}.webp" alt="{esc(x["name"])} – Safeline Electricals" width="400" height="250" loading="lazy" decoding="async">'
             f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
             for x in S if x["group"] == g)
         out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
@@ -670,7 +679,59 @@ open(os.path.join(OUT, "load-calculator" + EXT), "w", encoding="utf-8").write(po
     "Estimate your connected load, maximum demand (kVA) and transformer size before applying for an MSEDCL new connection or load enhancement. Free tool by Safeline Electricals, Navi Mumbai.",
     "Electrical load & transformer size calculator", "A quick planning estimate of your connected load, maximum demand and transformer size – before you apply for a new connection or load enhancement.",
     CALC_BODY.replace("{u_msedcl}", u("msedcl-load-sanction-navi-mumbai")).replace("{u_insp}", u("electrical-inspector-approval-navi-mumbai")), CALC_JS, crumb="Load calculator", mid=("Calculators","calculators"))))
+MUMBAI_FAQ = [
+    ("Do you execute electrical contracting projects in Greater Mumbai as well as Navi Mumbai?",
+     "Yes. While our workshop and head office are in Taloja MIDC, Navi Mumbai, our teams execute HT/LT installations, substations, panel upgrades and electrical AMC across Mumbai including Andheri MIDC, Marol, Saki Naka, Kurla, Wadala, Sewri, Mazgaon, Chembur and Trombay."),
+    ("What licences and registrations do you hold for Mumbai industrial & PSU tenders?",
+     "Safeline Electricals holds Government Electrical Contractor Licence MC-11434 (A-Class), PWD Class 'A' registration, MSME / Udyam and NSIC registration, and ₹1 crore bank solvency, established since 1997."),
+    ("Can you handle HT substations, LT panels and Electrical Inspector approvals in Mumbai?",
+     "Yes. We undertake 11 kV / 22 kV / 33 kV substations, transformer erection, RMUs, LT & APFC panels, earthing systems, Electrical Inspector plan & charging approvals, and utility liaisoning."),
+    ("Do you provide annual electrical maintenance (AMC) for Mumbai factories and warehouses?",
+     "Yes. We provide preventive and breakdown AMC for factories, commercial complexes, oil/chemical terminals and warehouses across Mumbai, Navi Mumbai and Thane."),
+]
+
+def mumbai_body():
+    svcs = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S[:12])
+    return (
+        band(f"""<div class="ab"><div class="prose">
+<h2 style="margin-top:0">Industrial, commercial &amp; PSU electrical works in Mumbai</h2>
+<p>Safeline Electricals is a Government <b>A-Class licensed electrical contractor</b> (Licence <b>MC-11434</b>, est. 1997) executing HT and LT electrical projects up to <b>33 kV</b> across <b>Greater Mumbai</b>, Navi Mumbai, Thane and Raigad. We have delivered terminal, substation and maintenance works in Mumbai—including for <b>Indian Oil Corporation Ltd. at Wadala</b>—alongside leading PSU and industrial clients.</p>
+<h3>Mumbai industrial &amp; commercial zones we serve</h3>
+<ul>
+<li><b>Western &amp; Central Suburbs:</b> Andheri MIDC (SEEPZ), Marol, Saki Naka, Chakala, Kurla, Powai, Vikhroli, Bhandup and Mulund</li>
+<li><b>Harbour, Eastern &amp; South Mumbai Belt:</b> Wadala, Chembur, Trombay, Mahul, Sewri, Mazgaon, Byculla and Nariman Point / BKC commercial setups</li>
+<li><b>MMR Industrial Corridors:</b> Taloja MIDC, TTC (Turbhe, Mahape, Rabale, Pawne), Kalamboli, Dronagiri and Thane-Belapur belt</li>
+</ul>
+<h3>Core electrical services</h3>
+<ul class="plist">{svcs}</ul>
+<p style="margin-top:16px">See <a href="services{EXT}">all 18 services</a>, check your load with our <a href="calculators{EXT}">free electrical calculators</a>, or review our <a href="clients{EXT}">PSU and industrial clients</a>.</p>
+</div>
+<div>
+{reg_table()}
+<div class="card2" style="margin-top:18px">
+<h3 style="margin-top:0">Credentials for Mumbai vendor registration</h3>
+<p class="meta">Govt. Licence MC-11434 (A-Class) · PWD Class “A” · NSIC &amp; MSME registered · ₹1 crore bank solvency · Est. 1997.</p>
+<p style="margin:12px 0 0"><a class="btn btn-red" href="#contact" data-svc="Mumbai electrical contracting enquiry">Request a quote</a> <a class="btn btn-line" style="color:var(--acc)" href="statuary{EXT}">Statutory details</a></p>
+</div>
+</div></div>""")
+        + f'<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>Frequently asked questions – Mumbai electrical projects</h2>{faq_html(MUMBAI_FAQ)}</div></section>'
+    )
+
+MUMBAI_TITLE = "Top Electrical Contractor in Mumbai | Govt. A-Class Licensed | Safeline Electricals"
+MUMBAI_META = "Top Government A-Class licensed electrical contractor in Mumbai (MC-11434, est. 1997). HT/LT works up to 33 kV, substations, LT panels, earthing, MSEDCL/PWD liaisoning and AMC across Andheri MIDC, Marol, Wadala, Chembur, Trombay & Greater Mumbai."
+MUMBAI_LD = [
+    {"@type": "Service", "name": "Electrical Contracting Services in Mumbai", "serviceType": "A-Class HT & LT Electrical Contracting",
+     "description": MUMBAI_META, "provider": {"@id": SITE + "#business"},
+     "areaServed": ["Mumbai", "Andheri MIDC", "Wadala", "Chembur", "Trombay", "Navi Mumbai", "Thane", "Raigad", "Maharashtra"],
+     "url": SITE + "electrical-contractor-in-mumbai.php"},
+    faq_ld(MUMBAI_FAQ),
+]
+
 def W(name, html_): open(os.path.join(OUT, name + EXT), "w", encoding="utf-8").write(polish(html_))
+W("electrical-contractor-in-mumbai", simple_page("electrical-contractor-in-mumbai", MUMBAI_TITLE, MUMBAI_META,
+  "Top A-Class Electrical Contractor in Mumbai",
+  "Govt. A-Class licensed (MC-11434) HT & LT electrical contractor serving factories, warehouses, commercial buildings and PSUs across Andheri MIDC, Marol, Wadala, Chembur, Trombay & Greater Mumbai.",
+  mumbai_body(), crumb="Mumbai Electrical Contractor", ld_extra=MUMBAI_LD))
 W("profile", simple_page("profile", f"About Safeline Electricals – Electrical Contractor in Navi Mumbai since 1997", f"Safeline Electricals: A-Class Government licensed electrical contractor in MIDC Taloja, Navi Mumbai, established 1997 by Harish Madavi. Electrical, mechanical and civil work for government, PSU and industry.",
   "About Safeline Electricals", "A-Class Government licensed electrical contractor, established in 1997 in MIDC Taloja, Navi Mumbai.", about_body(), crumb="About us"))
 W("contact", simple_page("contact", f"Contact Safeline Electricals – Electrical Contractor, MIDC Taloja, Navi Mumbai", "Contact Safeline Electricals, MIDC Taloja, Navi Mumbai: call +91 93721 56520 or +91 81048 61607, WhatsApp, email safelineelectricals@gmail.com, or send an enquiry.",
