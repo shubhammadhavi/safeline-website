@@ -38,7 +38,6 @@ jobs:
             **/.DS_Store
 
       - name: Notify owner via email
-        if: ${{ secrets.DEPLOY_NOTIFY_TOKEN != '' }}
         env:
           NOTIFY_TOKEN: ${{ secrets.DEPLOY_NOTIFY_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
