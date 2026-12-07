@@ -579,12 +579,39 @@ def tools_body():
 <p>Our teams carry their own testing equipment, including 5 meggers (insulation testers), 3 earth testers, 7 multimeters, 10 tong testers and 5 continuity testers – used for testing and commissioning, <a href="{u('earthing-system-installation-navi-mumbai')}">earthing tests</a> and <a href="{u('amc-electrical-contractors-navi-mumbai')}">AMC</a> visits.</p>
 <h2>Equipment on hire</h2><p>Our 13 m <a href="{u('truck-mounted-boom-lift-rental-service-for-industrial')}">truck-mounted boom lift</a> is available on rent with operator.</p></div></div>""")
 def product_body():
+    p_imgs = {
+        "Lighting": ("img/products/led-streetlight.jpg", "Industrial LED street light and high-bay lighting fixtures"),
+        "HT switchgear & protection": ("img/products/surge-arrester.jpg", "High-voltage surge arresters, RMUs and HT switchgear protection"),
+        "Power distribution": ("img/photos/stock/outdoor-transformer-unit.jpg", "Distribution transformers, LT panels, DG sets and HT/LT cables"),
+        "Poles, structures & earthing": ("img/photos/stock/high-mast-lamp.jpg", "High mast lighting towers, street light poles and chemical earthing"),
+    }
     out = []
     for g, items in PG.PRODUCTS:
         li = "".join(f'<li>{f"""<a href="{u(sl)}">{esc(n)}</a>""" if sl else esc(n)}</li>' for n, sl in items)
-        out.append(f'<div class="card2"><h2 style="font-size:20px">{esc(g)}</h2><ul class="plist" style="columns:1">{li}</ul></div>')
+        im, alt = p_imgs[g]
+        out.append(
+            f'<div class="card2" style="overflow:hidden;padding:0">'
+            f'<img src="{im}" alt="{esc(alt)}" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover">'
+            f'<div style="padding:20px 22px 22px"><h2 style="font-size:20px">{esc(g)}</h2><ul class="plist" style="columns:1">{li}</ul></div></div>'
+        )
+    featured = [
+        ("img/products/dg-set.jpg", "Silent diesel generator (DG) sets"),
+        ("img/products/power-cables.jpg", "HT & LT armoured power cables up to 33 kV"),
+        ("img/products/cable-tray.jpg", "Perforated & ladder GI cable trays"),
+        ("img/photos/stock/electrical-switchgear-bay.jpg", "22/11 kV switchgear & RMU bays"),
+        ("img/photos/stock/hv-switchgear-yard.jpg", "Outdoor substation switchgear & isolators"),
+        ("img/photos/stock/transformer-substation-building.jpg", "Step-down power transformers"),
+        ("img/photos/stock/electrical-panel.jpg", "LT distribution & APFC panels"),
+        ("img/photos/stock/overhead-line-worker.jpg", "RSJ poles & overhead line hardware"),
+    ]
+    gal = "".join(
+        f'<li><figure><img src="{im}" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>'
+        for im, c in featured
+    )
     return band(f"""<div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))">{"".join(out)}</div>
-<p style="margin-top:22px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
+<h2 style="margin-top:44px">Featured equipment &amp; materials</h2>
+<ul class="gal">{gal}</ul>
+<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
 def blog_body():
     cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>' for g in PUB_GUIDES)
     return band(f'<div class="scards">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
