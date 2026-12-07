@@ -160,11 +160,12 @@ EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="dec
  '<label>Needed by<select id="t"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div>'
  '<label>How did you hear about us?<select id="h"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label>')
 CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
-COMPANY = [("About us","profile"),("Mumbai electrical contractor","electrical-contractor-in-mumbai"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
+COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
+LOCATIONS = [("Mumbai","electrical-contractor-in-mumbai"),("Thane & Bhiwandi","electrical-contractor-in-thane"),("Raigad & Panvel","electrical-contractor-in-raigad"),("All Maharashtra","electrical-contractor-in-maharashtra")]
 footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
 FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
 FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
-FOOTER = FOOTER.replace('<div><h3>Contact</h3>', '<div><h3>Company</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in COMPANY) + '</ul></div><div><h3>Contact</h3>', 1)
+FOOTER = FOOTER.replace('<div><h3>Contact</h3>', '<div><h3>Company</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in COMPANY) + '</ul><h3 style="margin-top:20px">Service Locations</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in LOCATIONS) + '</ul></div><div><h3>Contact</h3>', 1)
 TOPHEAD = TOPHEAD.replace('src="logo.png"', 'src="img/logo-header.png"').replace('<a href="#clients">Clients</a>', '<a href="#clients">Clients</a><a href="load-calculator{x}">Load calculator</a>'.replace('{x}', EXT))
 FOOTER = FOOTER.replace('<li><a href="#contact">Careers – send your CV</a></li>', '')
 
@@ -524,7 +525,7 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
 </div></section>"""
-EXTRA_PAGES = ["services", "electrical-contractor-in-mumbai", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
+EXTRA_PAGES = ["services", "electrical-contractor-in-mumbai", "electrical-contractor-in-thane", "electrical-contractor-in-raigad", "electrical-contractor-in-maharashtra", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
 def band(inner, soft=False): return f'<section class="band"{" style=\"background:var(--soft)\"" if soft else ""}><div class="wrap">{inner}</div></section>'
 REG_ROWS = [("Government electrical contractor licence","MC-11434 (A-Class)"),("P.W.D. registration","Class “A” (unlimited value of work)"),
             ("MSME certificate","MH27A0057241"),("Udyam registration","Micro enterprise"),("NSIC certificate","NSIC/MUM-AD/GP/RS/S-108MH"),
@@ -732,6 +733,173 @@ W("electrical-contractor-in-mumbai", simple_page("electrical-contractor-in-mumba
   "Top A-Class Electrical Contractor in Mumbai",
   "Govt. A-Class licensed (MC-11434) HT & LT electrical contractor serving factories, warehouses, commercial buildings and PSUs across Andheri MIDC, Marol, Wadala, Chembur, Trombay & Greater Mumbai.",
   mumbai_body(), crumb="Mumbai Electrical Contractor", ld_extra=MUMBAI_LD))
+
+THANE_FAQ = [
+    ("How do MSEDCL load sanctions work for factories and godowns in Thane and Bhiwandi?",
+     "Thane district and Bhiwandi industrial/logistics parks fall under MSEDCL's Thane and Kalyan zones, largely fed at 22 kV. We handle online WSS filing, feasibility follow-up, demand note clearance, Electrical Inspector plan & charging approvals, and test report submission up to 5000 KVA."),
+    ("What is the typical timeline for a warehouse or cold-storage HT connection in Bhiwandi?",
+     "Once MIDC/gram-panchayat occupancy papers and your load estimate are ready, LT connections typically energise within a few weeks, while 22 kV HT substations take 6–12 weeks depending on MSEDCL bay/line work and parallel Electrical Inspector clearances."),
+    ("How fast can your AMC team reach Wagle Estate, Ambernath or Dombivli MIDC for a fault?",
+     "Because our Taloja MIDC workshop is 25–45 minutes from Wagle Estate, Rabale, Dombivli, Ambernath and Badlapur MIDC via the Shilphata and Thane-Belapur corridors, our AMC crew mobilises quickly with meggers, earth testers and spare switchgear."),
+    ("Do you handle 22 kV substation upgrades and LT/APFC panels for running Thane plants?",
+     "Yes. We build and retrofit PCC, MCC and detuned APFC panels, add transformers, and schedule shutdown changeovers over weekends or planned maintenance windows so production is not disrupted."),
+]
+
+def thane_body():
+    return (
+        band(f"""<div class="ab"><div class="prose">
+<h2 style="margin-top:0">Powering Thane engineering plants &amp; Bhiwandi logistics parks</h2>
+<p>Thane's industrial landscape spans compact precision-engineering units in <b>Wagle Estate</b>, chemical and pharma plants in <b>Dombivli, Ambernath and Badlapur MIDC</b>, and sprawling e-commerce warehouses and cold storages across <b>Bhiwandi and Ghodbunder Road</b>. Safeline Electricals (est. Feb 1997, Govt. A-Class Licence <b>MC-11434</b>) supports these belts with turnkey 22 kV substations, warehouse power distribution, and fast-response <a href="{u('amc-electrical-contractors-navi-mumbai')}">electrical AMC</a>.</p>
+<h3>Where we work across Thane district</h3>
+<ul>
+<li><b>Thane City &amp; Thane-Belapur:</b> Wagle Industrial Estate, Kolshet, Ghodbunder Road, and adjoining TTC/Rabale units</li>
+<li><b>Bhiwandi Logistics &amp; Cold-Chain Corridor:</b> Padgha, Dapode, Mankoli and Anjurphata warehousing parks (high-bay lighting, dock power, DG AMF panels, Fire/CEI compliance)</li>
+<li><b>Kalyan–Ambernath–Badlapur Belt:</b> Dombivli MIDC Phase I &amp; II, Ambernath MIDC (Additional &amp; Anand Nagar), and Badlapur MIDC</li>
+</ul>
+<h3>Key services for Thane &amp; Bhiwandi facilities</h3>
+<ul>
+<li><b><a href="{u('msedcl-load-sanction-navi-mumbai')}">MSEDCL Load Sanction &amp; Liaisoning</a>:</b> New HT/LT connections and load enhancements up to 5000 KVA under Thane and Kalyan MSEDCL circles</li>
+<li><b>Warehouse &amp; Cold-Storage LT Distribution:</b> <a href="{u('lt-panels-supplying-navi-mumbai')}">MCC/PCC &amp; APFC panels</a>, <a href="{u('dg-set')}">DG sets</a>, RCCB/earth-leakage protection, and <a href="{u('truck-mounted-boom-lift-rental-service-for-industrial')}">13 m boom lift</a> high-bay maintenance</li>
+<li><b>22 kV Substations &amp; Preventive AMC:</b> <a href="{u('transformer-installation-navi-mumbai')}">Transformer erection</a>, oil BDV filtration, <a href="{u('earthing-system-installation-navi-mumbai')}">earthing testing</a>, and annual <a href="{u('electrical-inspector-approval-navi-mumbai')}">CEI approvals</a></li>
+</ul>
+<p>Planning load capacity for a Thane unit or Bhiwandi godown? Try our <a href="load-calculator{EXT}">free load &amp; transformer calculator</a> or <a href="guide-warehouse-cold-storage-electrical-safety-navi-mumbai{EXT}">warehouse compliance guide</a>.</p>
+</div>
+<div>
+{reg_table()}
+<div class="card2" style="margin-top:18px">
+<h3 style="margin-top:0">Fast mobilisation from Taloja MIDC</h3>
+<p class="meta">230+ projects completed · 22 kV &amp; 33 kV expertise · Calibrated meggers, earth testers &amp; 13 m boom lift in-house.</p>
+<p style="margin:12px 0 0"><a class="btn btn-red" href="#contact" data-svc="Thane / Bhiwandi electrical enquiry">Request a quote</a> <a class="btn btn-line" style="color:var(--acc)" href="tools{EXT}">Tools &amp; plant</a></p>
+</div>
+</div></div>""")
+        + f'<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>Thane &amp; Bhiwandi electrical FAQs</h2>{faq_html(THANE_FAQ)}</div></section>'
+    )
+
+THANE_TITLE = "Top Electrical Contractor in Thane | HT/LT, Substations & AMC | Safeline Electricals"
+THANE_META = "Govt. A-Class electrical contractor in Thane & Bhiwandi (MC-11434, est. 1997). MSEDCL load sanction, 22 kV substations, warehouse/cold-storage LT panels, earthing & AMC across Wagle Estate, Dombivli, Ambernath & Badlapur MIDC."
+THANE_LD = [
+    {"@type": "Service", "name": "Electrical Contracting Services in Thane & Bhiwandi", "serviceType": "A-Class HT & LT Electrical Contracting",
+     "description": THANE_META, "provider": {"@id": SITE + "#business"},
+     "areaServed": ["Thane", "Bhiwandi", "Wagle Estate", "Dombivli MIDC", "Ambernath MIDC", "Badlapur MIDC", "Maharashtra"],
+     "url": SITE + "electrical-contractor-in-thane.php"},
+    faq_ld(THANE_FAQ),
+]
+W("electrical-contractor-in-thane", simple_page("electrical-contractor-in-thane", THANE_TITLE, THANE_META,
+  "A-Class Electrical Contractor in Thane & Bhiwandi",
+  "Serving manufacturing plants in Wagle Estate, Dombivli, Ambernath & Badlapur MIDC and logistics/cold-storage parks in Bhiwandi with HT/LT works, MSEDCL approvals and 22 kV AMC.",
+  thane_body(), crumb="Thane Electrical Contractor", ld_extra=THANE_LD))
+
+RAIGAD_FAQ = [
+    ("Do you handle flameproof (FLP) electrical installations for chemical & pharma units in Raigad?",
+     "Yes. Chemical, petrochemical and bulk-drug plants across Taloja, Patalganga, Roha and Mahad MIDC require Zone-1/Zone-2 flameproof lighting, FLP junction boxes, motors and armoured cabling. We supply and install certified FLP fittings to statutory safety norms."),
+    ("How are you positioned to serve Patalganga, Khopoli, Roha and Mahad MIDC?",
+     "Our head office and store are located directly inside MIDC Taloja (Raigad/Navi Mumbai belt), giving us direct highway access via the Mumbai–Pune Expressway and NH-66 to Panvel, Patalganga, Khopoli, Roha and Mahad MIDC."),
+    ("Why do Raigad industrial sites often need chemical earthing instead of conventional pipe pits?",
+     "Rocky or lateritic soil around Panvel, Khopoli and Raigad hills can push earth resistance high during dry months. Chemical earthing with low-resistance backfill maintains stable, compliant earth values year-round for 22/33 kV substations and process plants."),
+    ("Can Safeline execute overhead lines, RMUs and complete 22/33 kV substations in Raigad?",
+     "Yes. We execute 22/11 kV RMUs, outdoor/indoor substations, overhead line works up to 33 kV, HT cable trenching & jointing, and Electrical Inspector charging approvals across Raigad district."),
+]
+
+def raigad_body():
+    return (
+        band(f"""<div class="ab"><div class="prose">
+<h2 style="margin-top:0">Headquartered in the Taloja–Raigad industrial corridor</h2>
+<p>Unlike outstation contractors, Safeline Electricals operates directly out of <b>MIDC Taloja Industrial Area</b>—right in the heart of the <b>Panvel–Raigad</b> industrial belt. Since February 1997, heavy process plants, steel mills, chemical units, and PSU depots across Raigad have relied on our A-Class team (Licence <b>MC-11434</b>) for hazardous-area wiring, 22/33 kV substations, and round-the-clock maintenance.</p>
+<h3>Raigad MIDC &amp; industrial zones we cover</h3>
+<ul>
+<li><b>Taloja, Panvel &amp; Kalamboli:</b> Taloja MIDC chemical/pharma units, Kalamboli steel market &amp; Police HQ, MSWC/CWC depots</li>
+<li><b>Patalganga, Rasayani &amp; Khopoli:</b> Process plants, engineering works (including Namco Industries, Khopoli), and expressway industrial estates</li>
+<li><b>Roha, Mahad &amp; Alibaug:</b> Roha MIDC and Mahad MIDC chemical clusters, plus PSU/research facilities in Alibaug (MIDC Alibaug division, IIG)</li>
+</ul>
+<h3>Specialised capabilities for Raigad process industries</h3>
+<ul>
+<li><b>Flameproof (FLP) &amp; Hazardous-Area Works:</b> Supply and installation of FLP fittings, glands, and process-plant cabling</li>
+<li><b><a href="{u('earthing-system-installation-navi-mumbai')}">Chemical &amp; Substation Earthing</a>:</b> High-reliability copper/GI chemical earth pits engineered for rocky and coastal Raigad soil</li>
+<li><b>22/33 kV Substations, <a href="{u('22-11-kv-rmu')}">RMUs</a> &amp; <a href="{u('overhead-line-works')}">Overhead Lines</a>:</b> Turnkey pole lines, HT metering kiosks, and <a href="{u('ht-joint-kit')}">22 kV joint kits</a></li>
+<li><b><a href="{u('liasoning-work-MSEDCL-PWD-navi-mumbai')}">MSEDCL &amp; CEI Approvals</a>:</b> End-to-end liaisoning with Panvel/Pen MSEDCL circles and the Electrical Inspector</li>
+</ul>
+<p>Explore our <a href="product{EXT}">FLP &amp; substation products</a> or read our <a href="guide-taloja-ttc-midc-msedcl-power-connection-checklist{EXT}">Taloja &amp; MIDC power checklist</a>.</p>
+</div>
+<div>
+{reg_table()}
+<div class="card2" style="margin-top:18px">
+<h3 style="margin-top:0">Local Taloja MIDC base</h3>
+<p class="meta">Plot No. ISP-10, MIDC Taloja · 29+ years in Raigad · PWD Class “A” &amp; NSIC registered · ₹1 crore bank solvency.</p>
+<p style="margin:12px 0 0"><a class="btn btn-red" href="#contact" data-svc="Raigad / Patalganga / Panvel electrical enquiry">Request a quote</a> <a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">Our Raigad &amp; PSU clients</a></p>
+</div>
+</div></div>""")
+        + f'<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>Raigad, Panvel &amp; Patalganga FAQs</h2>{faq_html(RAIGAD_FAQ)}</div></section>'
+    )
+
+RAIGAD_TITLE = "Electrical Contractor in Raigad, Panvel & Patalganga MIDC | Safeline Electricals"
+RAIGAD_META = "Taloja MIDC-based Govt. A-Class electrical contractor serving Panvel, Kalamboli, Patalganga, Khopoli, Roha & Mahad MIDC in Raigad. 22/33 kV substations, FLP lighting, chemical earthing, overhead lines & CEI approvals."
+RAIGAD_LD = [
+    {"@type": "Service", "name": "Electrical Contracting Services in Raigad & Panvel", "serviceType": "A-Class HT & LT Electrical Contracting",
+     "description": RAIGAD_META, "provider": {"@id": SITE + "#business"},
+     "areaServed": ["Raigad", "Panvel", "Taloja MIDC", "Patalganga MIDC", "Khopoli", "Roha MIDC", "Mahad MIDC", "Alibaug", "Maharashtra"],
+     "url": SITE + "electrical-contractor-in-raigad.php"},
+    faq_ld(RAIGAD_FAQ),
+]
+W("electrical-contractor-in-raigad", simple_page("electrical-contractor-in-raigad", RAIGAD_TITLE, RAIGAD_META,
+  "A-Class Electrical Contractor in Raigad & Panvel",
+  "Headquartered in MIDC Taloja, delivering 22/33 kV substations, flameproof (FLP) installations, chemical earthing and MSEDCL approvals across Panvel, Patalganga, Khopoli, Roha & Mahad MIDC.",
+  raigad_body(), crumb="Raigad Electrical Contractor", ld_extra=RAIGAD_LD))
+
+MH_FAQ = [
+    ("What project sizes and scopes does Safeline take up outside Mumbai & Navi Mumbai?",
+     "Across Maharashtra, we focus on turnkey HT/LT industrial substations (up to 33 kV and 5000 KVA), multi-plant expansions, overhead/underground 33 kV line works, and government/PSU infrastructure tenders where full statutory licensing is required."),
+    ("What does PWD Class 'A' (Unlimited Value) registration mean for government & PSU tenders?",
+     "Our Maharashtra PWD Class 'A' electrical registration qualifies Safeline Electricals to bid for and execute state public works and PSU electrical contracts without an upper tender value cap, backed by ₹1 crore bank solvency and PF/ESIC compliance."),
+    ("How do you handle material supply and site mobilisation in Pune, Nashik or Nagpur?",
+     "We source CPRI/type-tested transformers, RMUs, HT/LT cables and fabricated panels directly from approved manufacturers for site delivery, deploy our licensed supervisors and testing instruments, and coordinate with the local MSEDCL circle and regional Electrical Inspector."),
+    ("Can you execute civil and mechanical scope alongside electrical works on turnkey sites?",
+     "Yes. In addition to core HT/LT electrical execution, we undertake selective substation civil foundations, cable trenching, pole/mast erection, and allied mechanical works so the client deals with a single accountable contractor."),
+]
+
+def maharashtra_body():
+    return (
+        band(f"""<div class="ab"><div class="prose">
+<h2 style="margin-top:0">Pan-Maharashtra turnkey HT/LT &amp; 33 kV infrastructure execution</h2>
+<p>Established in 1997, Safeline Electricals is a <b>PWD Class “A” (Unlimited Value)</b> and <b>Govt. A-Class (MC-11434)</b> electrical contractor equipped for turnkey industrial, PSU, and public-infrastructure projects across Maharashtra. Having delivered <b>230+ projects</b> for Maharatna PSUs, warehousing corporations, and multinational manufacturers, we take on multi-location and greenfield electrical contracts statewide.</p>
+<h3>Maharashtra industrial corridors we serve</h3>
+<ul>
+<li><b>Pune Industrial Belt:</b> Chakan MIDC, Pimpri-Chinchwad, Ranjangaon, Talegaon and Kurkumbh</li>
+<li><b>Nashik &amp; Marathwada:</b> Ambad &amp; Satpur MIDC (Nashik), Waluj &amp; Shendra MIDC (Chhatrapati Sambhajinagar / Aurangabad)</li>
+<li><b>Vidarbha &amp; Western Maharashtra:</b> Butibori &amp; Hingna (Nagpur), Shiroli &amp; Gokul Shirgaon (Kolhapur), plus Satara and Sangli MIDC</li>
+<li><b>Mumbai Metropolitan Region (MMR):</b> Mumbai, Navi Mumbai (Taloja, TTC), Thane, Bhiwandi and Raigad</li>
+</ul>
+<h3>Turnkey EPC &amp; statutory capabilities</h3>
+<ul>
+<li><b><a href="{u('electrical-substation-installation-navi-mumbai')}">11/22/33 kV Substations</a> &amp; <a href="{u('overhead-line-works')}">Overhead Line Works</a>:</b> Complete switchyards, VCB/RMU rooms, transformers, and 33 kV transmission/feeder lines</li>
+<li><b>MSEDCL &amp; CEI Coordination Statewide:</b> Sanctioned loads up to 5000 KVA, <a href="{u('electrical-inspector-approval-navi-mumbai')}">Electrical Inspector plan &amp; charging clearances</a>, and Merc/MSEDCL compliance</li>
+<li><b>Electrical + Allied Civil/Mechanical Scope:</b> Transformer plinths, RCC trenches, <a href="{u('high-mast-lighting')}">high-mast towers</a>, <a href="{u('cable-tray-laying-installation-in-navi-mumbai')}">cable tray racks</a>, and <a href="{u('dg-set')}">DG synchronisation</a></li>
+</ul>
+<p>Review our <a href="statuary{EXT}">statutory &amp; NSIC/MSME credentials</a>, <a href="clients{EXT}">PSU client list</a>, or <a href="guide-electrical-inspector-approval-maharashtra{EXT}">Maharashtra Electrical Inspector guide</a>.</p>
+</div>
+<div>
+{reg_table()}
+<div class="card2" style="margin-top:18px">
+<h3 style="margin-top:0">Tender &amp; EPC prequalification</h3>
+<p class="meta">PWD Class “A” (Unlimited Value) · NSIC/MUM-AD/GP/RS/S-108MH · MSME MH27A0057241 · PF &amp; ESIC compliant · ₹1 crore solvency.</p>
+<p style="margin:12px 0 0"><a class="btn btn-red" href="#contact" data-svc="Maharashtra turnkey / tender enquiry">Discuss a Maharashtra project</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">Company profile</a></p>
+</div>
+</div></div>""")
+        + f'<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>Maharashtra turnkey &amp; tender FAQs</h2>{faq_html(MH_FAQ)}</div></section>'
+    )
+
+MH_TITLE = "A-Class Electrical Contractor in Maharashtra | Turnkey HT/LT & 33 kV | Safeline Electricals"
+MH_META = "PWD Class A (Unlimited Value) & Govt. A-Class electrical contractor in Maharashtra (MC-11434, est. 1997). Turnkey 33 kV substations, overhead lines, MSEDCL & CEI approvals across Pune, Nashik, Aurangabad, Nagpur, Kolhapur & MMR."
+MH_LD = [
+    {"@type": "Service", "name": "Turnkey Electrical Contracting Services Across Maharashtra", "serviceType": "PWD Class A & Govt. A-Class Turnkey HT/LT Contracting",
+     "description": MH_META, "provider": {"@id": SITE + "#business"},
+     "areaServed": ["Maharashtra", "Pune", "Nashik", "Chhatrapati Sambhajinagar", "Aurangabad", "Nagpur", "Kolhapur", "Mumbai", "Navi Mumbai", "Thane", "Raigad"],
+     "url": SITE + "electrical-contractor-in-maharashtra.php"},
+    faq_ld(MH_FAQ),
+]
+W("electrical-contractor-in-maharashtra", simple_page("electrical-contractor-in-maharashtra", MH_TITLE, MH_META,
+  "Govt. A-Class Electrical Contractor Across Maharashtra",
+  "PWD Class 'A' (Unlimited Value) & NSIC-registered contractor executing turnkey 33 kV substations, HT/LT infrastructure and PSU projects across Pune, Nashik, Aurangabad, Nagpur, Kolhapur & MMR.",
+  maharashtra_body(), crumb="Maharashtra Electrical Contractor", ld_extra=MH_LD))
 W("profile", simple_page("profile", f"About Safeline Electricals – Electrical Contractor in Navi Mumbai since 1997", f"Safeline Electricals: A-Class Government licensed electrical contractor in MIDC Taloja, Navi Mumbai, established 1997 by Harish Madavi. Electrical, mechanical and civil work for government, PSU and industry.",
   "About Safeline Electricals", "A-Class Government licensed electrical contractor, established in 1997 in MIDC Taloja, Navi Mumbai.", about_body(), crumb="About us"))
 W("contact", simple_page("contact", f"Contact Safeline Electricals – Electrical Contractor, MIDC Taloja, Navi Mumbai", "Contact Safeline Electricals, MIDC Taloja, Navi Mumbai: call +91 93721 56520 or +91 81048 61607, WhatsApp, email safelineelectricals@gmail.com, or send an enquiry.",
