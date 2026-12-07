@@ -126,7 +126,8 @@ header .hq{white-space:nowrap}
 
 /* about + credentials */
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
-.dir{display:flex;gap:16px;align-items:center;margin:22px 0}
+.dir{display:flex;gap:18px;align-items:center;margin:22px 0}
+.dir-photo{width:112px;height:112px;border-radius:12px;object-fit:cover;object-position:top center;border:2px solid var(--line);box-shadow:0 4px 14px rgba(15,42,20,.1);flex:none;background:#fff}
 .mono{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 22px Archivo;flex:none}
 .dir b{display:block;font-size:18px}.dir span{color:var(--mute);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}

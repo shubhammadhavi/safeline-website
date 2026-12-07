@@ -126,7 +126,8 @@ header .hq{white-space:nowrap}
 
 /* about + credentials */
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
-.dir{display:flex;gap:16px;align-items:center;margin:22px 0}
+.dir{display:flex;gap:18px;align-items:center;margin:22px 0}
+.dir-photo{width:112px;height:112px;border-radius:12px;object-fit:cover;object-position:top center;border:2px solid var(--line);box-shadow:0 4px 14px rgba(15,42,20,.1);flex:none;background:#fff}
 .mono{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 22px Archivo;flex:none}
 .dir b{display:block;font-size:18px}.dir span{color:var(--mute);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -324,7 +325,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
   <h2 style="margin-top:0">Our story</h2>
   <p>Safeline Electricals was established in February 1997 in the MIDC Taloja Industrial Area, Navi Mumbai, by Harish Madavi. What began as a two-person team has grown into an electrical contracting firm with over 25 years of experience in electrical, mechanical and civil work.</p>
   <p>We have completed projects for central and state government bodies, public sector undertakings and private industry, mainly across Navi Mumbai, Mumbai, Thane and Raigad, and in other states depending on scope.</p>
-  <div class="dir"><span class="mono">HM</span><div><b>Harish Madavi</b><span>Founder &amp; Director</span></div></div>
+  <div class="dir"><img class="dir-photo" src="img/harish-madavi.jpg" alt="Harish Madavi – Founder &amp; Director, Safeline Electricals" width="112" height="112" loading="lazy" decoding="async"><div><b>Harish Madavi</b><span>Founder &amp; Director</span></div></div>
   <h2>What we do</h2>
   <p>HT and LT electrical contracting for industry: <a href="electrical-substation-installation-navi-mumbai.php">substations</a>, <a href="transformer-installation-navi-mumbai.php">transformers</a>, <a href="ht-lt-cable-upto-33kv.php">HT/LT cabling up to 33 kV</a>, <a href="lt-panels-supplying-navi-mumbai.php">L.T. panels</a>, <a href="earthing-system-installation-navi-mumbai.php">earthing</a>, <a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">MSEDCL and PWD liaisoning</a> and <a href="amc-electrical-contractors-navi-mumbai.php">electrical AMC</a>. <a href="services.php">See all services</a>.</p>
   <h2>Who we work for</h2>
