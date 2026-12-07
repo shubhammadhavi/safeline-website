@@ -708,4 +708,5 @@ if MODE == "deploy":
         "RewriteEngine On\n# Force https and non-www\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} ^www\\. [NC]\nRewriteRule ^(.*)$ https://safelineelectricals.com/$1 [L,R=301]\n"
         "ErrorDocument 404 /404.php\n# /index.php -> /\nRewriteCond %{THE_REQUEST} \\s/index\\.php[\\s?] [NC]\nRewriteRule ^index\\.php$ https://safelineelectricals.com/ [L,R=301]\n\n" + rules)
     shutil.copy(os.path.join(os.path.dirname(__file__), "send.php"), OUT)
+    shutil.copy(os.path.join(os.path.dirname(__file__), "notify-deploy.php"), OUT)
 print(MODE, sorted(os.listdir(OUT)))

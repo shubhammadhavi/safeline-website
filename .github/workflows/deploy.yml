@@ -36,3 +36,61 @@ jobs:
           exclude: |
             **/.git*
             **/.DS_Store
+
+      - name: Notify owner via email
+        if: ${{ secrets.DEPLOY_NOTIFY_TOKEN != '' }}
+        env:
+          NOTIFY_TOKEN: ${{ secrets.DEPLOY_NOTIFY_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - << 'PY'
+          import os, sys, json, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          sys.path.insert(0, "src")
+          import pages as PG
+
+          today_ist = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+          todays_guides = [g for g in PG.GUIDES if g.get("publish_date") == today_ist]
+          event = os.environ.get("EVENT_NAME", "push")
+          commit_msg = (os.environ.get("COMMIT_MSG") or "").strip().splitlines()[0] if os.environ.get("COMMIT_MSG") else ""
+
+          if event == "schedule" and not todays_guides:
+              print("Scheduled run with no new guide today; skipping email.")
+              sys.exit(0)
+
+          if todays_guides and event in ("schedule", "workflow_dispatch"):
+              titles = ", ".join(g["h1"] for g in todays_guides)
+              links = "\n".join(f"- https://safelineelectricals.com/{g['slug']}.php" for g in todays_guides)
+              subject = f"Safeline Website Update: New guide published ({today_ist})"
+              summary = (
+                  "Hello,\n\n"
+                  f"A new guide is now live on safelineelectricals.com:\n"
+                  f"{titles}\n\n"
+                  f"Read it here:\n{links}\n\n"
+                  "The Guides page and homepage have been updated automatically.\n"
+              )
+          else:
+              note = commit_msg or "Routine website update"
+              subject = "Safeline Website Update: Changes are live"
+              summary = (
+                  "Hello,\n\n"
+                  "A new update has been published to safelineelectricals.com:\n"
+                  f"- {note}\n\n"
+                  "Everything is live and up to date at https://safelineelectricals.com/\n"
+              )
+
+          req = urllib.request.Request(
+              "https://safelineelectricals.com/notify-deploy.php",
+              data=json.dumps({"subject": subject, "summary": summary}).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Deploy-Token": os.environ["NOTIFY_TOKEN"],
+                  "User-Agent": "SafelineDeployNotifier/1.0",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print("Notify response:", resp.status, resp.read().decode())
+          PY
