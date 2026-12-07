@@ -292,9 +292,10 @@ def faq_ld(faq):
 CHECK = '<svg class="i"><use href="#i-check"/></svg>'
 AREAS = """<ul class="areas">
 <li><b>Navi Mumbai</b>Taloja MIDC, Turbhe, Vashi, Kalamboli, Dronagiri</li>
-<li><b>Raigad</b>Khopoli, Alibaug and surrounding industrial areas</li>
-<li><b>Thane</b>Thane district, including Ambarnath</li>
-<li><b>Mumbai</b>Including Wadala; other states depending on project scope</li></ul>"""
+<li><b>Raigad</b>Panvel, Patalganga, Khopoli, Roha, Mahad, Alibaug</li>
+<li><b>Thane</b>Wagle Estate, Bhiwandi, Dombivli, Ambarnath</li>
+<li><b>Mumbai</b>Andheri MIDC, Wadala, Chembur &amp; Greater Mumbai</li></ul>
+<p class="meta" style="margin-top:12px"><b>Across Maharashtra (large &amp; turnkey projects):</b> Pune, Nashik, Chhatrapati Sambhajinagar, Nagpur, Kolhapur and other MIDC hubs — plus outstation projects depending on scope (<a href="electrical-contractor-in-maharashtra.php" style="color:var(--acc)">details</a>).</p>"""
 
 def tool_card(slug):
     t = CL.TOOL_CARDS.get(slug)

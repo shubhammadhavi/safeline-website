@@ -336,9 +336,10 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
   <p>We work from our office in MIDC Taloja, Navi Mumbai, and take up this work across:</p>
   <ul class="areas">
 <li><b>Navi Mumbai</b>Taloja MIDC, Turbhe, Vashi, Kalamboli, Dronagiri</li>
-<li><b>Raigad</b>Khopoli, Alibaug and surrounding industrial areas</li>
-<li><b>Thane</b>Thane district, including Ambarnath</li>
-<li><b>Mumbai</b>Including Wadala; other states depending on project scope</li></ul>
+<li><b>Raigad</b>Panvel, Patalganga, Khopoli, Roha, Mahad, Alibaug</li>
+<li><b>Thane</b>Wagle Estate, Bhiwandi, Dombivli, Ambarnath</li>
+<li><b>Mumbai</b>Andheri MIDC, Wadala, Chembur &amp; Greater Mumbai</li></ul>
+<p class="meta" style="margin-top:12px"><b>Across Maharashtra (large &amp; turnkey projects):</b> Pune, Nashik, Chhatrapati Sambhajinagar, Nagpur, Kolhapur and other MIDC hubs — plus outstation projects depending on scope (<a href="electrical-contractor-in-maharashtra.php" style="color:var(--acc)">details</a>).</p>
   <h2>Why Safeline Electricals</h2>
   <ul>
    <li>A-Class Government licensed electrical contractor (Licence MC-11434), PWD Class “A” registered</li>
