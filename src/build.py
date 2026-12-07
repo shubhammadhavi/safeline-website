@@ -600,7 +600,7 @@ def product_body():
         ("img/products/cable-tray.jpg", "Perforated & ladder GI cable trays"),
         ("img/photos/stock/electrical-switchgear-bay.jpg", "22/11 kV switchgear & RMU bays"),
         ("img/photos/stock/hv-switchgear-yard.jpg", "Outdoor substation switchgear & isolators"),
-        ("img/photos/stock/transformer-substation-building.jpg", "Step-down power transformers"),
+        ("img/photos/stock/transformer-yard.webp", "Step-down power transformers"),
         ("img/photos/stock/electrical-panel.jpg", "LT distribution & APFC panels"),
         ("img/photos/stock/overhead-line-worker.jpg", "RSJ poles & overhead line hardware"),
     ]
