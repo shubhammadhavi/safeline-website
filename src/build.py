@@ -596,7 +596,7 @@ def product_body():
         )
     featured = [
         ("img/products/dg-set.jpg", "Silent diesel generator (DG) sets"),
-        ("img/products/power-cables.jpg", "HT & LT armoured power cables up to 33 kV"),
+        ("img/products/armoured-power-cables.jpg", "HT & LT armoured power cables up to 33 kV"),
         ("img/products/cable-tray.jpg", "Perforated & ladder GI cable trays"),
         ("img/photos/stock/electrical-switchgear-bay.jpg", "22/11 kV switchgear & RMU bays"),
         ("img/photos/stock/hv-switchgear-yard.jpg", "Outdoor substation switchgear & isolators"),
