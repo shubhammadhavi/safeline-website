@@ -567,6 +567,8 @@ dict(slug="guide-prequalify-a-class-electrical-contractor-maharashtra",
 
 # ---------------------------------------------------------------- old URLs -> new pages (301)
 OLD_REDIRECTS = {
+ "index.html": "",
+ "amc-electrical-contractors-navi-mumbai": "amc-electrical-contractors-navi-mumbai.php",
  "high-mast-lighting-solutions.php": "high-mast-lighting.php", "projects.php": "clients.php", "demo.php": "", "default.php": "",
  "chart.php": "profile.php", "certificates.php": "statuary.php", "links.php": "services.php", "index-2.html": "",
  "amc-electrical-contractors-navi-mumbai-2.php": "amc-electrical-contractors-navi-mumbai.php",

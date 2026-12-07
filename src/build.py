@@ -616,8 +616,19 @@ PRIVACY = f"""<section class="band"><div class="wrap"><article class="prose">
 <h2>Cookies</h2><p>Analytics cookies help us count visits and see which pages are useful. You can block or delete cookies in your browser settings; the site will still work.</p>
 <h2>Changes</h2><p>We may update this policy. The date at the top shows the latest version.</p>
 </article></div></section>"""
-NOTFOUND = f"""<section class="band"><div class="wrap prose"><p>The page may have moved or the address may be mistyped. These links will help:</p>
-<ul><li><a href="{HOME}">Home</a></li><li><a href="services{EXT}">All services</a></li><li><a href="calculators{EXT}">Free calculators</a></li><li><a href="contact{EXT}">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li></ul></div></section>"""
+NOTFOUND = f"""<section class="band"><div class="wrap prose"><p>The page you are looking for may have moved or the address may be mistyped. Here are our main pages:</p>
+<ul>
+<li><a href="{HOME}">Home</a></li>
+<li><a href="services{EXT}">All services</a></li>
+<li><a href="electrical-substation-installation-navi-mumbai{EXT}">Substation Work (up to 33 kV)</a></li>
+<li><a href="amc-electrical-contractors-navi-mumbai{EXT}">Electrical AMC</a></li>
+<li><a href="lt-panels-supplying-navi-mumbai{EXT}">L.T. Panels</a></li>
+<li><a href="msedcl-load-sanction-navi-mumbai{EXT}">MSEDCL Load Sanction</a></li>
+<li><a href="earthing-system-installation-navi-mumbai{EXT}">Earthing System</a></li>
+<li><a href="transformer-installation-navi-mumbai{EXT}">Transformer Installation</a></li>
+<li><a href="calculators{EXT}">Free calculators</a></li>
+<li><a href="contact{EXT}">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li>
+</ul></div></section>"""
 
 def services_body():
     ids = {g: re.sub(r"[^a-z]+", "-", g.lower()).strip("-") for g in GROUPS}
@@ -917,7 +928,10 @@ W("blog", simple_page("blog", "Guides for Electrical Projects in Maharashtra | S
 for g in PUB_GUIDES: W(g["slug"], guide_page(g))
 W("privacy-policy", simple_page("privacy-policy", "Privacy Policy | Safeline Electricals", "How Safeline Electricals collects, uses and protects personal information shared through this website, WhatsApp, phone and email.",
   "Privacy policy", "How we handle the information you share with us.", PRIVACY, contact=False, crumb="Privacy policy"))
-W("404", simple_page("404", "Page not found | Safeline Electricals", "The page you are looking for could not be found.", "Page not found", "Sorry, we couldn't find that page.", NOTFOUND, contact=False, crumb="Page not found", noindex=True))
+_404_html = simple_page("404", "Page not found | Safeline Electricals", "The page you are looking for could not be found.", "Page not found", "Sorry, we couldn't find that page.", NOTFOUND, contact=False, crumb="Page not found", noindex=True)
+if MODE == "deploy":
+    _404_html = "<?php http_response_code(404); ?>\n" + _404_html
+W("404", _404_html)
 open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(simple_page("careers",
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
@@ -931,11 +945,23 @@ if MODE == "deploy":
         "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     allr = dict(REDIRECTS); allr.update(PG.OLD_REDIRECTS)
-    rules = "".join(f"RedirectMatch 301 ^/{re.escape(a)}$ {SITE}{b}\n" for a, b in allr.items())
+    rules = (
+        "# Specific old URLs -> new pages (single-hop 301s, placed BEFORE canonical rules)\n"
+        "RewriteCond %{THE_REQUEST} \\s/index\\.php[\\s?] [NC]\n"
+        "RewriteRule ^index\\.php$ https://safelineelectricals.com/ [R=301,L]\n"
+        'RewriteRule "^government-licensed(?:\\s|%20)-electrical-contractor\\.php$" https://safelineelectricals.com/electrical-contractor-in-maharashtra.php [R=301,L,NC]\n'
+        + "".join(f"RewriteRule ^{re.escape(a)}$ {SITE}{b} [R=301,L]\n" for a, b in allr.items())
+    )
     open(os.path.join(OUT, ".htaccess"), "w").write(
-        "# Safeline Electricals – redirects old duplicate service URLs to the pages that should rank\n"
-        "RewriteEngine On\n# Force https and non-www\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} ^www\\. [NC]\nRewriteRule ^(.*)$ https://safelineelectricals.com/$1 [L,R=301]\n"
-        "ErrorDocument 404 /404.php\n# /index.php -> /\nRewriteCond %{THE_REQUEST} \\s/index\\.php[\\s?] [NC]\nRewriteRule ^index\\.php$ https://safelineelectricals.com/ [L,R=301]\n\n" + rules)
+        "# Safeline Electricals – 301 redirects & single-hop canonicalization (mod_rewrite)\n"
+        "ErrorDocument 404 /404.php\n"
+        "RewriteEngine On\n\n"
+        + rules
+        + "\n# Force https and non-www in a SINGLE hop\n"
+        "RewriteCond %{HTTPS} off [OR]\n"
+        "RewriteCond %{HTTP_HOST} ^www\\. [NC]\n"
+        "RewriteRule ^(.*)$ https://safelineelectricals.com/$1 [R=301,L]\n"
+    )
     shutil.copy(os.path.join(os.path.dirname(__file__), "send.php"), OUT)
     shutil.copy(os.path.join(os.path.dirname(__file__), "notify-deploy.php"), OUT)
 print(MODE, sorted(os.listdir(OUT)))

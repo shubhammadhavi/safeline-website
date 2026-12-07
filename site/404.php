@@ -1,3 +1,4 @@
+<?php http_response_code(404); ?>
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -319,8 +320,19 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 <section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="/">Home</a> › Page not found</p><h1>Page not found</h1><p>Sorry, we couldn&#x27;t find that page.</p></div>
 </div></section>
-<section class="band"><div class="wrap prose"><p>The page may have moved or the address may be mistyped. These links will help:</p>
-<ul><li><a href="/">Home</a></li><li><a href="services.php">All services</a></li><li><a href="calculators.php">Free calculators</a></li><li><a href="contact.php">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li></ul></div></section>
+<section class="band"><div class="wrap prose"><p>The page you are looking for may have moved or the address may be mistyped. Here are our main pages:</p>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="services.php">All services</a></li>
+<li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work (up to 33 kV)</a></li>
+<li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li>
+<li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li>
+<li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li>
+<li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li>
+<li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li>
+<li><a href="calculators.php">Free calculators</a></li>
+<li><a href="contact.php">Contact us</a> – or call <a href="tel:+919372156520">+91 93721 56520</a></li>
+</ul></div></section>
 
 </main>
 <footer><div class="wrap">
