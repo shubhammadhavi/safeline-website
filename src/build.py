@@ -580,10 +580,10 @@ def tools_body():
 <h2>Equipment on hire</h2><p>Our 13 m <a href="{u('truck-mounted-boom-lift-rental-service-for-industrial')}">truck-mounted boom lift</a> is available on rent with operator.</p></div></div>""")
 def product_body():
     p_imgs = {
-        "Lighting": ("img/products/led-streetlight.jpg", "Industrial LED street light and high-bay lighting fixtures"),
+        "Lighting": ("img/photos/stock/high-mast-lamp.jpg", "Industrial high-mast and outdoor LED lighting fixtures"),
         "HT switchgear & protection": ("img/products/surge-arrester.jpg", "High-voltage surge arresters, RMUs and HT switchgear protection"),
         "Power distribution": ("img/photos/stock/outdoor-transformer-unit.jpg", "Distribution transformers, LT panels, DG sets and HT/LT cables"),
-        "Poles, structures & earthing": ("img/photos/stock/high-mast-lamp.jpg", "High mast lighting towers, street light poles and chemical earthing"),
+        "Poles, structures & earthing": ("img/photos/light-pole.webp", "Octagonal street light poles, RSJ poles and earthing systems"),
     }
     out = []
     for g, items in PG.PRODUCTS:
