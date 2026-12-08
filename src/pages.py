@@ -603,7 +603,7 @@ OLD_REDIRECTS = {
 
 # ---------------------------------------------------------------- photo gallery (licensed Adobe Stock, from the Safeline Drive folder)
 GALLERY = [("transformer-yard","Transformer substation"),("substation-yard","Substation yard"),("switchgear","Switchgear panels"),
-           ("transformer-substation-building.jpg","Transformer substation building"),("hv-switchgear-yard.jpg","High-voltage switchgear yard"),
+           ("ht-substation-equipment","HT substation & switchgear"),("hv-switchgear-yard.jpg","High-voltage switchgear yard"),
            ("outdoor-transformer-unit.jpg","Outdoor substation transformer"),("electrical-switchgear-bay.jpg","Electrical switchgear bay"),
            ("electrical-panel.jpg","Industrial electrical panel"),("overhead-line-worker.jpg","Overhead line works"),
            ("boom-lift-lighting-service.jpg","Boom lift lighting maintenance"),("high-mast-lamp.jpg","High mast lighting"),
