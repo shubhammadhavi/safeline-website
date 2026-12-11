@@ -433,7 +433,7 @@ def home_page():
         ("hero-substation.webp", "Substation erection, testing and commissioning"),
     ]
     imgs = "".join(
-        f'<img src="img/photos/{f}" alt="{esc(c)}" width="800" height="500" class="{"on" if i==0 else ""}" {"fetchpriority=\"high\"" if i==0 else "loading=\"lazy\" decoding=\"async\""}>'
+        '<img src="img/photos/' + f + '" alt="' + esc(c) + '" width="800" height="500" class="' + ("on" if i==0 else "") + '" ' + ('fetchpriority="high"' if i==0 else 'loading="lazy" decoding="async"') + '>'
         for i, (f, c) in enumerate(slides)
     )
     dots = "".join(f'<button type="button" aria-label="Show photo {i+1}" class="{"on" if i==0 else ""}"></button>' for i in range(len(slides)))
