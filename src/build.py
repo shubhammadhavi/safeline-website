@@ -15,7 +15,7 @@ SITE = "https://safelineelectricals.com/"
 HOME = "/" if MODE == "deploy" else "index.html"
 BY = {s["slug"]: s for s in S}
 TODAY_IST = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
-PUB_GUIDES = [g for g in PG.GUIDES if g.get("publish_date", "2026-12-01") <= TODAY_IST]
+PUB_GUIDES = [g for _, g in sorted(((i, g) for i, g in enumerate(PG.GUIDES) if g.get("publish_date", "2026-12-01") <= TODAY_IST), key=lambda x: (x[1].get("publish_date", "2026-12-01"), x[0]), reverse=True)]
 PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical-substation-installation-navi-mumbai":"stock/substation-yard",
  "liasoning-work-MSEDCL-PWD-navi-mumbai":"stock/engineers-drawings","msedcl-load-sanction-navi-mumbai":"stock/transformer-yard","electrical-inspector-approval-navi-mumbai":"stock/site-survey",
  "transformer-installation-navi-mumbai":"stock/transformer-yard","earthing-system-installation-navi-mumbai":"stock/concrete-work","lt-panels-supplying-navi-mumbai":"stock/switchgear",
@@ -414,7 +414,7 @@ def home_page():
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
         f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
-        for g in PUB_GUIDES[-3:][::-1]
+        for g in PUB_GUIDES[:3]
     )
     guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), guides_band + CONTACT)
