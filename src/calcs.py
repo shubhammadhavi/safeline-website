@@ -133,7 +133,7 @@ function run(){
  else if(kva<=10000){v='33 kV';need=ht;if(area==='22')note='Your area is in an MSEDCL circle with a 22 kV network, so a load this size may be supplied at 22 kV or from a dedicated feeder – MSEDCL decides.';}
  else {v='EHV (66 kV+)';need=['Supply from the transmission network (MSETCL) – a separate process'];note='Loads above 10,000 kVA are normally supplied at extra high voltage.';}
  if(kva>187&&kva<=10000){const t=T.find(x=>x>=kva*1.2);tx=t?t+' kVA':'More than one transformer';}
- if(kva>5000&&kva<=10000) note+=(note?' ':'')+'We handle MSEDCL load sanction up to 5000 KVA – contact us to discuss larger loads.';
+ if(kva>5000&&kva<=10000) note+=(note?' ':'')+'We handle MSEDCL load sanction up to 5000 kVA – contact us to discuss larger loads.';
  if(type==='add'&&kva>187) note+=(note?' ':'')+'If your existing connection is LT, moving to HT means building a substation.';
  $('o_v').textContent=v;$('o_tx').textContent=tx;$('o_note').textContent=note;
  $('o_need').innerHTML=need.map(x=>'<li>'+x+'</li>').join('');$('o_bill').hidden=type!=='add';

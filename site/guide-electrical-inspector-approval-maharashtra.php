@@ -58,7 +58,7 @@ nav{margin-left:auto;display:flex;gap:4px}
 nav a{text-decoration:none;font-weight:500;white-space:nowrap;padding:10px 12px;border-radius:6px;transition:background-color .2s,color .2s}
 nav a:hover{background:#eef3ee;color:#173d1e}
 .menu{display:none;margin-left:auto;background:none;border:1px solid #cfd8cf;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Inter;color:#18201a}
-@media(max-width:1100px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3}
+@media(max-width:1100px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3;max-height:calc(100dvh - 136px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 12px 24px #0000001a}
  nav.open{display:flex}.menu{display:block}header .hq{display:none}}
 header .hq{white-space:nowrap}
 
@@ -251,6 +251,8 @@ body{overflow-wrap:break-word}.crumb a,footer li a{display:inline-block;min-heig
 .hero figure{margin:0}.hero figcaption{font-size:13px;color:var(--mute);margin-top:6px}.scene{box-shadow:0 1px 3px #0000001a}
 .calc table input,.calc table select{margin:0;min-height:42px}
 .calc td{padding:8px 6px}.calc th{width:auto}
+@media(max-width:680px){.calc table.stack{border:0;background:transparent}.calc table.stack thead{position:absolute;left:-9999px}.calc table.stack tbody{display:block}.calc table.stack tr{display:grid;grid-template-columns:72px minmax(0,1fr) 78px 44px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.calc table.stack td{padding:0;border:0}.calc table.stack td:first-child{grid-column:1/-1}}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .res div{background:var(--gl);border-radius:8px;padding:14px 16px}.res b{display:block;font:700 clamp(22px,3vw,30px) Archivo,sans-serif;color:var(--acc);white-space:nowrap}
 .res span{font-size:14px;color:var(--mute)}
