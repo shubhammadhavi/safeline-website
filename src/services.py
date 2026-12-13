@@ -229,6 +229,21 @@ dict(slug="overhead-line-works", name="Overhead Line Works up to 33 kV", icon="b
   ("Scope of overhead line work", "<ul><li>Erection of 13 m RSJ poles</li><li>ACSR conductor stringing</li><li>Disc and pin insulators</li><li>Conductor terminal connectors</li><li>DTC (distribution transformer centre) installation</li><li>Lightning arresters</li><li>22 kV supply hardware</li></ul>"),
  ],
  faq=[("What voltage overhead lines do you build?","11 kV, 22 kV and 33 kV high-tension overhead lines.")]),
+
+dict(slug="ev-charger-installation-navi-mumbai", name="EV Charger Installation", icon="bolt", group="LT & building services",
+ title=f"EV Charger Installation in {LOC} | Safeline Electricals",
+ meta=f"Commercial, industrial and society EV charger installation in {LOC} – AC/DC charger wiring, dedicated LT panels, earthing, RCD protection, MSEDCL load sanction and CEI approval.",
+ h1=f"EV Charger Installation in {LOC}",
+ intro="Turnkey electrical infrastructure and installation for AC and DC EV charging stations – from load assessment, LT panels, cabling and earthing to MSEDCL sanction and Electrical Inspector approvals.",
+ glance=["AC (7.4/22 kW) & DC fast chargers (30–120 kW+)","Dedicated LT panels & Type-B / DC RCDs","Armoured cabling, trenching & earthing pits","MSEDCL sanction (LT-VIII/HT-IX) & CEI approvals"],
+ sections=[
+  ("EV Charger Electrical Installation", "<p>Installing EV chargers at factories, logistics parks, commercial buildings, fuel stations or housing societies requires dedicated continuous-load wiring, proper protection and utility coordination. As a Government A-Class licensed electrical contractor (MC-11434), Safeline Electricals executes the complete electrical side of EV charging setups across Navi Mumbai, Mumbai, Thane and Raigad.</p>"),
+  ("What we supply and install", "<ul><li>Site load audit and transformer / main panel headroom check</li><li>Dedicated EV LT distribution boards with MCBs/MCCBs and Type-B / Type-A (6 mA DC) RCD protection</li><li>Armoured LT power cabling, cable trays and 1 m deep underground trenching for parking bays</li><li>Dedicated chemical/pipe earth pits, earth continuity bonding and lightning protection</li><li>Testing, commissioning and CEA 2023 / IS 17017 safety compliance documentation</li><li>Support for MSEDCL load enhancement or dedicated <b>LT-VIII / HT-IX</b> EV connections and <b>PWD Electrical Inspector</b> approvals via our <a href=\"{u:msedcl-load-sanction-navi-mumbai}\">MSEDCL load sanction</a> and <a href=\"{u:electrical-inspector-approval-navi-mumbai}\">Electrical Inspector approval</a> services</li></ul>"),
+  ("Who we work with", "<p>Industrial plants and MIDC units, fleet &amp; logistics hubs, warehouses, commercial complexes, petrol pumps and residential societies. Read our guide on <a href=\"{u:guide-ev-charger-installation-msedcl-maharashtra}\">EV charger installation in Maharashtra</a>.</p>"),
+ ],
+ faq=[("Do you supply the EV charger unit or do the electrical installation?","We execute the complete electrical infrastructure (LT panels, cabling, trenching, earthing, protection and MSEDCL/CEI approvals) for client-supplied AC or DC chargers, and can also supply complete turnkey setups on request."),
+      ("Do I need a separate MSEDCL connection for EV chargers?","For private or society charging within your existing sanctioned load, an existing meter can be used. For public or commercial charging hubs, or where demand exceeds your sanctioned load, we handle MSEDCL load enhancement or a new dedicated LT-VIII / HT-IX EV connection."),
+      ("What safety and earthing checks are included?","We install dedicated earth pits, equipotential bonding, charger-compliant RCCB/RCD protection, and test insulation resistance and earth resistance in line with CEA Regulations 2023 and IS 17017.")]),
 ]
 
 # Old duplicate URLs on the live site -> the page that should rank

@@ -21,7 +21,8 @@ PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical
  "transformer-installation-navi-mumbai":"stock/transformer-yard","earthing-system-installation-navi-mumbai":"stock/concrete-work","lt-panels-supplying-navi-mumbai":"stock/switchgear",
  "cable-tray-laying-installation-in-navi-mumbai":"cable-tray","street-light-pole-light-installation-navi-mumbai":"light-pole",
  "truck-mounted-boom-lift-rental-service-for-industrial":"boom-lift","high-mast-lighting":"high-mast","ht-lt-cable-upto-33kv":"electrician",
- "22-11-kv-rmu":"switchgear","ht-joint-kit":"panel-testing","kiosk":"control-panel","dg-set":"dg-set","overhead-line-works":"linemen"}
+ "22-11-kv-rmu":"switchgear","ht-joint-kit":"panel-testing","kiosk":"control-panel","dg-set":"dg-set","overhead-line-works":"linemen",
+ "ev-charger-installation-navi-mumbai":"stock/ev-charger-station.jpg"}
 GPHOTO = {"Substations & HT":"stock/substation-yard","LT & building services":"stock/switchgear","Maintenance & approvals":"stock/engineers-drawings","Lighting & equipment":"high-mast"}
 src = open(os.path.join(os.path.dirname(__file__), "src_index.html"), encoding="utf-8").read()
 
@@ -344,7 +345,7 @@ def service_page(s):
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
  </div>
- <div class="glance"><img src="img/photos/{PHOTO[s["slug"]]}.webp" alt="{name} electrical contracting in Mumbai and Navi Mumbai" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
+ <div class="glance"><img src="img/photos/{PHOTO[s["slug"]] if "." in PHOTO[s["slug"]] else PHOTO[s["slug"]] + ".webp"}" alt="{name} electrical contracting in Mumbai and Navi Mumbai" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
@@ -672,7 +673,7 @@ def services_body():
     out = []
     for g in GROUPS:
         cards = "".join(
-            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]]}.webp" alt="{esc(x["name"])} – Safeline Electricals" width="400" height="250" loading="lazy" decoding="async">'
+            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]] if "." in PHOTO[x["slug"]] else PHOTO[x["slug"]] + ".webp"}" alt="{esc(x["name"])} – Safeline Electricals" width="400" height="250" loading="lazy" decoding="async">'
             f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
             for x in S if x["group"] == g)
         out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
