@@ -406,7 +406,7 @@ dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
 </dialog>
 <section class="band"><div class="wrap sv-main">
  <article>
-  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Site team working on a structure" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Construction workers on a steel structure at sunset</figcaption></figure>
+  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Construction workers on a steel structure at sunset" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Construction workers on a steel structure at sunset</figcaption></figure>
   <h2>Work on industrial electrical projects</h2>
   <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
   <h2>Who we look for</h2>
