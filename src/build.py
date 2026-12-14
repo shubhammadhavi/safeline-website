@@ -281,7 +281,7 @@ def services_menu():
 
 NAV_RE = re.compile(r'<nav id="nav">.*?</nav>', re.S)
 def tophead(home):
-    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="product{EXT}">Products</a><a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="calculators{EXT}">Calculators</a><a href="contact{EXT}">Contact</a></nav>', TOPHEAD)
+    t = NAV_RE.sub(lambda m: '<nav id="nav">' + services_menu() + f'<a href="product{EXT}">Products</a><a href="profile{EXT}">About</a><a href="clients{EXT}">Clients</a><a href="blog{EXT}">Guides</a><a href="calculators{EXT}">Calculators</a><a href="contact{EXT}">Contact</a><a href="careers{EXT}">Careers</a></nav>', TOPHEAD)
     if not home:
         t = t.replace('href="#top"', f'href="{HOME}"')
         for a in ["process", "clients", "about"]:
@@ -1103,7 +1103,7 @@ open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(sim
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
     "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
-    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1))
+    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1).replace(f'<a href="careers{EXT}">Careers</a></nav>', f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>', 1))
 
 if MODE == "deploy":
     from datetime import date
