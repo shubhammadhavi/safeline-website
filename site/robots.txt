@@ -1,3 +1,5 @@
+# Safeline Electricals - search engines may crawl the whole site
 User-agent: *
 Allow: /
+
 Sitemap: https://safelineelectricals.com/sitemap.xml
