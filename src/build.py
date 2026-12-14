@@ -519,7 +519,135 @@ $('sendest').addEventListener('click',()=>{window.sfTrack&&sfTrack('calculator_e
 row('Motor',4,7.5,'kW');row('Lighting',1,5,'kW');
 }
 </script>"""
-CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
+# Careers: open positions + quick apply. Applications go to the HR WhatsApp number
+# (95946 67999, careers only) or by email. Styles and script are used on careers only.
+CAREERS_CSS = r"""/* open positions + quick apply */
+.jobs-band{padding-bottom:0}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.job:hover{border-color:#b9c7b9;box-shadow:0 6px 18px #0000001a}
+.job .jtag{display:inline-block;align-self:flex-start;background:var(--gl);color:var(--acc2);font:600 13px Inter,sans-serif;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.job h3{font-size:21px;margin-bottom:4px}
+.job .jloc{color:var(--mute);font-size:15px;margin:0 0 14px}
+.job .jpay{font:700 22px Archivo,sans-serif;color:var(--acc2);margin:0 0 14px}.job .jpay small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.job dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15px}
+.job dt{color:var(--mute)}.job dd{margin:0}
+.job .jbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.job .jbtns .btn-line{color:var(--acc2)}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+dialog.ja{border:0;padding:0;border-radius:12px;width:min(560px,94vw);max-height:92dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 50px #0000004d}
+dialog.ja::backdrop{background:#0f2a14a6}
+dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
+.ja-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.ja-head h2{font-size:24px;margin:0}
+.ja-head p{color:var(--mute);font-size:14px;margin:4px 0 0}
+.ja-x{background:none;border:1px solid var(--line);border-radius:6px;min-width:42px;min-height:42px;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;flex:none}
+.ja-x:hover{background:var(--soft);color:var(--ink)}
+.ja-sep{border:0;border-top:1px solid var(--line);margin:4px 0 16px}
+.ja-send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.ja-send .btn-line{color:var(--acc2)}
+@media(max-width:520px){.ja-send{grid-template-columns:minmax(0,1fr)}}
+"""
+CAREERS_JS = r"""
+<script>
+{
+const JOB_WA='919594667999',JOB_MAIL='safelineelectricals@gmail.com';
+const $=id=>document.getElementById(id);
+const dlg=$('ja'),f=$('ja-f');
+let opener=null;
+const open=role=>{
+ $('ja-role').value=role;$('ja-h').textContent='Apply: '+role;$('ja-err').textContent='';
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+ $('ja-n').focus();
+ if(window.sfTrack)sfTrack('job_apply_open',{role});
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-apply]');if(b){opener=b;open(b.dataset.apply);}});
+$('ja-role').addEventListener('change',e=>{$('ja-h').textContent='Apply: '+e.target.value});
+$('ja-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener('close',()=>{if(opener)opener.focus();});
+f.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const how=ev.submitter&&ev.submitter.value==='mail'?'mail':'wa';
+ const v=k=>$(k).value.trim();
+ const chk=[['ja-n',!v('ja-n'),'Please enter your name.'],['ja-p',v('ja-p').replace(/\D/g,'').length<10,'Please enter a 10-digit mobile number.'],['ja-q',!v('ja-q'),'Please select your qualification.'],['ja-x2',!v('ja-x2'),'Please select your experience.'],['ja-l',!v('ja-l'),'Please enter where you live.']];
+ let first=null;
+ for(const [id,bad,msg] of chk){const el=$(id);el.removeAttribute('aria-invalid');const old=$(id+'-e');if(old)old.remove();
+  if(bad){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id+'-e');el.insertAdjacentHTML('afterend',`<span class="ferr" id="${id}-e">${msg}</span>`);first=first||el;}}
+ if(first){$('ja-err').textContent='Please correct the highlighted fields.';first.focus();return;}
+ $('ja-err').textContent='';
+ const role=v('ja-role');
+ const lines=['Hello Safeline Electricals, I want to apply for the '+role+' job.','','Name: '+v('ja-n'),'Mobile: '+v('ja-p'),'Qualification: '+v('ja-q'),'Experience: '+v('ja-x2'),'Lives in: '+v('ja-l'),v('ja-m')?'About my work: '+v('ja-m'):null].filter(x=>x!==null);
+ const body=lines.join('\n');
+ if(window.sfTrack)sfTrack('job_apply',{role,channel:how});
+ if(how==='wa')window.open(`https://wa.me/${JOB_WA}?text=${encodeURIComponent(body)}`,'_blank','noopener');
+ else location.href=`mailto:${JOB_MAIL}?subject=${encodeURIComponent('Job application: '+role+' – '+v('ja-n'))}&body=${encodeURIComponent(body+'\n\n(CV attached)')}`;
+ dlg.close();
+});
+}
+</script>"""
+CAREERS_BODY = r"""<section class="band jobs-band" id="openings" aria-labelledby="openings-h"><div class="wrap">
+ <h2 id="openings-h">Open positions</h2>
+ <p class="lead">Apply in under a minute. Fill a short form and send it to us on WhatsApp or by email.</p>
+ <p class="meta"><b style="color:var(--ink)">Minimum qualification: ITI.</b> We are hiring experienced candidates only, not freshers.</p>
+ <div class="jobs">
+  <article class="job">
+   <span class="jtag">Full-time · On-site</span>
+   <h3>Electrical Supervisor</h3>
+   <p class="jloc">Taloja MIDC, Navi Mumbai</p>
+   <p class="jpay">₹25,000 – ₹35,000 <small>/ month</small></p>
+   <dl>
+    <dt>Job timings</dt><dd>9:30 AM – 6:30 PM, Mon – Sat</dd>
+    <dt>Interviews</dt><dd>11:00 AM – 4:00 PM, Mon – Sat</dd>
+    <dt>Work</dt><dd>Supervise site teams on industrial electrical projects</dd>
+   </dl>
+   <div class="jbtns">
+    <button type="button" class="btn btn-red" data-apply="Electrical Supervisor">Quick apply</button>
+   </div>
+  </article>
+  <article class="job">
+   <span class="jtag">Full-time · On-site</span>
+   <h3>ITI Electrician</h3>
+   <p class="jloc">Taloja MIDC, Navi Mumbai</p>
+   <p class="jpay">₹20,000 – ₹30,000 <small>/ month</small></p>
+   <dl>
+    <dt>Experience</dt><dd>1 – 2 years</dd>
+    <dt>Eligibility</dt><dd>10th pass + ITI Electrician. English not required.</dd>
+    <dt>Work</dt><dd>Site installation, cabling, panel and maintenance work</dd>
+   </dl>
+   <div class="jbtns">
+    <button type="button" class="btn btn-red" data-apply="ITI Electrician">Quick apply</button>
+   </div>
+  </article>
+ </div>
+</div></section>
+<dialog class="ja" id="ja" aria-labelledby="ja-h">
+ <form id="ja-f" method="dialog" novalidate>
+  <div class="ja-head"><div><h2 id="ja-h">Apply</h2><p id="ja-sub">Takes under a minute.</p></div><button type="button" class="ja-x" id="ja-x" aria-label="Close">×</button></div>
+  <hr class="ja-sep">
+  <label>Position <i>*</i>
+   <select id="ja-role"><option>Electrical Supervisor</option><option>ITI Electrician</option></select></label>
+  <div class="row">
+   <label>Full name <i>*</i><input id="ja-n" autocomplete="name"></label>
+   <label>Mobile number <i>*</i><input id="ja-p" type="tel" inputmode="tel" autocomplete="tel"></label>
+  </div>
+  <div class="row">
+   <label>Qualification <i>*</i>
+    <select id="ja-q"><option value="">Select…</option><option>ITI Electrician</option><option>ITI (other trade)</option><option>Diploma – Electrical</option><option>B.E. / B.Tech – Electrical</option></select></label>
+   <label>Experience <i>*</i>
+    <select id="ja-x2"><option value="">Select…</option><option>1 – 2 years</option><option>3 – 5 years</option><option>5+ years</option></select></label>
+  </div>
+  <label>Where do you live? <i>*</i><input id="ja-l" placeholder="e.g. Kharghar, Panvel, Taloja"></label>
+  <label>About your work <span style="font-weight:400;color:var(--mute)">(optional)</span><textarea id="ja-m" placeholder="Type of sites, panels, HT/LT work, current company…"></textarea></label>
+  <p class="err" id="ja-err" role="alert"></p>
+  <div class="ja-send">
+   <button type="submit" class="btn btn-red" value="wa"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+   <button type="submit" class="btn btn-line" value="mail"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-mail"/></svg>Send by email</button>
+  </div>
+  <p class="note">Sending by email? Attach your CV in the email before you send it.</p>
+ </form>
+</dialog>
+<section class="band"><div class="wrap sv-main">
  <article>
   <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Site team working on a structure" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Representative image</figcaption></figure>
   <h2>Work on industrial electrical projects</h2>
@@ -531,7 +659,7 @@ CAREERS_BODY = """<section class="band"><div class="wrap sv-main">
   <ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>
  </article>
  <aside><div class="card"><h3>Apply now</h3>
-  <a class="btn btn-red wa" data-wa="Hello Safeline Electricals, I want to apply for a job. Name: , Qualification/ITI trade: , Experience: , Location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
+  <a class="btn btn-red" href="https://wa.me/919594667999?text=Hello%20Safeline%20Electricals%2C%20I%20want%20to%20apply%20for%20a%20job.%20Name%3A%20%2C%20Qualification/ITI%20trade%3A%20%2C%20Experience%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
   <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">Email your CV</a>
   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
  </div></aside>
@@ -975,7 +1103,7 @@ open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(sim
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
     "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
-    CAREERS_BODY, contact=False, crumb="Careers")))
+    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1))
 
 if MODE == "deploy":
     from datetime import date
