@@ -1131,7 +1131,7 @@ if MODE == "deploy":
     urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"# Safeline Electricals - search engines may crawl the whole site\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     allr = dict(REDIRECTS); allr.update(PG.OLD_REDIRECTS)
     rules = (
         "# Specific old URLs -> new pages (single-hop 301s, placed BEFORE canonical rules)\n"
