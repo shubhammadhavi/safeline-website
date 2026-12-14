@@ -23,6 +23,27 @@ PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical
  "truck-mounted-boom-lift-rental-service-for-industrial":"boom-lift","high-mast-lighting":"high-mast","ht-lt-cable-upto-33kv":"electrician",
  "22-11-kv-rmu":"switchgear","ht-joint-kit":"panel-testing","kiosk":"control-panel","dg-set":"dg-set","overhead-line-works":"linemen",
  "ev-charger-installation-navi-mumbai":"stock/ev-charger-station.jpg"}
+# Captions under the service-page photos: say what each photo actually shows (stock photos,
+# so no claim that they are Safeline projects). Keyed by the PHOTO value.
+PHOTO_CAP = {
+ "stock/switchgear": "LT switchgear panels with air circuit breakers in an electrical room",
+ "stock/substation-yard": "Outdoor substation with a power transformer, HT bushings and steel gantry",
+ "stock/engineers-drawings": "Engineers reviewing drawings at a construction site",
+ "stock/transformer-yard": "Oil-filled power transformer with radiators at a substation",
+ "stock/site-survey": "Surveyor using a total station on a project site",
+ "stock/concrete-work": "Workers placing concrete over steel reinforcement on site",
+ "cable-tray": "Cable trays run along a ceiling alongside service pipes",
+ "light-pole": "Tall lighting pole with a ring of LED floodlights",
+ "boom-lift": "Workers at height on a boom lift platform",
+ "high-mast": "High mast lighting tower with a ring of floodlights",
+ "electrician": "Electrician in a hard hat testing a wall-mounted connection with a meter",
+ "switchgear": "Control cabinets with DIN-rail modules and wiring",
+ "panel-testing": "Electrician testing contactors in a control panel with a meter probe",
+ "control-panel": "Industrial control panel with PLC, drives and terminal blocks",
+ "dg-set": "Diesel generator set with its outdoor distribution panel",
+ "linemen": "Linemen working on an overhead line pole with a pole-mounted transformer",
+ "stock/ev-charger-station.jpg": "Public EV fast-charging station with cars charging",
+}
 GPHOTO = {"Substations & HT":"stock/substation-yard","LT & building services":"stock/switchgear","Maintenance & approvals":"stock/engineers-drawings","Lighting & equipment":"high-mast"}
 src = open(os.path.join(os.path.dirname(__file__), "src_index.html"), encoding="utf-8").read()
 
@@ -347,7 +368,7 @@ def service_page(s):
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
  </div>
- <div class="glance"><img src="img/photos/{PHOTO[s["slug"]] if "." in PHOTO[s["slug"]] else PHOTO[s["slug"]] + ".webp"}" alt="{name} electrical contracting in Mumbai and Navi Mumbai" width="400" height="250" fetchpriority="high"><p class="cap">Representative image</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
+ <div class="glance"><img src="img/photos/{PHOTO[s["slug"]] if "." in PHOTO[s["slug"]] else PHOTO[s["slug"]] + ".webp"}" alt="{esc(PHOTO_CAP[PHOTO[s["slug"]]])}" width="400" height="250" fetchpriority="high"><p class="cap">{esc(PHOTO_CAP[PHOTO[s["slug"]]])}</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
@@ -398,7 +419,7 @@ def home_page():
               "Lighting & equipment": "Outdoor lighting for industrial areas, plus equipment on hire."}
     for g in GROUPS:
         items = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S if s["group"] == g)
-        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="{esc(g)} electrical contracting services in Mumbai and Navi Mumbai" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
+        cards.append(f'<article class="svc"><img src="img/photos/{GPHOTO[g]}.webp" alt="{esc(PHOTO_CAP[GPHOTO[g]])}" width="400" height="250" loading="lazy" decoding="async"><div class="ic"><svg><use href="#i-{icons[g]}"/></svg></div><h3>{esc(g)}</h3><p style="color:var(--mute);font-size:15px">{blurbs[g]}</p><ul>{items}</ul><button type="button" data-svc="">Request a quote →</button></article>')
     body = body.replace('<div class="sgrid" id="sgrid"></div>', '<div class="sgrid">' + "".join(cards) + f'</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="services{EXT}">View all services</a></p>')
     body = body.replace('data-svc="MSEDCL / PWD liaisoning &amp; load sanction">Discuss your load requirement</a>',
                         f'data-svc="Liaisoning – MSEDCL &amp; PWD">Discuss your load requirement</a> <a class="btn btn-line" style="color:light-dark(#173d1e,#9bd59b)" href="{u("liasoning-work-MSEDCL-PWD-navi-mumbai")}">How liaisoning works</a>').replace('<li>Required load in KW / KVA</li>', f'<li>Required load in KW / KVA – <a href="load-calculator{EXT}">estimate it here</a></li>')
@@ -649,7 +670,7 @@ CAREERS_BODY = r"""<section class="band jobs-band" id="openings" aria-labelledby
 </dialog>
 <section class="band"><div class="wrap sv-main">
  <article>
-  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Site team working on a structure" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Representative image</figcaption></figure>
+  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Construction workers on a steel structure at sunset" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Construction workers on a steel structure at sunset</figcaption></figure>
   <h2>Work on industrial electrical projects</h2>
   <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
   <h2>Who we look for</h2>
@@ -689,7 +710,7 @@ def about_body():
  </div></div>""") + band(gallery_html(), soft=True)
 def gallery_html():
     items = "".join(f'<li><figure><img src="img/photos/stock/{f if "." in f else f + ".webp"}" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>' for f, c in PG.GALLERY)
-    return f'<h2>Electrical, mechanical and civil work</h2><p class="meta">Representative images</p><ul class="gal">{items}</ul>'
+    return f'<h2>Electrical, mechanical and civil work</h2><p class="meta">Examples of the kind of work we carry out on industrial sites across Navi Mumbai, Thane and Raigad</p><ul class="gal">{items}</ul>'
 def contact_body():
     return band(f"""<div class="g3">
  <div class="card2"><h2 style="font-size:20px">Call us</h2><p><a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></p></div>
@@ -803,7 +824,7 @@ def services_body():
     out = []
     for g in GROUPS:
         cards = "".join(
-            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]] if "." in PHOTO[x["slug"]] else PHOTO[x["slug"]] + ".webp"}" alt="{esc(x["name"])} – Safeline Electricals" width="400" height="250" loading="lazy" decoding="async">'
+            f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]] if "." in PHOTO[x["slug"]] else PHOTO[x["slug"]] + ".webp"}" alt="{esc(PHOTO_CAP[PHOTO[x["slug"]]])}" width="400" height="250" loading="lazy" decoding="async">'
             f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
             for x in S if x["group"] == g)
         out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
