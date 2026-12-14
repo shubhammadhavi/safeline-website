@@ -607,6 +607,38 @@ f.addEventListener('submit',ev=>{
 });
 }
 </script>"""
+# Google job listings (JobPosting structured data) for the careers page.
+# Keep in step with the job cards in CAREERS_BODY. When a role is filled, delete its
+# entry here (and its card) so Google drops the listing; stale listings can be penalised.
+JOBS_POSTED = "2026-12-15"
+def job_ld(title, desc_html, smin, smax, extra=None):
+    j = {"@type": "JobPosting", "title": title, "description": desc_html,
+         "datePosted": JOBS_POSTED, "employmentType": "FULL_TIME",
+         "hiringOrganization": {"@type": "Organization", "name": "Safeline Electricals", "sameAs": SITE, "logo": SITE + "img/logo-header.png"},
+         "jobLocation": {"@type": "Place", "address": BIZ["address"]},
+         "baseSalary": {"@type": "MonetaryAmount", "currency": "INR",
+                        "value": {"@type": "QuantitativeValue", "minValue": smin, "maxValue": smax, "unitText": "MONTH"}},
+         "educationRequirements": {"@type": "EducationalOccupationalCredential", "credentialCategory": "professional certificate"},
+         "url": SITE + "careers.php"}
+    j.update(extra or {})
+    return j
+JOBS_LD = [
+    job_ld("Electrical Supervisor",
+           "<p>Safeline Electricals, an A-Class Government licensed electrical contractor in Taloja MIDC, Navi Mumbai (est. 1997), is hiring an Electrical Supervisor.</p>"
+           "<p><b>Work:</b> supervise site teams on industrial electrical projects.</p>"
+           "<p><b>Requirements:</b> minimum qualification ITI; experienced candidates only, not freshers.</p>"
+           "<p><b>Job timings:</b> 9:30 AM to 6:30 PM, Monday to Saturday. <b>Interviews:</b> 11:00 AM to 4:00 PM, Monday to Saturday.</p>"
+           "<p><b>Salary:</b> Rs 25,000 to Rs 35,000 per month.</p>"
+           "<p>Apply on the careers page by WhatsApp or email.</p>",
+           25000, 35000, {"workHours": "9:30 AM to 6:30 PM, Monday to Saturday"}),
+    job_ld("ITI Electrician",
+           "<p>Safeline Electricals, an A-Class Government licensed electrical contractor in Taloja MIDC, Navi Mumbai (est. 1997), is hiring ITI Electricians.</p>"
+           "<p><b>Work:</b> site installation, cabling, panel and maintenance work.</p>"
+           "<p><b>Requirements:</b> 10th pass and ITI Electrician; 1 to 2 years of experience. English not required. Not hiring freshers.</p>"
+           "<p><b>Salary:</b> Rs 20,000 to Rs 30,000 per month.</p>"
+           "<p>Apply on the careers page by WhatsApp or email.</p>",
+           20000, 30000, {"experienceRequirements": {"@type": "OccupationalExperienceRequirements", "monthsOfExperience": 12}}),
+]
 CAREERS_BODY = r"""<section class="band jobs-band" id="openings" aria-labelledby="openings-h"><div class="wrap">
  <h2 id="openings-h">Open positions</h2>
  <p class="lead">Apply in under a minute. Fill a short form and send it to us on WhatsApp or by email.</p>
@@ -1124,7 +1156,7 @@ open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(sim
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
     "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
-    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1).replace(f'<a href="careers{EXT}">Careers</a></nav>', f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>', 1))
+    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers", ld_extra=JOBS_LD)).replace("</style>", CAREERS_CSS + "</style>", 1).replace(f'<a href="careers{EXT}">Careers</a></nav>', f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>', 1))
 
 if MODE == "deploy":
     from datetime import date
