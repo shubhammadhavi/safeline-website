@@ -188,7 +188,7 @@ COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details"
 LOCATIONS = [("Mumbai","electrical-contractor-in-mumbai"),("Thane & Bhiwandi","electrical-contractor-in-thane"),("Raigad & Panvel","electrical-contractor-in-raigad"),("All Maharashtra","electrical-contractor-in-maharashtra")]
 footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
 FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
-FOOTER = FOOTER.replace('src="emblem.png"', 'src="img/emblem.png"')
+FOOTER = FOOTER.replace('src="emblem-live.svg"', 'src="img/emblem-live.svg"')
 FOOTER = FOOTER.replace('<div><h3>Contact</h3>', '<div><h3>Company</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in COMPANY) + '</ul><h3 style="margin-top:20px">Service Locations</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in LOCATIONS) + '</ul></div><div><h3>Contact</h3>', 1)
 TOPHEAD = TOPHEAD.replace('src="logo.png"', 'src="img/logo-header.png"').replace('<a href="#clients">Clients</a>', '<a href="#clients">Clients</a><a href="load-calculator{x}">Load calculator</a>'.replace('{x}', EXT))
 FOOTER = FOOTER.replace('<li><a href="#contact">Careers – send your CV</a></li>', '')

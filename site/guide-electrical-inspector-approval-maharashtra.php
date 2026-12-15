@@ -165,7 +165,7 @@ textarea{min-height:96px;resize:vertical}
 /* footer */
 footer{background:var(--g2);color:#bcd0bc;padding:48px max(5vw,16px) 96px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
-footer .em{width:72px;height:72px;background:#fff;border-radius:50%;padding:4px;margin-bottom:12px}
+footer .em{width:88px;height:88px;background:#fff;border-radius:50%;padding:4px;margin-bottom:12px}
 footer h3{color:#fff;font-size:16px}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
 footer a{color:#e6efe6;text-decoration:none}footer a:hover{text-decoration:underline}
@@ -379,7 +379,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 </main>
 <footer><div class="wrap">
  <div>
-  <img class="em" src="img/emblem.png" alt="" width="72" height="72">
+  <img class="em" src="img/emblem-live.svg" alt="" width="88" height="88">
   <p><b style="color:#fff">Safeline Electricals</b><br>A-Class Government licensed electrical contractor, Navi Mumbai. Est. 1997.</p>
  </div>
  <div><h3><a href="services.php" style="color:#fff">Services</a></h3><ul class="sv"><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li><li><a href="ev-charger-installation-navi-mumbai.php">EV Charger Installation</a></li></ul></div>
