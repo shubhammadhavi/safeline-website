@@ -303,6 +303,11 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 .job .jbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .job .jbtns .btn-line{color:var(--acc2)}
 @media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.job h3 a{color:inherit;text-decoration:none}.job h3 a:hover{text-decoration:underline}
+.jfacts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0 0 24px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jfacts dt{color:var(--mute)}.jfacts dd{margin:0;font-weight:500}
+.jclosed{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+@media(max-width:520px){.jfacts{grid-template-columns:minmax(0,1fr);gap:2px}.jfacts dd{margin-bottom:8px}}
 dialog.ja{border:0;padding:0;border-radius:12px;width:min(560px,94vw);max-height:92dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 50px #0000004d}
 dialog.ja::backdrop{background:#0f2a14a6}
 dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
@@ -350,7 +355,7 @@ dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
  <div class="jobs">
   <article class="job">
    <span class="jtag">Full-time · On-site</span>
-   <h3>Electrical Supervisor</h3>
+   <h3><a href="electrical-supervisor-job-navi-mumbai.php">Electrical Supervisor</a></h3>
    <p class="jloc">Taloja MIDC, Navi Mumbai</p>
    <p class="jpay">₹25,000 – ₹35,000 <small>/ month</small></p>
    <dl>
@@ -360,11 +365,12 @@ dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
    </dl>
    <div class="jbtns">
     <button type="button" class="btn btn-red" data-apply="Electrical Supervisor">Quick apply</button>
+    <a class="btn btn-line" href="electrical-supervisor-job-navi-mumbai.php">View job details</a>
    </div>
   </article>
   <article class="job">
    <span class="jtag">Full-time · On-site</span>
-   <h3>ITI Electrician</h3>
+   <h3><a href="iti-electrician-job-navi-mumbai.php">ITI Electrician</a></h3>
    <p class="jloc">Taloja MIDC, Navi Mumbai</p>
    <p class="jpay">₹20,000 – ₹30,000 <small>/ month</small></p>
    <dl>
@@ -374,6 +380,7 @@ dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
    </dl>
    <div class="jbtns">
     <button type="button" class="btn btn-red" data-apply="ITI Electrician">Quick apply</button>
+    <a class="btn btn-line" href="iti-electrician-job-navi-mumbai.php">View job details</a>
    </div>
   </article>
  </div>

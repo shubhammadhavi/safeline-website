@@ -1,7 +1,7 @@
 """Builds the Safeline Electricals site.
    python3 build.py preview  -> out_preview/ (.html links, for the artifact preview)
    python3 build.py deploy   -> out_deploy/  (.php file names = same URLs as the live site)"""
-import sys, os, re, json, shutil, html
+import sys, os, re, json, shutil, html, urllib.parse
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 from services import S, LOC, GROUPS, REDIRECTS
@@ -556,6 +556,11 @@ CAREERS_CSS = r"""/* open positions + quick apply */
 .job .jbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .job .jbtns .btn-line{color:var(--acc2)}
 @media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.job h3 a{color:inherit;text-decoration:none}.job h3 a:hover{text-decoration:underline}
+.jfacts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0 0 24px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jfacts dt{color:var(--mute)}.jfacts dd{margin:0;font-weight:500}
+.jclosed{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+@media(max-width:520px){.jfacts{grid-template-columns:minmax(0,1fr);gap:2px}.jfacts dd{margin-bottom:8px}}
 dialog.ja{border:0;padding:0;border-radius:12px;width:min(560px,94vw);max-height:92dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 50px #0000004d}
 dialog.ja::backdrop{background:#0f2a14a6}
 dialog.ja form{border:0;box-shadow:none;border-radius:0;margin:0}
@@ -611,43 +616,86 @@ CAREERS_BODY = r"""<section class="band jobs-band" id="openings" aria-labelledby
  <h2 id="openings-h">Open positions</h2>
  <p class="lead">Apply in under a minute. Fill a short form and send it to us on WhatsApp or by email.</p>
  <p class="meta"><b style="color:var(--ink)">Minimum qualification: ITI.</b> We are hiring experienced candidates only, not freshers.</p>
- <div class="jobs">
-  <article class="job">
-   <span class="jtag">Full-time · On-site</span>
-   <h3>Electrical Supervisor</h3>
-   <p class="jloc">Taloja MIDC, Navi Mumbai</p>
-   <p class="jpay">₹25,000 – ₹35,000 <small>/ month</small></p>
-   <dl>
-    <dt>Job timings</dt><dd>9:30 AM – 6:30 PM, Mon – Sat</dd>
-    <dt>Interviews</dt><dd>11:00 AM – 4:00 PM, Mon – Sat</dd>
-    <dt>Work</dt><dd>Supervise site teams on industrial electrical projects</dd>
-   </dl>
-   <div class="jbtns">
-    <button type="button" class="btn btn-red" data-apply="Electrical Supervisor">Quick apply</button>
-   </div>
-  </article>
-  <article class="job">
-   <span class="jtag">Full-time · On-site</span>
-   <h3>ITI Electrician</h3>
-   <p class="jloc">Taloja MIDC, Navi Mumbai</p>
-   <p class="jpay">₹20,000 – ₹30,000 <small>/ month</small></p>
-   <dl>
-    <dt>Experience</dt><dd>1 – 2 years</dd>
-    <dt>Eligibility</dt><dd>10th pass + ITI Electrician. English not required.</dd>
-    <dt>Work</dt><dd>Site installation, cabling, panel and maintenance work</dd>
-   </dl>
-   <div class="jbtns">
-    <button type="button" class="btn btn-red" data-apply="ITI Electrician">Quick apply</button>
-   </div>
-  </article>
- </div>
+ __JOB_CARDS__
 </div></section>
-<dialog class="ja" id="ja" aria-labelledby="ja-h">
+__JOB_DIALOG__
+<section class="band"><div class="wrap sv-main">
+ <article>
+  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Construction workers on a steel structure at sunset" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Construction workers on a steel structure at sunset</figcaption></figure>
+  <h2>Work on industrial electrical projects</h2>
+  <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
+  <h2>Who we look for</h2>
+  <ul><li><b>ITI Electricians</b> – site installation, cabling, panel and maintenance work</li><li>Other site and supervisory roles from time to time</li></ul>
+  <h2>How to apply</h2>
+  <p>Send us a WhatsApp message or email with:</p>
+  <ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>
+ </article>
+ <aside><div class="card"><h3>Apply now</h3>
+  <a class="btn btn-red" href="https://wa.me/919594667999?text=Hello%20Safeline%20Electricals%2C%20I%20want%20to%20apply%20for%20a%20job.%20Name%3A%20%2C%20Qualification/ITI%20trade%3A%20%2C%20Experience%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
+  <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">Email your CV</a>
+  <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
+ </div></aside>
+</div></section>"""
+# Job openings. One entry per job: the careers listing card, the job's own page
+# (<slug>.php) and its JobPosting structured data are all built from this data.
+# A job is shown while "open" is True and today (IST) is on or before
+# "valid_through". To close a job early (filled), set "open": False. A closed job
+# leaves the listing and the sitemap; its page stays up as "closed", noindex,
+# with no JobPosting markup.
+JOB_LOCATION = "Taloja MIDC, Navi Mumbai"
+JOB_ADDRESS = {"@type": "PostalAddress", "streetAddress": "MIDC Taloja Industrial Area", "addressLocality": "Navi Mumbai",
+               "addressRegion": "Maharashtra", "postalCode": "410208", "addressCountry": "IN"}
+JOBS = [
+    {"slug": "electrical-supervisor-job-navi-mumbai", "title": "Electrical Supervisor", "open": True,
+     "date_posted": "2026-12-15", "valid_through": "2027-03-15", "pay": (25000, 35000),
+     "card": [("Job timings", "9:30 AM – 6:30 PM, Mon – Sat"), ("Interviews", "11:00 AM – 4:00 PM, Mon – Sat"),
+              ("Work", "Supervise site teams on industrial electrical projects")],
+     "facts": [("Experience", "Experienced candidates only – freshers are not considered"), ("Qualification", "ITI (minimum)"),
+               ("Job timings", "9:30 AM – 6:30 PM, Mon – Sat"), ("Interviews", "11:00 AM – 4:00 PM, Mon – Sat")],
+     "work": ["Supervise site teams on industrial electrical projects"],
+     "who": ["Minimum qualification: ITI", "Experienced candidates only – freshers are not considered"],
+     "hours": "9:30 AM – 6:30 PM, Mon – Sat", "months": None},
+    {"slug": "iti-electrician-job-navi-mumbai", "title": "ITI Electrician", "open": True,
+     "date_posted": "2026-12-15", "valid_through": "2027-03-15", "pay": (20000, 30000),
+     "card": [("Experience", "1 – 2 years"), ("Eligibility", "10th pass + ITI Electrician. English not required."),
+              ("Work", "Site installation, cabling, panel and maintenance work")],
+     "facts": [("Experience", "1 – 2 years"), ("Eligibility", "10th pass + ITI Electrician. English not required.")],
+     "work": ["Site installation, cabling, panel and maintenance work"],
+     "who": ["10th pass + ITI Electrician", "1 – 2 years of experience", "English not required"],
+     "hours": None, "months": 12},
+]
+def job_open(j): return j["open"] and TODAY_IST <= j["valid_through"]
+OPEN_JOBS = [j for j in JOBS if job_open(j)]
+def inr(n): return f"₹{n:,}"
+def job_pay(j): return f"{inr(j['pay'][0])} – {inr(j['pay'][1])}"
+def nice_date(d): dt = datetime.strptime(d, "%Y-%m-%d"); return f"{dt.day} {dt:%b %Y}"
+def job_cards():
+    if not OPEN_JOBS:
+        return '<p>There are no open positions right now. You can still send us your CV.</p>'
+    out = ['<div class="jobs">']
+    for j in OPEN_JOBS:
+        dl = "\n".join(f"    <dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in j["card"])
+        out.append(f"""  <article class="job">
+   <span class="jtag">Full-time · On-site</span>
+   <h3><a href="{j['slug']}{EXT}">{esc(j['title'])}</a></h3>
+   <p class="jloc">{JOB_LOCATION}</p>
+   <p class="jpay">{job_pay(j)} <small>/ month</small></p>
+   <dl>
+{dl}
+   </dl>
+   <div class="jbtns">
+    <button type="button" class="btn btn-red" data-apply="{esc(j['title'])}">Quick apply</button>
+    <a class="btn btn-line" href="{j['slug']}{EXT}">View job details</a>
+   </div>
+  </article>""")
+    out.append(" </div>")
+    return "\n".join(out)
+JOB_DIALOG_TPL = r"""<dialog class="ja" id="ja" aria-labelledby="ja-h">
  <form id="ja-f" method="dialog" novalidate>
   <div class="ja-head"><div><h2 id="ja-h">Apply</h2><p id="ja-sub">Takes under a minute.</p></div><button type="button" class="ja-x" id="ja-x" aria-label="Close">×</button></div>
   <hr class="ja-sep">
   <label>Position <i>*</i>
-   <select id="ja-role"><option>Electrical Supervisor</option><option>ITI Electrician</option></select></label>
+   <select id="ja-role">__OPTIONS__</select></label>
   <div class="row">
    <label>Full name <i>*</i><input id="ja-n" autocomplete="name"></label>
    <label>Mobile number <i>*</i><input id="ja-p" type="tel" inputmode="tel" autocomplete="tel"></label>
@@ -667,25 +715,65 @@ CAREERS_BODY = r"""<section class="band jobs-band" id="openings" aria-labelledby
   </div>
   <p class="note">Sending by email? Attach your CV in the email before you send it.</p>
  </form>
-</dialog>
-<section class="band"><div class="wrap sv-main">
- <article>
-  <figure style="margin:0 0 8px"><img src="img/photos/stock/site-team.webp" alt="Construction workers on a steel structure at sunset" width="800" height="500" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta" style="font-size:13px">Construction workers on a steel structure at sunset</figcaption></figure>
-  <h2>Work on industrial electrical projects</h2>
-  <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
-  <h2>Who we look for</h2>
-  <ul><li><b>ITI Electricians</b> – site installation, cabling, panel and maintenance work</li><li>Other site and supervisory roles from time to time</li></ul>
-  <h2>How to apply</h2>
-  <p>Send us a WhatsApp message or email with:</p>
-  <ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>
- </article>
- <aside><div class="card"><h3>Apply now</h3>
-  <a class="btn btn-red" href="https://wa.me/919594667999?text=Hello%20Safeline%20Electricals%2C%20I%20want%20to%20apply%20for%20a%20job.%20Name%3A%20%2C%20Qualification/ITI%20trade%3A%20%2C%20Experience%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
-  <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">Email your CV</a>
-  <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
- </div></aside>
-</div></section>"""
-EXTRA_PAGES = ["services", "electrical-contractor-in-mumbai", "electrical-contractor-in-thane", "electrical-contractor-in-raigad", "electrical-contractor-in-maharashtra", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [g["slug"] for g in PUB_GUIDES]
+</dialog>"""
+def job_dialog(jobs):
+    opts = "".join(f"<option>{esc(j['title'])}</option>" for j in jobs)
+    return JOB_DIALOG_TPL.replace("__OPTIONS__", opts)
+CAREERS_BODY = CAREERS_BODY.replace("__JOB_CARDS__", job_cards()).replace("__JOB_DIALOG__", job_dialog(OPEN_JOBS) if OPEN_JOBS else "")
+COMPANY_PARA = "Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites."
+def job_summary(j):
+    return f"Safeline Electricals is hiring an {j['title']} for full-time, on-site work at {JOB_LOCATION}. Salary: {job_pay(j)} per month."
+def job_sections(j):
+    """Visible job description; the same HTML is used as the JobPosting description."""
+    li = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+    hours = f"<p>Job timings: {esc(j['hours'])}.</p>" if j["hours"] else ""
+    return (f"<h2>About the job</h2><p>{esc(job_summary(j))}</p>{hours}"
+            f"<h2>What you will do</h2>{li(j['work'])}"
+            f"<h2>Who can apply</h2>{li(j['who'])}"
+            f"<h2>About Safeline Electricals</h2><p>{esc(COMPANY_PARA)}</p>")
+def job_ld(j):
+    ld = {"@type": "JobPosting", "title": j["title"], "description": job_sections(j),
+          "datePosted": j["date_posted"], "validThrough": j["valid_through"], "employmentType": "FULL_TIME",
+          "hiringOrganization": {"@type": "Organization", "name": "Safeline Electricals", "sameAs": SITE, "logo": SITE + "img/logo-header.png"},
+          "jobLocation": {"@type": "Place", "address": JOB_ADDRESS},
+          "baseSalary": {"@type": "MonetaryAmount", "currency": "INR",
+                         "value": {"@type": "QuantitativeValue", "minValue": j["pay"][0], "maxValue": j["pay"][1], "unitText": "MONTH"}},
+          "educationRequirements": {"@type": "EducationalOccupationalCredential", "credentialCategory": "professional certificate"},
+          "url": SITE + j["slug"] + ".php"}
+    if j["hours"]: ld["workHours"] = j["hours"]
+    if j["months"]: ld["experienceRequirements"] = {"@type": "OccupationalExperienceRequirements", "monthsOfExperience": j["months"]}
+    return ld
+def job_page(j):
+    is_open = job_open(j)
+    facts = [("Job type", "Full-time · On-site"), ("Location", f"{JOB_LOCATION}, Maharashtra 410208"), ("Salary", f"{job_pay(j)} per month")] + j["facts"]
+    dl = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in facts)
+    dates = (f'<p class="meta">Posted <time datetime="{j["date_posted"]}">{nice_date(j["date_posted"])}</time> · '
+             f'Open until <time datetime="{j["valid_through"]}">{nice_date(j["valid_through"])}</time></p>')
+    wa = "https://wa.me/919594667999?text=" + urllib.parse.quote(f"Hello Safeline Electricals, I want to apply for the {j['title']} job. Name: , Qualification/ITI trade: , Experience: , Location: ")
+    mail = "mailto:safelineelectricals@gmail.com?subject=" + urllib.parse.quote(f"Job application: {j['title']}")
+    if is_open:
+        apply_main = (f'<h2>How to apply</h2><p>Use <b>Quick apply</b> to fill a short form and send it to us on WhatsApp or by email, or message us on WhatsApp or email your CV directly. Send:</p>'
+                      '<ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>')
+        aside = (f'<aside><div class="card"><h3>Apply for this job</h3>'
+                 f'<button type="button" class="btn btn-red" data-apply="{esc(j["title"])}">Quick apply</button>'
+                 f'<a class="btn btn-line" href="{esc(wa)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>'
+                 f'<a class="btn btn-line" href="{esc(mail)}">Email your CV</a>'
+                 f'<p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p></div></aside>')
+        status = dates
+    else:
+        apply_main, aside = "", ""
+        status = f'<p class="jclosed"><b>This position is closed.</b> See <a href="careers{EXT}">current openings</a>.</p>'
+    body = (f'<section class="band"><div class="wrap sv-main">\n <article class="jobd">\n  {status}\n  <dl class="jfacts">{dl}</dl>\n  '
+            f'{job_sections(j)}\n  {apply_main}\n  <p><a href="careers{EXT}">← All open positions</a></p>\n </article>\n {aside}\n</div></section>\n'
+            + (job_dialog([j]) if is_open else ""))
+    title = f"{j['title']} Job in Taloja MIDC, Navi Mumbai | Safeline Electricals"
+    meta = f"{j['title']} job at Safeline Electricals, {JOB_LOCATION}. Full-time, on-site. Salary {job_pay(j)} per month. Apply on WhatsApp or by email."
+    page = simple_page(j["slug"], title, meta, f"{j['title']} – {JOB_LOCATION}", job_summary(j), body,
+                       extra_js=CAREERS_JS if is_open else "", contact=False, crumb=j["title"], mid=("Careers", "careers"),
+                       ld_extra=[job_ld(j)] if is_open else None, noindex=not is_open)
+    return page
+
+EXTRA_PAGES = ["services", "electrical-contractor-in-mumbai", "electrical-contractor-in-thane", "electrical-contractor-in-raigad", "electrical-contractor-in-maharashtra", "calculators", "power-factor-calculator", "ht-lt-connection-check", "load-calculator", "careers", "profile", "contact", "clients", "statuary", "tools", "product", "blog", "privacy-policy"] + [j["slug"] for j in OPEN_JOBS] + [g["slug"] for g in PUB_GUIDES]
 def band(inner, soft=False): return f'<section class="band"{" style=\"background:var(--soft)\"" if soft else ""}><div class="wrap">{inner}</div></section>'
 REG_ROWS = [("Government electrical contractor licence","MC-11434 (A-Class)"),("P.W.D. registration","Class “A” (unlimited value of work)"),
             ("MSME certificate","MH27A0057241"),("Udyam registration","Micro enterprise"),("NSIC certificate","NSIC/MUM-AD/GP/RS/S-108MH"),
@@ -1124,7 +1212,9 @@ open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(sim
     "Careers – Electrician Jobs in Navi Mumbai (Taloja MIDC) | Safeline Electricals",
     "Electrician jobs at Safeline Electricals, Taloja MIDC, Navi Mumbai. We hire ITI electricians for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
     "Careers at Safeline Electricals", "We hire ITI electricians and site staff for industrial electrical projects across Navi Mumbai, Thane and Raigad.",
-    CAREERS_BODY, extra_js=CAREERS_JS, contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1).replace(f'<a href="careers{EXT}">Careers</a></nav>', f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>', 1))
+    CAREERS_BODY, extra_js=CAREERS_JS if OPEN_JOBS else "", contact=False, crumb="Careers")).replace("</style>", CAREERS_CSS + "</style>", 1).replace(f'<a href="careers{EXT}">Careers</a></nav>', f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>', 1))
+for j in JOBS:
+    W(j["slug"], job_page(j).replace("</style>", CAREERS_CSS + "</style>", 1))
 
 if MODE == "deploy":
     from datetime import date
