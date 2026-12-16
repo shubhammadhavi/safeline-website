@@ -864,14 +864,18 @@ def product_body():
 def blog_body():
     cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>' for g in PUB_GUIDES)
     return band(f'<div class="scards">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
+DEFAULT_GUIDE_CTA = '''<div class="ctabox"><h2>Need help with this?</h2><p>Talk to our engineer about your site – we handle the work and the approvals.</p><a class="btn btn-red" href="#contact" data-svc="Liaisoning – MSEDCL &amp; PWD">Ask our engineer</a></div>'''
 def guide_page(g):
     canon = SITE + g["slug"] + ".php"
     d = g.get("date", PG.UPDATED)
     secs = "".join(f"<h2>{esc(h)}</h2>{fill(b)}" for h, b in g["sections"])
+    c = g.get("cta")
+    ctabox = (f'<div class="ctabox"><h2>{esc(c["h2"])}</h2><p>{fill(c["p"])}</p>'
+              f'<a class="btn btn-red" href="#contact" data-svc="{c["svc"]}">{esc(c.get("btn", "Ask our engineer"))}</a></div>') if c else DEFAULT_GUIDE_CTA
     src = "".join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, url in g["sources"])
     body = band(f"""<article class="prose"><p class="meta">By Safeline Electricals · Published {esc(d)} · {g["minutes"]} min read</p>
 {secs}
-<div class="ctabox"><h2>Need help with this?</h2><p>Talk to our engineer about your site – we handle the work and the approvals.</p><a class="btn btn-red" href="#contact" data-svc="Liaisoning – MSEDCL &amp; PWD">Ask our engineer</a></div>
+{ctabox}
 <div class="src"><h2 style="font-size:18px;margin-top:0">Sources</h2><ul>{src}</ul>
 <p class="meta">This guide is general information. Rules and limits change – confirm current requirements with MSEDCL or the Electrical Inspector before you apply.</p></div></article>""")
     art = {"@type":"Article","headline":g["h1"],"description":g["meta"],"author":{"@id":SITE+"#business"},"publisher":{"@id":SITE+"#business"},"dateModified":"2026-12-01","mainEntityOfPage":canon,"image":SITE+"img/og-image.jpg"}
