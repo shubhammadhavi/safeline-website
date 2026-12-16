@@ -101,6 +101,8 @@ footer .wrap:first-child{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) m
 .plist{columns:2;column-gap:32px;padding-left:20px}.plist li{break-inside:avoid;margin:6px 0}@media(max-width:600px){.plist{columns:1}}
 .plist a{color:var(--acc)}
 .dd{position:relative}
+.liftcta{margin:18px 0 0}.liftcta a{display:block;max-width:520px;background:#ffb800;color:#14171a;border-radius:8px;padding:14px 18px;text-decoration:none;transition:background-color .2s}
+.liftcta a:hover{background:#e6a400}.liftcta b{display:block;font-size:17px}.liftcta span{font-size:14.5px}
 .ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
 .ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
 .ddp{position:absolute;top:calc(100% + 8px);left:-120px;width:min(920px,92vw);background:#fff;color:#18201a;border:1px solid #dfe5df;border-radius:10px;box-shadow:0 12px 32px #0000001f;padding:22px 24px;z-index:40}
@@ -216,7 +218,7 @@ EXTRA = ('<div class="row"><label>Approx. load (kVA)<input id="k" inputmode="dec
 CONTACT = CONTACT.replace('<label>Requirement<textarea', EXTRA + '<label>Requirement<textarea')
 COMPANY = [("About us","profile"),("Our clients","clients"),("Statutory details","statuary"),("Tools & plant","tools"),("Products we supply","product"),("Guides","blog"),("Free calculators","calculators"),("Careers","careers"),("Privacy policy","privacy-policy")]
 LOCATIONS = [("Mumbai","electrical-contractor-in-mumbai"),("Thane & Bhiwandi","electrical-contractor-in-thane"),("Raigad & Panvel","electrical-contractor-in-raigad"),("All Maharashtra","electrical-contractor-in-maharashtra")]
-footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' for s in S)
+footer_sv = "".join(f'<li><a href="{u(s["slug"])}">{esc(s["name"])}</a></li>' + (f'<li><a href="rent-boom-lift{EXT}">Rent a Boom Lift</a></li>' if s["slug"] == "truck-mounted-boom-lift-rental-service-for-industrial" else "") for s in S)
 FOOTER = FOOTER.replace('<ul id="fsv"></ul>', f'<ul class="sv">{footer_sv}</ul>').replace('<div><h3>Services</h3>', f'<div><h3><a href="services{EXT}" style="color:#fff">Services</a></h3>')
 FOOTER = FOOTER.replace('src="emblem-live.svg"', 'src="img/emblem-live.svg"')
 FOOTER = FOOTER.replace('<div><h3>Contact</h3>', '<div><h3>Company</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in COMPANY) + '</ul><h3 style="margin-top:20px">Service Locations</h3><ul>' + "".join(f'<li><a href="{x}{EXT}">{esc(t)}</a></li>' for t, x in LOCATIONS) + '</ul></div><div><h3>Contact</h3>', 1)
@@ -322,9 +324,15 @@ def head(title, meta, canon, ld):
 {SPRITE}
 """
 
+# The Rent a Boom Lift landing page (boomlift.py) is listed among the services, right after
+# the Boom Lift Rental service page, in the Services menu, the footer and the services page.
+LIFT_AFTER = "truck-mounted-boom-lift-rental-service-for-industrial"
+LIFT_NAME = "Rent a Boom Lift – Instant Price"
+LIFT_INTRO = "Boom lift, hydraulic ladder or sky lift on rent with operator. Pick the work, height, area and days to see your price in under a minute."
+def lift_li(x): return f'<li><a href="rent-boom-lift{EXT}">{esc(LIFT_NAME)}</a></li>' if x["slug"] == LIFT_AFTER else ""
 def services_menu():
     cols = "".join(
-        f'<div><p class="ddh">{esc(g)}</p><ul>' + "".join(f'<li><a href="{u(x["slug"])}">{esc(x["name"])}</a></li>' for x in S if x["group"] == g) + "</ul></div>"
+        f'<div><p class="ddh">{esc(g)}</p><ul>' + "".join(f'<li><a href="{u(x["slug"])}">{esc(x["name"])}</a></li>' + lift_li(x) for x in S if x["group"] == g) + "</ul></div>"
         for g in GROUPS)
     return (f'<div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services'
             f'<svg class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
@@ -373,6 +381,8 @@ def tool_card(slug):
     return (f'<div class="card"><p class="meta" style="margin:0 0 4px">Free tool</p><h3>{esc(t[1])}</h3>'
             f'<p style="color:var(--mute);font-size:15px;margin:0">{esc(t[2])}</p>'
             f'<a class="btn btn-line" href="{t[0]}{EXT}">Open the calculator</a></div>')
+LIFT_CTA = (f'<p class="liftcta"><a href="rent-boom-lift{EXT}"><b>Get an instant boom lift price</b>'
+            f'<span>Pick the work, height, area and days – see your rent in under a minute →</span></a></p>')
 def service_page(s):
     canon = SITE + s["slug"] + ".php"
     others = "".join(f'<li><a href="{u(o["slug"])}"{" aria-current=page" if o is s else ""}>{esc(o["name"])}</a></li>' for o in S)
@@ -396,7 +406,7 @@ def service_page(s):
   <div class="cta">
    <a class="btn btn-red" href="#contact" data-svc="{name}"><svg class="i"><use href="#i-quote"/></svg>Request a quote</a>
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {name}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
-  </div>
+  </div>{LIFT_CTA if s["slug"] == "truck-mounted-boom-lift-rental-service-for-industrial" else ""}
  </div>
  <div class="glance"><img src="img/photos/{PHOTO[s["slug"]] if "." in PHOTO[s["slug"]] else PHOTO[s["slug"]] + ".webp"}" alt="{esc(PHOTO_CAP[PHOTO[s["slug"]]])}" width="400" height="250" fetchpriority="high"><p class="cap">{esc(PHOTO_CAP[PHOTO[s["slug"]]])}</p><div class="gb"><b>At a glance</b><ul>{"".join(f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])}</ul></div></div>
 </div></section>
@@ -959,6 +969,8 @@ def services_body():
         cards = "".join(
             f'<article class="scard"><img src="img/photos/{PHOTO[x["slug"]] if "." in PHOTO[x["slug"]] else PHOTO[x["slug"]] + ".webp"}" alt="{esc(PHOTO_CAP[PHOTO[x["slug"]]])}" width="400" height="250" loading="lazy" decoding="async">'
             f'<div><h3><a href="{u(x["slug"])}">{esc(x["name"])}</a></h3><p>{esc(x["intro"])}</p><span aria-hidden="true">View details →</span></div></article>'
+            + (f'<article class="scard"><img src="img/photos/stock/boom-lift-lighting-service.jpg" alt="Truck-mounted boom lift with a worker in the basket servicing a street light" width="400" height="250" loading="lazy" decoding="async">'
+               f'<div><h3><a href="rent-boom-lift{EXT}">{esc(LIFT_NAME)}</a></h3><p>{esc(LIFT_INTRO)}</p><span aria-hidden="true">Get your price →</span></div></article>' if x["slug"] == LIFT_AFTER else "")
             for x in S if x["group"] == g)
         out.append(f'<section class="sgroup" id="{ids[g]}" aria-labelledby="{ids[g]}-h"><h2 id="{ids[g]}-h">{esc(g)}</h2><div class="scards">{cards}</div></section>')
     return f'<section class="band"><div class="wrap">{jump}{"".join(out)}<p style="margin-top:32px;font-size:17px">Need materials only? <a href="product{EXT}" style="color:var(--acc);font-weight:600">See the products we supply →</a></p></div></section>'
@@ -1269,7 +1281,7 @@ for j in JOBS:
 
 # Rent a Boom Lift landing pages (own design and form handler, see boomlift.py)
 import boomlift
-BOOMLIFT_PAGES = boomlift.build(OUT, EXT, MODE, PG)
+BOOMLIFT_PAGES = boomlift.build(OUT, EXT, MODE, PG, header=polish(tophead(False)))
 
 if MODE == "deploy":
     from datetime import date
