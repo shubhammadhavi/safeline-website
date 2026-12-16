@@ -1267,9 +1267,13 @@ open(os.path.join(OUT, "careers" + EXT), "w", encoding="utf-8").write(polish(sim
 for j in JOBS:
     W(j["slug"], job_page(j).replace("</style>", CAREERS_CSS + "</style>", 1))
 
+# Rent a Boom Lift landing pages (own design and form handler, see boomlift.py)
+import boomlift
+BOOMLIFT_PAGES = boomlift.build(OUT, EXT, MODE, PG)
+
 if MODE == "deploy":
     from datetime import date
-    urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES]
+    urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES] + [SITE + x + ".php" for x in BOOMLIFT_PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
     # Time-aware sitemap: a scheduled guide is listed only once it is actually live,
