@@ -24,7 +24,7 @@
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#ffffff,#0f1511);--soft:light-dark(#f3f6f2,#151d17);--ink:light-dark(#18201a,#e8ede8);--mute:light-dark(#4b5650,#b3bdb5);
---line:light-dark(#dfe5df,#26322a);--hero:light-dark(#f6f8f5,#121a14);--acc:var(--acc);--acc2:light-dark(#1f7a2e,#8fd18f);--g:#173d1e;--g2:#0f2a14;--gl:light-dark(#e6efe4,#1b2a1e);--red:#d93a2b;--redh:#b92e21;--card:light-dark(#fff,#131b15)}
+--line:light-dark(#dfe5df,#26322a);--hero:light-dark(#f6f8f5,#121a14);--acc:light-dark(#173d1e,#9bd59b);--acc2:light-dark(#1f7a2e,#8fd18f);--g:#173d1e;--g2:#0f2a14;--gl:light-dark(#e6efe4,#1b2a1e);--red:#d93a2b;--redh:#b92e21;--card:light-dark(#fff,#131b15)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -240,6 +240,15 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .scard .scfoot span{margin-top:0}
 .scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
+.scard .meta{display:flex;align-items:center;gap:9px;font-size:13.5px;margin-bottom:10px}
+.scard .gtag{background:var(--gl);color:var(--g);border-radius:999px;padding:3px 10px;font:600 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.scard{transition:border-color .2s,box-shadow .2s,transform .2s}
+.scard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .25s;pointer-events:none;z-index:1}
+.scard:hover::before,.scard:focus-within::before{transform:scaleX(1)}
+.scard:hover,.scard:focus-within{transform:translateY(-3px)}
+.scard:hover h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+@media(min-width:961px){.scards-blog .scard:first-child{grid-column:span 2}.scards-blog .scard:first-child h3{font-size:24px;line-height:1.3}.scards-blog .scard:first-child p{font-size:16px}.scards-blog .scard:first-child div{padding:24px 26px}}
+@media(prefers-reduced-motion:reduce){.scard,.scard::before{transition:none}.scard:hover,.scard:focus-within{transform:none}}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}

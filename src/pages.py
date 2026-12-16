@@ -59,6 +59,33 @@ PRODUCTS = [
 
 # ---------------------------------------------------------------- guides
 # Each guide: slug, title, meta, h1, intro, date, minutes, sections [(h2, html)], sources [(title, url)]
+# Topic tag shown on the guide cards (blog.php and the homepage band).
+# Keep to this short list so the cards stay scannable; anything missing falls back to "Guide".
+GUIDE_TAGS = {
+ "guide-msedcl-new-connection-load-sanction": "MSEDCL",
+ "guide-ht-vs-lt-connection": "MSEDCL",
+ "guide-taloja-ttc-midc-msedcl-power-connection-checklist": "MSEDCL",
+ "guide-msedcl-kvah-billing-power-factor-apfc-payback": "MSEDCL",
+ "guide-msedcl-load-enhancement-vs-new-connection": "MSEDCL",
+ "guide-ev-charger-installation-msedcl-maharashtra": "MSEDCL",
+ "guide-22kv-supply-navi-mumbai-thane-substation": "HT & Substation",
+ "guide-22kv-ht-cable-laying-trenching-joint-kit-mistakes": "HT & Substation",
+ "guide-22kv-rmu-vs-vcb-panel-substation": "HT & Substation",
+ "guide-electrical-inspector-approval-maharashtra": "Compliance",
+ "guide-warehouse-cold-storage-electrical-safety-navi-mumbai": "Compliance",
+ "guide-dg-set-installation-cei-approval-maharashtra": "Compliance",
+ "guide-electrical-project-documents-checklist-handover-maharashtra": "Compliance",
+ "guide-earthing-testing": "Testing",
+ "guide-transformer-oil-testing-bdv-dga-maintenance": "Testing",
+ "guide-thermography-ir-scanning-lt-ht-panels": "Testing",
+ "guide-monsoon-coastal-corrosion-electrical-checklist-navi-mumbai": "Maintenance",
+ "guide-truck-mounted-boom-lift-safety-uses": "Site Works",
+ "guide-industrial-street-light-poles-high-mast-specs": "Site Works",
+ "guide-cable-tray-sizing-perforated-vs-ladder-factories": "Site Works",
+ "guide-prequalify-a-class-electrical-contractor-maharashtra": "Quotes & Buying",
+ "guide-compare-electrical-contractor-quotes-substation-factory": "Quotes & Buying",
+}
+
 GUIDES = [
 dict(slug="guide-msedcl-new-connection-load-sanction",
  date="1 December 2026",

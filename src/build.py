@@ -117,6 +117,15 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard .scfoot{margin:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .scard .scfoot span{margin-top:0}
 .scard .scfoot .gdate{font-weight:400;color:var(--mute);font-size:13.5px}
+.scard .meta{display:flex;align-items:center;gap:9px;font-size:13.5px;margin-bottom:10px}
+.scard .gtag{background:var(--gl);color:var(--g);border-radius:999px;padding:3px 10px;font:600 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.scard{transition:border-color .2s,box-shadow .2s,transform .2s}
+.scard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .25s;pointer-events:none;z-index:1}
+.scard:hover::before,.scard:focus-within::before{transform:scaleX(1)}
+.scard:hover,.scard:focus-within{transform:translateY(-3px)}
+.scard:hover h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+@media(min-width:961px){.scards-blog .scard:first-child{grid-column:span 2}.scards-blog .scard:first-child h3{font-size:24px;line-height:1.3}.scards-blog .scard:first-child p{font-size:16px}.scards-blog .scard:first-child div{padding:24px 26px}}
+@media(prefers-reduced-motion:reduce){.scard,.scard::before{transition:none}.scard:hover,.scard:focus-within{transform:none}}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
 @media(max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -437,7 +446,7 @@ def home_page():
     logos = client_logos_html()
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
     latest = "".join(
-        f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>'
+        guide_card(g)
         for g in PUB_GUIDES[:3]
     )
     guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
@@ -861,9 +870,16 @@ def product_body():
 <h2 style="margin-top:44px">Featured equipment &amp; materials</h2>
 <ul class="gal">{gal}</ul>
 <p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
+def guide_card(g):
+    tag = PG.GUIDE_TAGS.get(g["slug"], "Guide")
+    return (f'<article class="scard"><div><p class="meta"><span class="gtag">{esc(tag)}</span>{g["minutes"]} min read</p>'
+            f'<h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3>'
+            f'<p>{esc(g["short"])}</p>'
+            f'<p class="scfoot" aria-hidden="true"><span>Read guide →</span>'
+            f'<span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>')
 def blog_body():
-    cards = "".join(f'<article class="scard"><div><p class="meta">Guide · {g["minutes"]} min read</p><h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3><p>{esc(g["short"])}</p><p class="scfoot" aria-hidden="true"><span>Read guide →</span><span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>' for g in PUB_GUIDES)
-    return band(f'<div class="scards">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
+    cards = "".join(guide_card(g) for g in PUB_GUIDES)
+    return band(f'<div class="scards scards-blog">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
 DEFAULT_GUIDE_CTA = '''<div class="ctabox"><h2>Need help with this?</h2><p>Talk to our engineer about your site – we handle the work and the approvals.</p><a class="btn btn-red" href="#contact" data-svc="Liaisoning – MSEDCL &amp; PWD">Ask our engineer</a></div>'''
 def guide_page(g):
     canon = SITE + g["slug"] + ".php"
@@ -926,6 +942,7 @@ def services_body():
 NAMES = {"n":"name","c":"company","p":"phone","e":"email","s":"service","l":"site","k":"load","t":"timeline","h":"source","m":"message"}
 def polish(h):
     h = h.replace("light-dark(#173d1e,#9bd59b)", "var(--acc)").replace("light-dark(var(--g),#9bd59b)", "var(--acc)")
+    h = h.replace("--acc:var(--acc)", "--acc:light-dark(#173d1e,#9bd59b)")
     h = re.sub(r'<svg(?![^>]*aria-hidden)(?![^>]*role="img")', '<svg aria-hidden="true" focusable="false"', h)
     h = re.sub(r'<thead>.*?</thead>', lambda m: m.group(0).replace("<th>", '<th scope="col">'), h, flags=re.S)
     h = h.replace("<th>", '<th scope="row">')
