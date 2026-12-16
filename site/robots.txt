@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://safelineelectricals.com/sitemap.xml
+Sitemap: https://safelineelectricals.com/sitemap.php

@@ -14,8 +14,29 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site" if M
 SITE = "https://safelineelectricals.com/"
 HOME = "/" if MODE == "deploy" else "index.html"
 BY = {s["slug"]: s for s in S}
-TODAY_IST = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
-PUB_GUIDES = [g for _, g in sorted(((i, g) for i, g in enumerate(PG.GUIDES) if g.get("publish_date", "2026-12-01") <= TODAY_IST), key=lambda x: (x[1].get("publish_date", "2026-12-01"), x[0]), reverse=True)]
+IST = timezone(timedelta(hours=5, minutes=30))
+NOW_IST = datetime.now(IST)
+TODAY_IST = NOW_IST.strftime("%Y-%m-%d")
+
+def pub_dt(g):
+    """When a guide goes live, IST. publish_at='YYYY-MM-DD HH:MM' wins; else publish_date at 00:00."""
+    sdt = g.get("publish_at") or (g.get("publish_date", "2026-12-01") + " 00:00")
+    return datetime.strptime(sdt, "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+
+def pub_ts(g): return int(pub_dt(g).timestamp())
+
+# Newest first; ties broken by position in PG.GUIDES so the order is stable.
+ALL_GUIDES = [g for _, g in sorted(((i, g) for i, g in enumerate(PG.GUIDES)),
+                                   key=lambda x: (pub_dt(x[1]), x[0]), reverse=True)]
+PUB_GUIDES = [g for g in ALL_GUIDES if pub_dt(g) <= NOW_IST]      # live at build time
+FUTURE_GUIDES = [g for g in ALL_GUIDES if pub_dt(g) > NOW_IST]    # revealed later by PHP
+# Deploy writes every guide page and lets PHP decide; preview shows only what is live now.
+BUILD_GUIDES = ALL_GUIDES if MODE == "deploy" else PUB_GUIDES
+
+def php_gate_card(g, html_):
+    """Wrap a listing card so it only appears from its publish time."""
+    if MODE != "deploy" or pub_dt(g) <= NOW_IST: return html_
+    return "<?php if (time() >= %d) { ?>%s<?php } ?>" % (pub_ts(g), html_)
 PHOTO = {"amc-electrical-contractors-navi-mumbai":"stock/switchgear","electrical-substation-installation-navi-mumbai":"stock/substation-yard",
  "liasoning-work-MSEDCL-PWD-navi-mumbai":"stock/engineers-drawings","msedcl-load-sanction-navi-mumbai":"stock/transformer-yard","electrical-inspector-approval-navi-mumbai":"stock/site-survey",
  "transformer-installation-navi-mumbai":"stock/transformer-yard","earthing-system-installation-navi-mumbai":"stock/concrete-work","lt-panels-supplying-navi-mumbai":"stock/switchgear",
@@ -445,10 +466,14 @@ def home_page():
     body = body.replace('Request company profile</a>', f'Request company profile</a> <a class="btn btn-line" style="color:var(--acc)" href="profile{EXT}">More about us</a>', 1)
     logos = client_logos_html()
     body = re.sub(r'(<section class="band" id="clients".*?</div>\s*</div>)', lambda m: m.group(1) + logos + f'<p style="margin-top:22px"><a class="btn btn-line" style="color:var(--acc)" href="clients{EXT}">See all clients</a></p>', body, count=1, flags=re.S)
-    latest = "".join(
-        guide_card(g)
-        for g in PUB_GUIDES[:3]
-    )
+    if MODE == "deploy":
+        # Scheduled backlog plus the three newest already live; PHP shows the first three
+        # whose time has come, so the band rotates on its own with no rebuild.
+        latest = "<?php $sl_n = 0; ?>" + "".join(
+            "<?php if ($sl_n < 3 && time() >= %d) { $sl_n++; ?>%s<?php } ?>" % (pub_ts(g), guide_card(g))
+            for g in FUTURE_GUIDES + PUB_GUIDES[:3])
+    else:
+        latest = "".join(guide_card(g) for g in PUB_GUIDES[:3])
     guides_band = f'<section class="band" style="border-top:1px solid var(--line)" id="guides"><div class="wrap"><h2>Latest from our guides</h2><p class="lead">Practical guides for plant owners and engineers in Maharashtra.</p><div class="scards">{latest}</div><p style="margin-top:24px"><a class="btn btn-line" style="color:var(--acc)" href="blog{EXT}">View all guides →</a></p></div></section>\n'
     body = body.replace(cut('<section class="band ct" id="contact">', "</section>", body), guides_band + CONTACT)
     body = body.replace('data-svc="Company profile / vendor registration documents"', 'data-svc="Company profile / vendor registration documents"')
@@ -878,7 +903,7 @@ def guide_card(g):
             f'<p class="scfoot" aria-hidden="true"><span>Read guide →</span>'
             f'<span class="gdate">{esc(g.get("date", PG.UPDATED))}</span></p></div></article>')
 def blog_body():
-    cards = "".join(guide_card(g) for g in PUB_GUIDES)
+    cards = "".join(php_gate_card(g, guide_card(g)) for g in BUILD_GUIDES)
     return band(f'<div class="scards scards-blog">{cards}</div><p style="margin-top:24px;color:var(--mute)">Also useful: our <a href="load-calculator{EXT}" style="color:var(--acc)">load &amp; transformer size calculator</a>.</p>')
 DEFAULT_GUIDE_CTA = '''<div class="ctabox"><h2>Need help with this?</h2><p>Talk to our engineer about your site – we handle the work and the approvals.</p><a class="btn btn-red" href="#contact" data-svc="Liaisoning – MSEDCL &amp; PWD">Ask our engineer</a></div>'''
 def guide_page(g):
@@ -1222,7 +1247,12 @@ W("product", simple_page("product", "Electrical Products We Supply | Safeline El
   "Products we supply", "Electrical equipment and materials we supply, with or without installation.", product_body(), crumb="Products"))
 W("blog", simple_page("blog", "Guides for Electrical Projects in Maharashtra | Safeline Electricals", "Practical guides from Safeline Electricals: MSEDCL new connection and load sanction, choosing an HT or LT connection, and earthing testing for factories.",
   "Guides", "Practical guides for plant owners and engineers planning electrical work in Maharashtra.", blog_body(), crumb="Guides"))
-for g in PUB_GUIDES: W(g["slug"], guide_page(g))
+for g in BUILD_GUIDES:
+    _page = guide_page(g)
+    if MODE == "deploy" and pub_dt(g) > NOW_IST:
+        _page = ("<?php if (time() < %d) { http_response_code(404); "
+                 "include __DIR__ . '/404.php'; exit; } ?>\n" % pub_ts(g)) + _page
+    W(g["slug"], _page)
 W("privacy-policy", simple_page("privacy-policy", "Privacy Policy | Safeline Electricals", "How Safeline Electricals collects, uses and protects personal information shared through this website, WhatsApp, phone and email.",
   "Privacy policy", "How we handle the information you share with us.", PRIVACY, contact=False, crumb="Privacy policy"))
 _404_html = simple_page("404", "Page not found | Safeline Electricals", "The page you are looking for could not be found.", "Page not found", "Sorry, we couldn't find that page.", NOTFOUND, contact=False, crumb="Page not found", noindex=True)
@@ -1242,7 +1272,20 @@ if MODE == "deploy":
     urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"# Safeline Electricals - search engines may crawl the whole site\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+    # Time-aware sitemap: a scheduled guide is listed only once it is actually live,
+    # so a crawler is never pointed at a page that is still returning 404.
+    sm = ['<?php header("Content-Type: application/xml; charset=UTF-8"); echo \'<?xml version="1.0" encoding="UTF-8"?>\' . "\\n"; ?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for x in [SITE] + [SITE + q["slug"] + ".php" for q in S] + [SITE + x + ".php" for x in EXTRA_PAGES if not x.startswith("guide-")]:
+        sm.append(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>")
+    for g in ALL_GUIDES:
+        loc, lm = SITE + g["slug"] + ".php", pub_dt(g).strftime("%Y-%m-%d")
+        if pub_dt(g) <= NOW_IST:
+            sm.append(f"  <url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>")
+        else:
+            sm.append("<?php if (time() >= %d) { ?>  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n<?php } ?>" % (pub_ts(g), loc, lm))
+    open(os.path.join(OUT, "sitemap.php"), "w").write("\n".join(sm) + "\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"# Safeline Electricals - search engines may crawl the whole site\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}sitemap.php\n")
     allr = dict(REDIRECTS); allr.update(PG.OLD_REDIRECTS)
     rules = (
         "# Specific old URLs -> new pages (single-hop 301s, placed BEFORE canonical rules)\n"
