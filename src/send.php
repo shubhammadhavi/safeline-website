@@ -9,7 +9,7 @@ const TO = 'safelineelectricals@gmail.com';
 //   <?php define('TURNSTILE_SECRET', '0x4AAA...');
 // or set a TURNSTILE_SECRET environment variable. With neither, the Turnstile
 // check is skipped and the form keeps working as before.
-const TURNSTILE_STRICT = false;  // true = reject a failed/absent captcha outright.
+const TURNSTILE_STRICT = true;  // true = reject a failed/absent captcha outright.
                                  // false = deliver it, subject tagged [SPAM?].
 const MIN_FILL_SECONDS = 3;      // faster than this = a script, not a person.
 const MAX_PER_IP_HOUR  = 6;      // submissions allowed from one IP per hour.
@@ -49,7 +49,7 @@ $message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
 @include __DIR__ . '/turnstile-secret.php';
 $secret = defined('TURNSTILE_SECRET') ? TURNSTILE_SECRET : (getenv('TURNSTILE_SECRET') ?: '');
 $captcha = 'off';                                   // off | pass | fail | error
-if ($secret !== '') {
+if (TURNSTILE_STRICT && $secret === '') { http_response_code(503); echo '{"ok":false}'; exit; } if ($secret !== '') {
     $token = $_POST['cf-turnstile-response'] ?? '';
     if ($token === '') {
         $captcha = 'fail';
@@ -62,7 +62,7 @@ if ($secret !== '') {
         if ($res === false) { $captcha = 'error'; }     // Cloudflare unreachable – let it through
         else { $captcha = (json_decode($res, true)['success'] ?? false) ? 'pass' : 'fail'; }
     }
-    if ($captcha === 'fail' && TURNSTILE_STRICT) { $ok_quiet(); }
+    if (TURNSTILE_STRICT && $captcha !== 'pass') { http_response_code($captcha === 'error' ? 503 : 403); echo '{"ok":false}'; exit; }
 }
 
 // 5. Score the content. Sales pitches look nothing like a real enquiry.
