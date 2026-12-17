@@ -22,7 +22,7 @@ HOME_META = "Safeline Electricals is a top A-Class Government licensed electrica
 # Cloudflare Turnstile (free captcha) site key for the enquiry form. Leave "" and the
 # form behaves exactly as before. The matching SECRET key does NOT belong in this repo –
 # put it in turnstile-secret.php on the server (see README).
-TURNSTILE_SITE_KEY = ""
+TURNSTILE_SITE_KEY = "0x4AAAAAAG0gkh8R6BvEy9LP"
 
 UPDATED = "1 December 2026"
 
