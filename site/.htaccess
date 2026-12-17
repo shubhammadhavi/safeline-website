@@ -1,5 +1,11 @@
 # Safeline Electricals – 301 redirects & single-hop canonicalization (mod_rewrite)
 ErrorDocument 404 /404.php
+
+# Never serve the Turnstile secret, even if PHP is ever disabled
+<Files "turnstile-secret.php">
+  Require all denied
+</Files>
+
 RewriteEngine On
 
 # Specific old URLs -> new pages (single-hop 301s, placed BEFORE canonical rules)

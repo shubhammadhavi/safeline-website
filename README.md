@@ -30,6 +30,49 @@ python3 build.py preview   # writes ../preview (.html files, for local viewing)
 3. Send a test enquiry from the form – check it reaches safelineelectricals@gmail.com (check spam).
 4. Submit `https://safelineelectricals.com/sitemap.xml` in Google Search Console.
 
+## Enquiry form – spam and abuse controls (`src/send.php`)
+
+The form mailer applies these, in order. Anything rejected gets a normal
+"sent" response, so a bot never learns it was filtered.
+
+| Check | What it does |
+|---|---|
+| Honeypot | Hidden `website` field. Filled in → dropped. |
+| Time trap | The form reports how long it was on screen. Under `MIN_FILL_SECONDS` (3) → dropped. |
+| Rate limit | More than `MAX_PER_IP_HOUR` (6) well-formed submissions from one IP in an hour → dropped. |
+| Turnstile | Cloudflare captcha, verified server-side. Off until a secret key is installed (below). |
+| Pitch score | Links, non-Indian mobile numbers and sales phrases score points. Score ≥ 2 → **delivered with `[SPAM?]` in the subject** and no `Reply-To`, so a Gmail filter can file it away. Nothing is thrown away. |
+
+Every enquiry email now also carries the sender's IP, browser, captcha result and
+how long the form took to fill in.
+
+### Turning on Turnstile (free, invisible)
+
+1. Cloudflare dashboard → **Turnstile** → Add widget. Hostname `safelineelectricals.com`, mode **Managed**. The domain does not need to use Cloudflare DNS.
+2. Put the **site key** in `src/pages.py` → `TURNSTILE_SITE_KEY`, commit and push.
+3. In Hostinger File Manager, create `public_html/turnstile-secret.php` containing the **secret key**:
+
+   ```php
+   <?php define('TURNSTILE_SECRET', '0x4AAA...');
+   ```
+
+   Keep it off GitHub — the repo is public. The FTP deploy only overwrites files it
+   uploaded, so this one survives each deploy, and `.htaccess` blocks it from being served.
+4. Send a test enquiry and check the email says `Captcha: pass`.
+
+With no secret key installed the captcha is skipped and the form behaves exactly as
+before. A failed captcha is tagged `[SPAM?]` rather than blocked, so a real customer is
+never turned away — set `TURNSTILE_STRICT = true` in `send.php` to block instead.
+
+### Gmail filter for the tagged ones
+
+In Gmail → Search options → Subject `[SPAM?]` → Create filter → Apply label
+"Enquiries – pitches". Leave *Skip the Inbox* off for the first week or two, so any
+genuine enquiry caught by the score is still seen; tick it once the tagging looks
+right. Do **not** use *Report spam* on these: they arrive
+from `no-reply@safelineelectricals.com`, so Gmail would start junking real enquiry
+notifications too.
+
 ## Settings (`src/pages.py`)
 
 - `GTM_ID` – Google Tag Manager container. Set to the live site's existing `GTM-PLWTPGRV`; set `""` to switch tracking off.

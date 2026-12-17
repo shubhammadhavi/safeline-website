@@ -261,6 +261,14 @@ if(ddb){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
 const nav=$('nav'),menu=$('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+const T0=Date.now();
+var tsW=null;
+function tsKey(){const b=$('ts-box');return b?b.dataset.sitekey||'':''}
+function tsInit(){if(tsW!==null||!tsKey())return;tsW=false;
+ window.__tsReady=function(){try{tsW=turnstile.render('#ts-box',{sitekey:tsKey(),appearance:'interaction-only'})}catch(e){}};
+ const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';s.async=true;s.defer=true;document.head.appendChild(s)}
+function tsToken(){return new Promise(r=>{if(!tsKey())return r('');tsInit();let n=0;const i=setInterval(()=>{let t='';try{t=(tsW&&window.turnstile)?(turnstile.getResponse(tsW)||''):''}catch(e){}if(t||++n>30){clearInterval(i);r(t)}},100)})}
+if($('f')&&tsKey()){$('f').addEventListener('focusin',tsInit,{once:true})}
 if($('f')){$('f').addEventListener('submit',ev=>{
  ev.preventDefault();
  const v=k=>$(k).value.trim();
@@ -271,8 +279,8 @@ if($('f')){$('f').addEventListener('submit',ev=>{
  if(first){$('err').textContent='Please correct the highlighted fields.';first.focus();return;}
  $('err').textContent='';
  const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='Sending…';
- const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:''};
- const sent=DEPLOY?fetch('send.php',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
+ const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:v('m'),load:v('k'),timeline:v('t'),source:v('h'),page:location.pathname,website:$('hp')?$('hp').value:'',ts:String(Date.now()-T0)};
+ const sent=DEPLOY?tsToken().then(tk=>fetch('send.php',{method:'POST',body:new URLSearchParams(Object.assign({},d,{'cf-turnstile-response':tk}))})).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
  const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\\n');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  sent.then(res=>{btn.disabled=false;btn.textContent=bt;track('generate_lead',{service:d.service});const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
@@ -283,7 +291,9 @@ $('yr').textContent=new Date().getFullYear();
 }
 </script>""" % ("true" if MODE == "deploy" else "false", json.dumps(PG.ADS_CONVERSION if (MODE == "deploy" and PG.ADS_CONVERSION_MODE == "leads") else ""))
 HONEYPOT = '<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'
+TURNSTILE = f'<div id="ts-box" data-sitekey="{html.escape(PG.TURNSTILE_SITE_KEY)}"></div>' if (PG.TURNSTILE_SITE_KEY and MODE == "deploy") else '<div id="ts-box" data-sitekey=""></div>'
 CONTACT = CONTACT.replace('<div id="fields">', '<div id="fields">' + HONEYPOT)
+CONTACT = CONTACT.replace('<button class="btn btn-red" type="submit"', TURNSTILE + '<button class="btn btn-red" type="submit"', 1)
 if MODE == "deploy":
     CONTACT = CONTACT.replace("Thank you – your enquiry is ready.", "Thank you – we've received your enquiry.").replace(
         "Send it to us on WhatsApp to get the fastest response, or call us directly.",
@@ -1312,7 +1322,9 @@ if MODE == "deploy":
     )
     open(os.path.join(OUT, ".htaccess"), "w").write(
         "# Safeline Electricals – 301 redirects & single-hop canonicalization (mod_rewrite)\n"
-        "ErrorDocument 404 /404.php\n"
+        "ErrorDocument 404 /404.php\n\n"
+        "# Never serve the Turnstile secret, even if PHP is ever disabled\n"
+        "<Files \"turnstile-secret.php\">\n  Require all denied\n</Files>\n\n"
         "RewriteEngine On\n\n"
         + rules
         + "\n# Force https and non-www in a SINGLE hop\n"

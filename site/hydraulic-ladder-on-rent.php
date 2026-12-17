@@ -28,8 +28,31 @@ a{color:inherit}img{max-width:100%;display:block}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
 :focus-visible{outline:3px solid var(--hv);outline-offset:2px}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header.site{position:sticky;top:0;z-index:30;background:#fff;color:#18201a;border-bottom:1px solid #e3e8e3;padding:0 max(5vw,16px);font-family:Inter,sans-serif}
+header.site .wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:76px;position:relative}
+header.site .logo img{height:54px;width:auto;display:block}
+header.site nav{margin-left:auto;display:flex;gap:4px}
+header.site nav>a{text-decoration:none;font-weight:500;white-space:nowrap;padding:10px 12px;border-radius:6px;color:#18201a;transition:background-color .2s,color .2s}
+header.site nav>a:hover{background:#eef3ee;color:#173d1e}
+header.site .menu{display:none;margin-left:auto;background:none;border:1px solid #cfd8cf;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif;color:#18201a;cursor:pointer}
+header.site .hq{display:inline-flex;border:2px solid transparent;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;white-space:nowrap;background:#d93a2b;color:#fff;transition:background-color .2s}
+header.site .hq:hover{background:#b92e21}
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:500 16px Inter,sans-serif;color:inherit;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;transition:background-color .2s,color .2s}
+.ddb:hover,.ddb[aria-expanded=true]{background:#eef3ee;color:#173d1e}.chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 8px);left:-120px;width:min(920px,92vw);background:#fff;color:#18201a;border:1px solid #dfe5df;border-radius:10px;box-shadow:0 12px 32px #0000001f;padding:22px 24px;z-index:40}
+.ddp[hidden]{display:none}.ddg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ddh{font:700 13px Inter,sans-serif;color:#4b5650;margin:0 0 8px}
+.ddp ul{list-style:none;margin:0;padding:0}.ddp li a{display:block;padding:6px 0;font-size:15px;font-weight:400;line-height:1.35;white-space:normal;text-decoration:none;color:#18201a;border-radius:4px}
+.ddp li a:hover{color:#173d1e;text-decoration:underline}
+.ddall{display:inline-block;margin-top:16px;padding-top:14px;border-top:1px solid #dfe5df;width:100%;font-weight:600;color:#173d1e;text-decoration:none}
+@media(max-width:1100px){header.site nav{display:none;position:absolute;left:calc(-1 * max(5vw,16px));right:calc(-1 * max(5vw,16px));top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #e3e8e3;max-height:calc(100dvh - 136px);overflow-y:auto;box-shadow:0 12px 24px #0000001a}
+ header.site nav.open{display:flex}header.site .menu{display:block}header.site .hq{display:none}
+ .dd{width:100%}.ddb{width:100%;justify-content:space-between;padding:10px 12px}
+ .ddp{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:2px solid #dfe5df;border-radius:0;padding:4px 0 8px 14px;margin:0 0 6px 12px}
+ .ddg{grid-template-columns:minmax(0,1fr);gap:10px}}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{height:42px;width:auto}
+.brand{display:flex;align-items:center;gap:12px}.brand a{text-decoration:none;color:inherit}.brand img{height:42px;width:auto}
 .brand span{font:800 15px Archivo,sans-serif;font-stretch:85%;text-transform:uppercase;letter-spacing:.04em;border-left:2px solid var(--hv);padding-left:12px;line-height:1.15}
 .brand small{display:block;font:500 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
 .tact{display:flex;gap:10px;align-items:center}
@@ -130,9 +153,11 @@ footer .cp{grid-column:1/-1;border-top:1px solid #333a41;padding-top:16px;font-s
 </head>
 <body>
 <a class="skip" href="#quote">Skip to the quote form</a>
-<header class="top"><div class="w">
- <a class="brand" href="rent-boom-lift.php"><img src="img/logo-header.png" alt="Safeline Electricals" width="120" height="42"><span>Rent a Boom Lift<small>by Safeline Electricals, Taloja</small></span></a>
- <div class="tact"><a class="tl" href="tel:+919372156520" style="font-weight:700;text-decoration:none">+91 93721 56520</a><a class="btn ln" href="tel:+919372156520"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a><a class="btn hv" href="#quote">Get price</a></div>
+<header class="site"><div class="wrap">
+ <a class="logo" href="/" aria-label="Safeline Electricals home"><img src="img/logo-header.png" alt="Safeline Electricals" width="154" height="54"></a>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Services<svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ddp" id="ddp" hidden><div class="ddg"><div><p class="ddh">Substations &amp; HT</p><ul><li><a href="electrical-substation-installation-navi-mumbai.php">Substation Work</a></li><li><a href="transformer-installation-navi-mumbai.php">Transformer Installation</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT Cable up to 33 kV</a></li><li><a href="22-11-kv-rmu.php">22/11 kV RMU</a></li><li><a href="ht-joint-kit.php">HT Joint Kit</a></li><li><a href="kiosk.php">Kiosk (HT Metering Unit)</a></li><li><a href="overhead-line-works.php">Overhead Line Works up to 33 kV</a></li></ul></div><div><p class="ddh">LT &amp; building services</p><ul><li><a href="earthing-system-installation-navi-mumbai.php">Earthing System</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. Panels</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable Tray</a></li><li><a href="dg-set.php">DG Sets</a></li><li><a href="ev-charger-installation-navi-mumbai.php">EV Charger Installation</a></li></ul></div><div><p class="ddh">Maintenance &amp; approvals</p><ul><li><a href="amc-electrical-contractors-navi-mumbai.php">Electrical AMC</a></li><li><a href="liasoning-work-MSEDCL-PWD-navi-mumbai.php">Liaisoning – MSEDCL &amp; PWD</a></li><li><a href="msedcl-load-sanction-navi-mumbai.php">MSEDCL Load Sanction</a></li><li><a href="electrical-inspector-approval-navi-mumbai.php">Electrical Inspector Approval</a></li></ul></div><div><p class="ddh">Lighting &amp; equipment</p><ul><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street Light Poles</a></li><li><a href="truck-mounted-boom-lift-rental-service-for-industrial.php">Boom Lift Rental</a></li><li><a href="rent-boom-lift.php">Rent a Boom Lift – Instant Price</a></li><li><a href="high-mast-lighting.php">High Mast Lighting</a></li></ul></div></div><a class="ddall" href="services.php">View all services →</a></div></div><a href="product.php">Products</a><a href="profile.php">About</a><a href="clients.php">Clients</a><a href="blog.php">Guides</a><a href="calculators.php">Calculators</a><a href="contact.php">Contact</a><a href="careers.php">Careers</a></nav>
+ <a class="btn btn-red hq" href="#quote">Request a quote</a>
 </div></header>
 <div class="stripe" aria-hidden="true"></div>
 <main>
@@ -268,6 +293,12 @@ const waMsg=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 for(const a of document.querySelectorAll('a.wa1'))a.href=waMsg('Hello, I want to rent a boom lift. ');
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
  if(h.startsWith('tel:'))track('contact_call');else if(h.includes('wa.me'))track('contact_whatsapp');});
+const nav=$('nav'),menu=$('menu'),ddb=$('ddb'),ddp=$('ddp');
+if(menu&&nav){menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});}
+if(ddb&&ddp){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};ddb.addEventListener('click',()=>setDD(ddp.hidden));
+ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))setDD(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddp.hidden){setDD(false);ddb.focus()}});}
 // ---- quote wizard ----
 let step=1,days=1;const N=4,f=$('qf');
 const job=()=>{const c=f.querySelector('input[name=job]:checked');return c?c.value:''};
