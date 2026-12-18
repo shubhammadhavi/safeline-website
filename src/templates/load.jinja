@@ -1,0 +1,25 @@
+<section class="band calc"><div class="wrap">
+ <h2>1. List your electrical loads</h2>
+ <p class="lead">Add each machine or group of equipment with its rating. Use the quick-add buttons, then edit the numbers.</p>
+ <div class="ctl" id="pre"></div>
+ <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Equipment</th><th>Qty</th><th>Rating</th><th>Unit</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="empty" role="status" hidden style="color:var(--mute)">No loads added yet. Use the buttons above to add your equipment.</p>
+ <div class="ctl"><button class="btn btn-line" type="button" id="add" style="color:light-dark(#173d1e,#9bd59b)">+ Add a row</button></div>
+ <h2 style="margin-top:1.4em">2. Assumptions</h2>
+ <div class="set">
+  <label>Demand factor (%)<input id="df" type="number" min="10" max="100" value="80" inputmode="numeric"></label>
+  <label>Power factor<input id="pf" type="number" min="0.5" max="1" step="0.01" value="0.9" inputmode="decimal"></label>
+ </div>
+ <p style="color:var(--mute);font-size:15px">Demand factor is the share of connected load running at the same time. 70–80% is a common starting point for industrial units.</p>
+ <h2 style="margin-top:1.4em">3. Your estimate</h2>
+ <div class="res" aria-live="polite">
+  <div><b id="o1">0 kW</b><span>Connected load</span></div>
+  <div><b id="o2">0 kVA</b><span>Estimated maximum demand</span></div>
+  <div><b id="o3">–</b><span>Suggested transformer (with 20% margin)</span></div>
+ </div>
+ <p style="color:var(--mute);font-size:14px">This is a rough planning estimate. The sanctioned load, supply voltage (HT or LT) and transformer rating are confirmed by our engineer after a site survey and as per MSEDCL requirements.</p>
+ <button class="btn btn-red" type="button" id="sendest">Send this estimate to our engineer</button>
+ <h2 style="margin-top:1.6em">Documents to keep ready for a new connection or load enhancement</h2>
+ <ul><li>Site address and existing connection details, if any</li><li>Required load in KW / KVA (your estimate above)</li><li>Single-line diagram or electrical drawing, if available</li><li>The date by which you need supply</li></ul>
+ <p>See how we handle <a href="{u_msedcl}">MSEDCL load sanction</a> and <a href="{u_insp}">electrical inspector approval</a>.</p>
+</div></section>

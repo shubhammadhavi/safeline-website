@@ -1,0 +1,38 @@
+<section class="band calc"><div class="wrap">
+ <div class="ab">
+ <div>
+  <h2 style="margin-top:0">1. Enter figures from your electricity bill</h2>
+  <p class="meta">Example values are filled in – replace them with your own bill.</p>
+  <div class="set" style="max-width:none">
+   <label for="kwh">Energy used (kWh per month)<input id="kwh" type="number" min="0" inputmode="decimal" value="50000"></label>
+   <label for="kvah">Apparent energy (kVAh per month)<input id="kvah" type="number" min="0" inputmode="decimal" value="56000"></label>
+   <label for="rate">Energy charge (₹ per kVAh)<input id="rate" type="number" min="0" step="0.01" inputmode="decimal" value="9"></label>
+   <label for="mdkw">Maximum demand (kW)<input id="mdkw" type="number" min="0" inputmode="decimal" value="250"></label>
+   <label for="tpf">Target power factor<input id="tpf" type="number" min="0.8" max="1" step="0.01" inputmode="decimal" value="0.99"></label>
+  </div>
+  <p style="color:var(--mute);font-size:15px">No kVAh on your bill? Enter your average power factor instead:
+   <input id="pfin" type="number" min="0.3" max="1" step="0.001" inputmode="decimal" placeholder="e.g. 0.89" aria-label="Average power factor" style="display:inline-block;width:140px;margin:6px 0 0 6px"></p>
+  <p id="pferr" class="err" role="alert"></p>
+ </div>
+ <div>
+  <h2 style="margin-top:0">2. Your estimate</h2>
+  <div class="res" style="grid-template-columns:repeat(2,minmax(0,1fr))" aria-live="polite">
+   <div><b id="r_pf">–</b><span>Current power factor</span></div>
+   <div><b id="r_month">–</b><span>Extra billed per month (approx.)</span></div>
+   <div><b id="r_year">–</b><span>Extra billed per year (approx.)</span></div>
+   <div><b id="r_kvar">–</b><span>Capacitor bank needed (APFC)</span></div>
+  </div>
+  <p id="r_pay" style="font-size:15px"></p>
+  <button class="btn btn-red" type="button" id="pfsend">Send this to our engineer</button>
+  <p class="meta" style="margin-top:12px">Or send a photo of your bill on <a class="wa" data-wa="Hello Safeline Electricals, please check my electricity bill for power factor savings." href="https://wa.me/919372156520" target="_blank" rel="noopener" style="color:var(--acc)">WhatsApp</a> for a free check.</p>
+ </div>
+ </div>
+ <h2 style="margin-top:1.6em">How this is worked out</h2>
+ <ul class="prose" style="padding-left:20px">
+  <li><b>Power factor</b> = kWh ÷ kVAh.</li>
+  <li><b>Extra billed:</b> where energy is charged per kVAh, a low power factor means you pay for more kVAh than you need. We compare your kVAh with the kVAh you would be billed at the target power factor, and multiply by your energy charge.</li>
+  <li><b>Capacitor size</b> = maximum demand (kW) × (tan φ<sub>now</sub> − tan φ<sub>target</sub>), rounded up to the next 25 kVAr.</li>
+ </ul>
+ <p class="meta">A planning estimate only. Your actual bill may also include power factor incentives or penalties and other charges. Our engineer confirms the panel size after checking your bills and load.</p>
+ <p>Related: <a href="{u:lt-panels-supplying-navi-mumbai}" style="color:var(--acc)">L.T. and capacitor panels</a> · <a href="{u:amc-electrical-contractors-navi-mumbai}" style="color:var(--acc)">Electrical AMC</a> · <a href="calculators{x}" style="color:var(--acc)">All calculators</a></p>
+</div></section>

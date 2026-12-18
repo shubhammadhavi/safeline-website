@@ -1,0 +1,31 @@
+<div class="q" id="quote">
+<div class="qh"><h2>Get your price</h2><span id="stepn">Step 1 of 4</span></div>
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<form class="qb" id="qf" novalidate>
+<input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset class="step" data-s="1"><legend>What's the work?</legend><div class="chips" id="jobs">{{ chips }}</div><span class="err" id="e1" role="alert"></span></fieldset>
+<fieldset class="step" data-s="2" hidden><legend>How high do you need to reach?</legend>
+ <div class="hgt"><svg id="bld" viewBox="0 0 170 230" role="img" aria-label="Building height compared with the lift's reach"></svg>
+ <div><label class="fl" for="flr">Building floors (if you don't know metres)</label><input type="range" id="flr" min="1" max="10" step="1" value="3">
+ <div class="big" id="hout">3 floors <small>≈ 11 m</small></div>
+ <label class="f" style="margin:12px 0 0">Or enter metres <span class="opt">(optional)</span><input id="hm" inputmode="decimal" placeholder="Example: 9"></label></div></div>
+ <div class="fit" id="fit" role="status"></div></fieldset>
+<fieldset class="step" data-s="3" hidden><legend>Where and when?</legend>
+ <label class="f">Site area<select id="ar">{{ areas }}</select></label><span class="err" id="e3" role="alert"></span>
+ <label class="f">Site address or landmark <span class="opt">(optional)</span><input id="st" autocomplete="street-address" placeholder="Plot / road / landmark"></label>
+ <div class="r2"><label class="f">Start date<input type="date" id="dt"></label>
+ <div class="f" style="font-size:14px;font-weight:600">Number of days<div class="days"><button type="button" id="dm" aria-label="Fewer days">−</button><output id="dv" aria-live="polite">1 day</output><button type="button" id="dp" aria-label="More days">+</button></div></div></div></fieldset>
+<fieldset class="step" data-s="4" hidden><legend>Where should we send your quote?</legend>
+ <label class="f">Your name<input id="nm" autocomplete="name"></label>
+ <label class="f">Mobile number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX"></label>
+ <label class="f">Company <span class="opt">(optional)</span><input id="co" autocomplete="organization"></label>
+ <label class="f">Anything else? <span class="opt">(optional)</span><textarea id="nt" placeholder="Power lines nearby, gate pass, night work…"></textarea></label>
+ <span class="err" id="e4" role="alert"></span></fieldset>
+<div class="est" id="estbox"><div><small>Estimated rent, with operator</small><b id="est">₹{{ rate }}</b><p id="estn">Per day, 8-hour shift, in Navi Mumbai.</p></div></div>
+<div class="nav"><button type="button" class="btn ln" id="bk" hidden>Back</button><button type="submit" class="btn hv" id="nx">Next</button></div>
+<p class="fine">No payment now. We call to confirm the date, site and final price. Your details are used only for this enquiry (<a href="privacy-policy__EXT__">privacy policy</a>).</p>
+</form>
+<div class="qb done" id="done" hidden tabindex="-1"><h3 id="dh">Request received</h3><p id="dp2">We'll call you to confirm availability and the final price. For a faster reply, send it on WhatsApp now.</p>
+<ul id="sum"></ul><a class="btn wa" id="wa2" href="#">{{ whatsapp_icon }}Send on WhatsApp</a><a class="btn ln" href="tel:{{ phone }}">{{ phone_icon }}Call {{ phone_text }}</a>
+<button type="button" class="btn ln" id="again" style="margin-top:8px;width:100%">Edit details</button></div>
+</div>

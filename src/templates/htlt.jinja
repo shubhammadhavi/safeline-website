@@ -1,0 +1,26 @@
+<section class="band calc"><div class="wrap">
+ <div class="ab">
+ <div>
+  <h2 style="margin-top:0">1. Tell us about your requirement</h2>
+  <label for="q_kva">Required load (kVA)<input id="q_kva" type="number" min="1" inputmode="decimal" value="450"></label>
+  <p class="meta" style="margin-top:-6px">Not sure? Estimate it with the <a href="load-calculator{x}" style="color:var(--acc)">load calculator</a>.</p>
+  <label for="q_type">Connection<select id="q_type"><option value="new">New connection</option><option value="add">Load increase on an existing connection</option></select></label>
+  <label for="q_area">Area<select id="q_area"><option value="nm">Navi Mumbai / Taloja / Panvel</option><option value="22">Thane, Kalyan, Vasai, Palghar or Pen (Raigad) circle</option><option value="oth">Other area in Maharashtra</option></select></label>
+  <label for="q_when">Power needed by<select id="q_when"><option>Within 3 months</option><option>3–6 months</option><option>More than 6 months</option><option>Just planning</option></select></label>
+ </div>
+ <div>
+  <h2 style="margin-top:0">2. What to expect</h2>
+  <div class="res" style="grid-template-columns:repeat(2,minmax(0,1fr))" aria-live="polite">
+   <div><b id="o_v">–</b><span>Likely supply voltage</span></div>
+   <div><b id="o_tx">–</b><span>Transformer you would need</span></div>
+  </div>
+  <div id="o_note" style="font-size:15px"></div>
+  <h3 style="margin-top:16px">Your site will need</h3><ul id="o_need" style="padding-left:20px"></ul>
+  <h3>Keep these documents ready</h3>
+  <ul style="padding-left:20px"><li>Proof of ownership of the premises</li><li>Industrial registration / DIC certificate (for industrial units)</li><li>Single-line diagram or electrical drawing, if available</li><li id="o_bill" hidden>A recent electricity bill for the existing connection</li></ul>
+  <button class="btn btn-red" type="button" id="qsend">Discuss this with our engineer</button>
+ </div>
+ </div>
+ <p class="meta" style="margin-top:20px">Based on the contract demand limits MSEDCL published from MERC's Standards of Performance Regulations, 2014. Limits change from time to time and MSEDCL confirms the supply voltage when it assesses your application. Read more in <a href="{u:guide-ht-vs-lt-connection}" style="color:var(--acc)">HT or LT connection: which one do you need?</a></p>
+ <p>Related: <a href="{u:msedcl-load-sanction-navi-mumbai}" style="color:var(--acc)">MSEDCL load sanction</a> · <a href="{u:electrical-substation-installation-navi-mumbai}" style="color:var(--acc)">Substation work</a> · <a href="calculators{x}" style="color:var(--acc)">All calculators</a></p>
+</div></section>

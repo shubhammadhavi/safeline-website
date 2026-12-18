@@ -1,0 +1,26 @@
+<dialog class="ja" id="ja" aria-labelledby="ja-h">
+ <form id="ja-f" method="dialog" novalidate>
+  <div class="ja-head"><div><h2 id="ja-h">Apply</h2><p id="ja-sub">Takes under a minute.</p></div><button type="button" class="ja-x" id="ja-x" aria-label="Close">×</button></div>
+  <hr class="ja-sep">
+  <label>Position <i>*</i>
+   <select id="ja-role">{{ options }}</select></label>
+  <div class="row">
+   <label>Full name <i>*</i><input id="ja-n" autocomplete="name"></label>
+   <label>Mobile number <i>*</i><input id="ja-p" type="tel" inputmode="tel" autocomplete="tel"></label>
+  </div>
+  <div class="row">
+   <label>Qualification <i>*</i>
+    <select id="ja-q"><option value="">Select…</option><option>ITI Electrician</option><option>ITI (other trade)</option><option>Diploma – Electrical</option><option>B.E. / B.Tech – Electrical</option></select></label>
+   <label>Experience <i>*</i>
+    <select id="ja-x2"><option value="">Select…</option><option>1 – 2 years</option><option>3 – 5 years</option><option>5+ years</option></select></label>
+  </div>
+  <label>Where do you live? <i>*</i><input id="ja-l" placeholder="e.g. Kharghar, Panvel, Taloja"></label>
+  <label>About your work <span style="font-weight:400;color:var(--mute)">(optional)</span><textarea id="ja-m" placeholder="Type of sites, panels, HT/LT work, current company…"></textarea></label>
+  <p class="err" id="ja-err" role="alert"></p>
+  <div class="ja-send">
+   <button type="submit" class="btn btn-red" value="wa"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+   <button type="submit" class="btn btn-line" value="mail"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-mail"/></svg>Send by email</button>
+  </div>
+  <p class="note">Sending by email? Attach your CV in the email before you send it.</p>
+ </form>
+</dialog>

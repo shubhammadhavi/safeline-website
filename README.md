@@ -2,25 +2,24 @@
 
 Redesign of [safelineelectricals.com](https://safelineelectricals.com) – A-Class Govt. licensed HT/LT electrical contractor, MIDC Taloja, Navi Mumbai (est. 1997).
 
-## What's here
+## Local development
 
-| Folder | What it is |
-|---|---|
-| `site/` | **Ready to upload.** Homepage, services overview, 18 service pages, About / Contact / Clients / Statutory / Tools / Products pages, 3 guides, privacy policy, 404 page, load calculator, careers, `send.php` (form mailer), `.htaccess` redirects, `sitemap.xml`, `robots.txt`, images. |
-| `src/` | Source: `services.py` (all service page content), `calcs.py` (power factor and HT/LT calculators; set `APFC_PRICE_PER_KVAR` to show cost and payback), `pages.py` (company pages, guides, settings, old-URL redirects), `build.py` (generator), `src_index.html` (homepage template + styles), `send.php`, `img/`. |
+Use Python 3.12 and Node 22. See [the build and release guide](DEVELOPMENT.md) for publishing, parity checks, deployment and rollback. The tracked `site/` is a historical export. Always build fresh before any upload.
 
-Pages keep the **same `.php` URLs** as the old site so existing Google rankings carry over.
-
-## Edit & rebuild
-
-```bash
-cd src
-python3 build.py deploy    # writes ../site  (.php files, for hosting)
-python3 build.py preview   # writes ../preview (.html files, for local viewing)
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/build.py preview
+python -m pytest -q
 ```
 
+Double-click **Start Preview.command** on macOS or run `.venv/bin/python ops/preview.py` and visit http://127.0.0.1:8765/. The server listens only on this computer. Press Control-C in its terminal to stop. Restart to rebuild, or run `.venv/bin/python src/build.py preview` in another terminal and refresh. External links, phone and WhatsApp buttons still open their real destinations.
+
+You can also open `preview/index.html` locally. The preview uses HTML links and does not send enquiries. A deploy build via `python src/build.py deploy` replaces local `site/` and updates the sitemap ledger. It does not upload.
+
 - Service page text, titles, meta descriptions, FAQs → `src/services.py`
-- Homepage layout, styles, contact details → `src/src_index.html`
+- Homepage layout, styles, contact details → `src/templates/home.jinja`, `src/assets/site.css`, `src/templates/contact.jinja`
 - Photos → `src/img/photos/stock/` (licensed Adobe Stock from the Safeline Drive folder; the editorial-use-only file is deliberately not used) and `src/img/photos/*.webp` (free Unsplash stock, marked "Representative image" – replace with real project photos)
 
 Commit `src/sitemap-dates.json` with content changes after running the deploy
@@ -30,13 +29,6 @@ preserve the previous sitemap values, preferring guide publication dates
 from the PHP sitemap. They are not independently verified historical dates.
 Run `python3 src/test_sitemaps.py` from the repository root to test both
 outputs (PHP execution requires the PHP CLI).
-
-## Deploy
-
-1. Back up the current site on the server.
-2. Upload everything in `site/` (including the hidden `.htaccess`) to the web root. It overwrites `index.php`, the service pages and `careers.php`.
-3. Send a test enquiry from the form – check it reaches safelineelectricals@gmail.com (check spam).
-4. Submit `https://safelineelectricals.com/sitemap.xml` in Google Search Console.
 
 ## Enquiry form – spam and abuse controls (`src/send.php`)
 
@@ -57,7 +49,7 @@ how long the form took to fill in.
 ### Turning on Turnstile (free, invisible)
 
 1. Cloudflare dashboard → **Turnstile** → Add widget. Hostname `safelineelectricals.com`, mode **Managed**. The domain does not need to use Cloudflare DNS.
-2. Put the **site key** in `src/pages.py` → `TURNSTILE_SITE_KEY`, commit and push.
+2. Put the **site key** in `src/settings.py` → `TURNSTILE_SITE_KEY`, commit and push.
 3. In Hostinger File Manager, create `public_html/turnstile-secret.php` containing the **secret key**:
 
    ```php
@@ -81,7 +73,7 @@ right. Do **not** use *Report spam* on these: they arrive
 from `no-reply@safelineelectricals.com`, so Gmail would start junking real enquiry
 notifications too.
 
-## Settings (`src/pages.py`)
+## Settings (`src/settings.py`)
 
 - `GTM_ID` – Google Tag Manager container. Set to the live site's existing `GTM-PLWTPGRV`; set `""` to switch tracking off.
 - `GSC_VERIFY` – Google Search Console HTML-tag verification code, if you verify that way.

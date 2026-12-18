@@ -2,3 +2,10 @@ __pycache__/
 preview/
 *.zip
 .DS_Store
+.venv/
+node_modules/
+.baseline/
+test-results/
+.pytest_cache/
+.ruff_cache/
+.candidate/
