@@ -1,49 +1,118 @@
 name: Build and Deploy to Hostinger
-
 on:
+  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
   schedule:
     - cron: "30 3 * * *"
   workflow_dispatch:
+    inputs:
+      rollback_run:
+        description: Successful main release run ID to restore (blank builds current main)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
-  deploy:
+  verify:
+    if: ${{ !inputs.rollback_run }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - run: npm ci --ignore-scripts
+      - run: |
+          ruff check src tests ops
+          npm run lint
+          python -m pytest -q
+      - uses: actions/checkout@v4
+        with:
+          ref: 969b41debce0266e91d8306662a5d36992d70680
+          path: .baseline
+          persist-credentials: false
+      - run: |
+          python tests/parity.py original
+          python tests/parity.py
+          python tests/calendar_parity.py
+          npx playwright install --with-deps chromium
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshot-differences
+          path: test-results/
+      - run: |
+          python src/build.py deploy
+          git diff --exit-code -- src/sitemap-dates.json
+          for file in site/*.php; do php -l "$file"; done
+          tar -czf release.tar.gz site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-site
+          path: release.tar.gz
+          retention-days: 30
 
-      - name: Test sitemap publication and modification dates
-        run: python3 src/test_sitemaps.py
-
-      - name: Build site
+  deploy:
+    needs: verify
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (needs.verify.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.rollback_run != ''))
+    concurrency:
+      group: hostinger-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+        if: ${{ !inputs.rollback_run }}
+      - name: Check credentials and release provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK: ${{ inputs.rollback_run }}
+          HOST: ${{ secrets.FTP_SERVER }}
+          USERNAME: ${{ secrets.FTP_USERNAME }}
+          PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          TOKEN: ${{ secrets.DEPLOY_NOTIFY_TOKEN }}
         run: |
-          cd src
-          python3 build.py deploy
-          if ! git diff --quiet -- sitemap-dates.json; then
-            echo "::warning::Commit the rebuilt src/sitemap-dates.json to preserve changed page dates across scheduled builds."
+          test -n "$HOST" && test -n "$USERNAME" && test -n "$PASSWORD" && test -n "$TOKEN" || exit 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if [ -n "$ROLLBACK" ]; then
+            [[ "$ROLLBACK" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ROLLBACK" | jq -e '
+              .path == ".github/workflows/deploy.yml" and .head_branch == "main" and
+              .event != "pull_request" and .conclusion == "success"'
           fi
-
+          mkdir staging
+          gh run download "${ROLLBACK:-$GITHUB_RUN_ID}" --name verified-site --dir staging
+          tar -xzf staging/release.tar.gz -C staging
+          test -s staging/site/.htaccess
+          test -s staging/site/index.php
+          test ! -e staging/site/turnstile-secret.php
       - name: Deploy site/ via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./site/
+          local-dir: ./staging/site/
           server-dir: ./
           exclude: |
             **/.git*
             **/.DS_Store
 
+      - run: python ops/smoke.py
       - name: Notify owner via email
+        if: ${{ !inputs.rollback_run }}
         env:
           NOTIFY_TOKEN: ${{ secrets.DEPLOY_NOTIFY_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
@@ -55,9 +124,10 @@ jobs:
 
           sys.path.insert(0, "src")
           import pages as PG
+          from schedule import pub_dt
 
           today_ist = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
-          todays_guides = [g for g in PG.GUIDES if g.get("publish_date") == today_ist]
+          todays_guides = [g for g in PG.GUIDES if pub_dt(g).date().isoformat() == today_ist and pub_dt(g) <= datetime.now(pub_dt(g).tzinfo)]
           event = os.environ.get("EVENT_NAME", "push")
           commit_msg = (os.environ.get("COMMIT_MSG") or "").strip().splitlines()[0] if os.environ.get("COMMIT_MSG") else ""
 

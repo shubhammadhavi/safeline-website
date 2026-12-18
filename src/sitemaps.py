@@ -1,8 +1,8 @@
 """Shared modification dates for the static and time-gated sitemaps."""
 import hashlib
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 STATE = Path(__file__).with_name("sitemap-dates.json")
 

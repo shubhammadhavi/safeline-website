@@ -1,0 +1,46 @@
+
+<main id="top">
+<section class="phero"><div class="wrap">
+ <div>
+  <p class="crumb"><a href="{{ home }}">Home</a> › <a href="services{{ ext }}">Services</a> › {{ name }}</p>
+  <h1>{{ heading }}</h1>
+  <p>{{ intro }}</p>
+  <div class="cta">
+   <a class="btn btn-red" href="#contact" data-svc="{{ name }}"><svg class="i"><use href="#i-quote"/></svg>Request a quote</a>
+   <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {{ name }}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
+  </div>{{ lift }}
+ </div>
+ <div class="glance"><img src="img/photos/{{ photo }}" alt="{{ caption }}" width="400" height="250" fetchpriority="high"><p class="cap">{{ caption }}</p><div class="gb"><b>At a glance</b><ul>{{ glance }}</ul></div></div>
+</div></section>
+
+<section class="band"><div class="wrap sv-main">
+ <article>
+  {{ sections }}
+  <h2>Areas we serve – {{ location }}</h2>
+  <p>We work from our office in MIDC Taloja, Navi Mumbai, and take up this work across:</p>
+  {{ areas }}
+  <h2>Why Safeline Electricals</h2>
+  <ul>
+   <li>A-Class Government licensed electrical contractor (Licence MC-11434), PWD Class “A” registered</li>
+   <li>Established in 1997, with over 25 years of electrical, mechanical and civil work</li>
+   <li>Projects for central and state government bodies, PSUs and private industry – including Indian Oil, MIDC and SAIL</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  {{ faq }}
+ </article>
+ <aside>
+  <div class="card">
+   <h3>Get a quote for {{ name }}</h3>
+   <p style="color:var(--mute);font-size:15px;margin:0">Share your scope or BOQ and site location.</p>
+   <a class="btn btn-red" href="#contact" data-svc="{{ name }}">Request a quote</a>
+   <a class="btn btn-line" href="tel:+919372156520">Call +91 93721 56520</a>
+  </div>
+  {{ tool }}
+  <div class="card"><h3>Our services</h3><ul>{{ others }}</ul></div>
+ </aside>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+ <h2>How a project runs</h2>
+ {{ steps }}
+</div></section>
