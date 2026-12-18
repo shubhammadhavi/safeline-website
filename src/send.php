@@ -100,4 +100,4 @@ $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n"
  . ($email && !$suspect ? "Reply-To: $email\r\n" : '')
  . 'X-Safeline-Score: ' . $score . "\r\n";
 $ok = @mail(TO, $subject, $body, $headers);
-echo json_encode(['ok' => (bool)$ok]);
+echo json_encode(['ok' => (bool)$ok, 'accepted' => (bool)$ok]);

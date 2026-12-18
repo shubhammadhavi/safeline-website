@@ -24,6 +24,10 @@ sources:
   - https://timesofindia.indiatimes.com/city/bengaluru/25-of-industrial-fatalities-caused-by-falls-from-heights-in-karnataka-dept/articleshow/125772223.cms
 order: 4
 tag: Site Works
+cta:
+  h2: Planning work at height?
+  p: Share the working height, site location and dates for a boom lift quote.
+  svc: Boom Lift Rental
 ---
 ## What it gets used for
 

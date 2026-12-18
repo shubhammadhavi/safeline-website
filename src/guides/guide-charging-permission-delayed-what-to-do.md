@@ -14,7 +14,7 @@ intro: Plan approval is the first half; charging permission is the second, and i
   on site rather than in the file.
 minutes: 5
 cta:
-  h2: Stuck before charging? Send us the file
+  h2: Stuck before charging?
   p: 'We prepare, submit and follow up charging permission for HT installations in
     Maharashtra, and carry out the testing it depends on. Send us: the approved drawing,
     whatever test reports exist, the last letter received, and the site location.'

@@ -15,7 +15,7 @@ intro: Street lighting is usually handed to whoever is doing the civil work, and
   is going to maintain two hundred fittings.
 minutes: 6
 cta:
-  h2: Send the road layout before the poles are ordered
+  h2: Planning street lighting?
   p: 'We design, supply, install and maintain street lighting for estates, townships
     and large plots, including poles, cabling, feeder pillars, earthing and control.
     Send us: the road or site layout with lengths and widths, the lighting level you

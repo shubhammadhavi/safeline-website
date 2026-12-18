@@ -77,8 +77,7 @@ notifications too.
 
 - `GTM_ID` – Google Tag Manager container. Set to the live site's existing `GTM-PLWTPGRV`; set `""` to switch tracking off.
 - `GSC_VERIFY` – Google Search Console HTML-tag verification code, if you verify that way.
-- `ADS_ID` / `ADS_CONVERSION` – the Google Ads tag the live site already uses. `ADS_CONVERSION_MODE = "pageview"` copies the old site (a "Purchase" conversion on every page load); set it to `"leads"` to fire the conversion only on form sends, phone clicks and WhatsApp clicks – agree this with whoever runs Google Ads first.
-- `HOME_TITLE` / `HOME_H1` / `HOME_META` – the homepage keeps the live site's wording.
+- `ADS_CONVERSION_MODE` supports `leads` and `off`. Only an accepted mail submission triggers the site's direct Ads conversion. Phone and WhatsApp clicks remain separate events. Check the existing Ads action category and any GTM triggers for duplicate counting. Mail acceptance does not guarantee inbox delivery.
 - The site pushes these events to the dataLayer: `contact_call`, `contact_whatsapp`, `contact_email`, `generate_lead` (form sent, with `service`) and `calculator_estimate` (with `kva`). In Tag Manager, add a GA4 event tag for each with a Custom Event trigger of the same name.
 
 ## SEO notes

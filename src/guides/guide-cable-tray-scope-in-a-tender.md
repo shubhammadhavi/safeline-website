@@ -15,7 +15,7 @@ intro: Tray looks like the simplest item in an electrical package, which is why 
   lines in the enquiry fix that.
 minutes: 5
 cta:
-  h2: Send the layout and we will draft the scope
+  h2: Planning cable trays for a tender?
   p: 'We fabricate, supply and install cable tray systems with earthing continuity,
     and will write the scope and measurement basis to issue to bidders. Send us: the
     building or plant layout, the cable schedule or an idea of the cable quantities,

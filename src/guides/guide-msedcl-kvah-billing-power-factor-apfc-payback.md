@@ -21,6 +21,10 @@ sources:
   - https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf
 order: 9
 tag: MSEDCL
+cta:
+  h2: Reviewing your electricity bill?
+  p: Share your recorded power factor and monthly energy use.
+  svc: Power factor correction (APFC)
 ---
 ## Why kVAh billing replaced separate PF penalties
 

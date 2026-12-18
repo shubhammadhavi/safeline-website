@@ -10,7 +10,7 @@
    <a class="btn btn-line wa" data-wa="Hello Safeline Electricals, I need a quotation for {{ name }}. Site location: " href="https://wa.me/919372156520" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>{{ lift }}
  </div>
- <div class="glance"><img src="img/photos/{{ photo }}" alt="{{ caption }}" width="400" height="250" fetchpriority="high"><p class="cap">{{ caption }}</p><div class="gb"><b>At a glance</b><ul>{{ glance }}</ul></div></div>
+ <div class="glance">{% if photo %}<img src="{{ photo }}" alt="{{ caption }}" width="400" height="250" fetchpriority="high"><p class="cap">{{ caption }}</p>{% endif %}<div class="gb"><b>At a glance</b><ul>{{ glance }}</ul></div></div>
 </div></section>
 
 <section class="band"><div class="wrap sv-main">
@@ -41,6 +41,6 @@
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
- <h2>How a project runs</h2>
+ <h2>{{ process_title }}</h2>
  {{ steps }}
 </div></section>

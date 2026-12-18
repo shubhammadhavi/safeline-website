@@ -21,6 +21,10 @@ sources:
   - https://merc.gov.in/wp-content/uploads/2022/07/Press-Release-MSEDCL-Tariff-Order-English-03112016.pdf
 order: 1
 tag: MSEDCL
+cta:
+  h2: Choosing between HT and LT?
+  p: Share your estimated demand and site location with our engineer.
+  svc: MSEDCL Load Sanction
 ---
 ## LT and HT in plain words
 
@@ -54,4 +58,4 @@ tag: MSEDCL
 
 ## Not sure where your plant falls?
 
-<p>Start with our <a href="load-calculator{x}">load calculator</a>, then <a href="#contact">send us the estimate</a>. Our engineer will confirm the likely supply voltage and what your site will need.</p>
+<p>Start with our <a href="load-calculator{x}">load calculator</a>, then <a href="{guide_enquiry}">send us the estimate</a>. Our engineer will confirm the likely supply voltage and what your site will need.</p>

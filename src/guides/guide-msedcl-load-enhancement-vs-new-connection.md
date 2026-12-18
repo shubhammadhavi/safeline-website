@@ -22,6 +22,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 14
 tag: MSEDCL
+cta:
+  h2: Need more power at your site?
+  p: Tell us your current sanctioned load and how much more you need.
+  svc: MSEDCL Load Sanction
 ---
 ## Load enhancement on your existing consumer number
 

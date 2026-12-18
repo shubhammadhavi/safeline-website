@@ -14,7 +14,7 @@ intro: An application that sits without moving is usually not refused – it is 
   in roughly the order they occur.
 minutes: 6
 cta:
-  h2: Send us the application number and the last letter
+  h2: Has your MSEDCL application stalled?
   p: 'We handle MSEDCL liaisoning for industrial consumers and can take a stalled
     file forward. To look at it we need: the application number, the most recent letter
     or demand note, the site location, and the load applied for.'

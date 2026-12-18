@@ -24,6 +24,10 @@ sources:
   - https://www.mahadiscom.in/wp-content/uploads/2026/07/Circular_Supplementary_Revised-Guidelines-for-New-Conection_14792_13052025.pdf
 order: 0
 tag: MSEDCL
+cta:
+  h2: Applying for a new connection?
+  p: Tell us your site location and expected load so we can discuss the MSEDCL application.
+  svc: MSEDCL Load Sanction
 ---
 ## Key terms
 

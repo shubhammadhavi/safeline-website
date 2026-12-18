@@ -26,8 +26,8 @@ WA = "919372156520"
 # ---- Settings -------------------------------------------------------------
 RATE = 10000  # ₹ per day (8-hour shift, operator included) inside the Navi Mumbai zone
 MAX_H = 13  # working height of the machine we have today, metres
-# Google Ads conversion fired on a lead (form sent, call click, WhatsApp click) on these pages only.
-# Leave "" to use the site's ADS_CONVERSION from pages.py. Best: create a separate
+# Google Ads conversion fired on a lead (mail accepted) on these pages only.
+# Leave "" to use the site's ADS_CONVERSION from settings.py. Best: create a separate
 # "Boom lift lead" conversion action in Google Ads and paste its send_to value here.
 LIFT_ADS_CONVERSION = ""
 
@@ -410,7 +410,7 @@ def page_html(p, ext, mode, PG, header=None):
         .replace("__RATE__", str(RATE))
         .replace("__MAXH__", str(MAX_H))
         .replace("__DEPLOY__", "true" if mode == "deploy" else "false")
-        .replace("__CONV__", json.dumps(conv if mode == "deploy" else ""))
+        .replace("__CONV__", json.dumps(conv if mode == "deploy" and PG.ADS_CONVERSION_MODE == "leads" else ""))
         .replace("__KW__", json.dumps(KW_MAP))
         .replace("__MAIN__", "true" if p.get("main") else "false")
     )

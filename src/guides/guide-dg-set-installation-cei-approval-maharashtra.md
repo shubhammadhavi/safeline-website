@@ -23,6 +23,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 11
 tag: Compliance
+cta:
+  h2: Installing a generator?
+  p: Share the proposed DG rating and location to discuss installation and approvals.
+  svc: DG Sets
 ---
 ## 1. CPCB noise and exhaust norms
 

@@ -15,7 +15,7 @@ intro: Plants grow a machine at a time. The sanction does not, and nothing annou
   that keeps tripping.
 minutes: 5
 cta:
-  h2: Send twelve months of bills and we will tell you where you stand
+  h2: Is your sanctioned load sufficient?
   p: 'We handle MSEDCL load sanction and enhancement for HT and LT industrial consumers.
     To review your position we need: recent bills showing recorded maximum demand,
     the sanction letter or agreement if you have it, your current equipment list,

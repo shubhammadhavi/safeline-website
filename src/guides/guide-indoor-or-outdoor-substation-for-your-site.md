@@ -14,7 +14,7 @@ intro: On most industrial plots this is settled by how much land you can spare a
   civil work, the equipment choice and how the substation ages.
 minutes: 5
 cta:
-  h2: Send the plot layout and we will set it out
+  h2: Where should the substation go?
   p: 'We design and build both indoor and outdoor substations, with the civil requirements,
     ventilation, clearances and approvals. Send us: the plot layout with available
     space marked, the expected load in kVA, the supply voltage, the atmosphere at

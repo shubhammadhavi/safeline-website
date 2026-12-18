@@ -21,6 +21,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 13
 tag: HT & Substation
+cta:
+  h2: Comparing an RMU and a VCB panel?
+  p: Share your supply voltage and feeder arrangement.
+  svc: 22/11 kV RMU
 ---
 ## When a 22 kV RMU makes sense
 

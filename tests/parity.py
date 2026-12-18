@@ -36,6 +36,12 @@ def hashes(folder):
 
 
 def build(folder):
+    # Historical builds cannot use a lastmod later than their simulated date.
+    ledger = folder / "src/sitemap-dates.json"
+    dates = json.loads(ledger.read_text())
+    for entry in dates.values():
+        entry[1] = min(CLOCK[:10], entry[1])
+    ledger.write_text(json.dumps(dates))
     for mode in ("preview", "deploy"):
         subprocess.run(
             [sys.executable, "-B", "build.py", mode],
@@ -45,6 +51,17 @@ def build(folder):
             stdout=subprocess.DEVNULL,
         )
     return {name: hashes(folder / name) for name in ("site", "preview")}
+
+
+def expected_refresh(expected):
+    """Apply exact page and asset hashes for the content refresh, including timed variants."""
+    changes = json.loads((ROOT / "tests/refresh-hashes.json").read_text())
+    for path, variants in changes.items():
+        folder, name = path.split("/", 1)
+        digest = variants if isinstance(variants, str) else variants.get(CLOCK)
+        if digest:
+            expected[folder][name] = digest
+    return expected
 
 
 if __name__ == "__main__":
@@ -63,6 +80,8 @@ if __name__ == "__main__":
         copy_reference_inputs(folder / "src")
     result = build(folder)
     expected = json.loads(GOLD.read_text())
+    if folder.name == ".candidate":
+        expected_refresh(expected)
     changes = [
         f"{m}/{k}"
         for m, d in result.items()

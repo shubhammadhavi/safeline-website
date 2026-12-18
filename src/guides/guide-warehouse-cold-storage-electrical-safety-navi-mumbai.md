@@ -27,6 +27,10 @@ sources:
   - https://mahafireservice.gov.in
 order: 8
 tag: Compliance
+cta:
+  h2: Planning power for a warehouse?
+  p: Share the loads for refrigeration, lighting and handling equipment.
+  svc: Substation Work
 ---
 ## 1. Maharashtra Fire Act & Fire NOC requirements
 

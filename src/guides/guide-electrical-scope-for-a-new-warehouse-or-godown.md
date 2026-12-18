@@ -15,7 +15,7 @@ intro: Warehouses are built to a shell specification and fitted out later, which
   shell is being built, or they cost several times as much afterwards.
 minutes: 6
 cta:
-  h2: Send the shell drawings before the slab
+  h2: Plan warehouse services before the slab
   p: 'We design and build warehouse electrical installations – supply and sanction,
     substation, panels, distribution, lighting, earthing, yard works and approvals.
     Send us: the building and yard drawings, the intended use and tenant type if known,

@@ -16,13 +16,13 @@ intro: Substations are usually located on a site plan by whatever space is left 
   ten minutes before it is worth a redesign.
 minutes: 6
 cta:
-  h2: Send your site plan before the civil work starts
+  h2: Check your site plan before civil work begins
   p: 'We will mark the substation footprint, the delivery route, the trench line and
     the earth pit positions on it. To do that we need: your site layout, the sanctioned
     or expected load in kVA, your supply voltage, and where the supply enters the
     plot.'
   svc: Substation Work
-  btn: Send your site plan
+  btn: Request a site plan review
 sources:
 - - CEA (Measures relating to Safety and Electric Supply) Regulations, 2023 — Regulation
     45 and Chapter VI

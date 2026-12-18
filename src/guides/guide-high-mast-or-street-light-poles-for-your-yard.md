@@ -16,7 +16,7 @@ intro: For a large open area both will light it. The difference shows up in how 
   material, and what it takes to change a lamp.
 minutes: 5
 cta:
-  h2: Send the yard layout and what stands in it
+  h2: Planning a lighting layout?
   p: 'We design, supply, install and maintain high mast lighting and street light
     poles, including foundations, cabling, earthing and lowering gear. Send us: the
     yard or site layout with dimensions, what is stored or parked in it and how tall,

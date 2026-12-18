@@ -18,16 +18,11 @@ PHOTO = {
     "msedcl-load-sanction-navi-mumbai": "stock/transformer-yard",
     "electrical-inspector-approval-navi-mumbai": "stock/site-survey",
     "transformer-installation-navi-mumbai": "stock/transformer-yard",
-    "earthing-system-installation-navi-mumbai": "stock/concrete-work",
     "lt-panels-supplying-navi-mumbai": "stock/switchgear",
     "cable-tray-laying-installation-in-navi-mumbai": "cable-tray",
     "street-light-pole-light-installation-navi-mumbai": "light-pole",
     "truck-mounted-boom-lift-rental-service-for-industrial": "boom-lift",
     "high-mast-lighting": "high-mast",
-    "ht-lt-cable-upto-33kv": "electrician",
-    "22-11-kv-rmu": "switchgear",
-    "ht-joint-kit": "panel-testing",
-    "kiosk": "control-panel",
     "dg-set": "dg-set",
     "overhead-line-works": "linemen",
     "ev-charger-installation-navi-mumbai": "stock/ev-charger-station.jpg",
@@ -40,15 +35,10 @@ PHOTO_CAP = {
     "stock/engineers-drawings": "Engineers reviewing drawings at a construction site",
     "stock/transformer-yard": "Oil-filled power transformer with radiators at a substation",
     "stock/site-survey": "Surveyor using a total station on a project site",
-    "stock/concrete-work": "Workers placing concrete over steel reinforcement on site",
     "cable-tray": "Cable trays run along a ceiling alongside service pipes",
     "light-pole": "Tall lighting pole with a ring of LED floodlights",
     "boom-lift": "Workers at height on a boom lift platform",
     "high-mast": "High mast lighting tower with a ring of floodlights",
-    "electrician": "Electrician in a hard hat testing a wall-mounted connection with a meter",
-    "switchgear": "Control cabinets with DIN-rail modules and wiring",
-    "panel-testing": "Electrician testing contactors in a control panel with a meter probe",
-    "control-panel": "Industrial control panel with PLC, drives and terminal blocks",
     "dg-set": "Diesel generator set with its outdoor distribution panel",
     "linemen": "Linemen working on an overhead line pole with a pole-mounted transformer",
     "stock/ev-charger-station.jpg": "Public EV fast-charging station with cars charging",
@@ -61,6 +51,15 @@ GPHOTO = {
 }
 
 
+def service_photo(slug):
+    if slug == "ht-lt-cable-upto-33kv":
+        return "img/products/armoured-power-cables.jpg", "Armoured power cables"
+    photo = PHOTO.get(slug)
+    if not photo:
+        return None, ""
+    return "img/photos/" + photo + ("" if "." in photo else ".webp"), esc(PHOTO_CAP[photo])
+
+
 def u(slug):
     return slug + EXT
 
@@ -70,7 +69,7 @@ def fill(txt):
 
 
 esc = html.escape
-STEPS = render("steps")
+
 MBAR = render("mbar")
 OPTS = [s["name"] for s in S] + [
     "Power factor correction (APFC)",
@@ -95,7 +94,9 @@ SCRIPT = (
     .replace("__DEPLOY__", "true" if MODE == "deploy" else "false")
     .replace(
         "__LEAD__",
-        json.dumps(settings.ADS_CONVERSION if MODE == "deploy" and settings.ADS_CONVERSION_MODE == "leads" else ""),
+        json.dumps(
+            settings.ADS_CONVERSION if MODE == "deploy" and settings.ADS_CONVERSION_MODE == "leads" else ""
+        ),
     )
     + "</script>"
 )
@@ -104,7 +105,15 @@ TURNSTILE = (
     if (settings.TURNSTILE_SITE_KEY and MODE == "deploy")
     else '<div id="ts-box" data-sitekey=""></div>'
 )
-CONTACT = render("contact", options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy")
+
+
+def enquiry_form(dedicated=False):
+    return render(
+        "contact", options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy", dedicated=dedicated
+    )
+
+
+CONTACT = enquiry_form()
 # The Rent a Boom Lift landing page (boomlift.py) is listed among the services, right after
 # the Boom Lift Rental service page, in the Services menu, the footer and the services page.
 LIFT_AFTER = "truck-mounted-boom-lift-rental-service-for-industrial"
@@ -248,13 +257,21 @@ def simple_page(
         header=tophead(False),
         hero=hero,
         body=body,
-        contact=CONTACT if contact else "",
+        contact=enquiry_form(True) if slug == "contact" else CONTACT if contact else "",
         footer=FOOTER,
         bar=MBAR,
         script=SCRIPT,
         extra=extra_js,
     )
-    return page if contact else page.replace('href="#contact"', f'href="{HOME}#contact"')
+    if contact:
+        return page
+    destination = (
+        f"contact{EXT}#contact"
+        if slug in {"clients", "tools", "statuary", "blog", "calculators", "profile"}
+        or slug.startswith("guide-")
+        else f"{HOME}#contact"
+    )
+    return page.replace('href="#contact"', f'href="{destination}"')
 
 
 def band(inner, soft=False):

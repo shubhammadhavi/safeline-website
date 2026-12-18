@@ -16,7 +16,7 @@ intro: Taking over a shed or a plot with a working connection feels like one les
   else, and so, in a sense, does the liability.
 minutes: 5
 cta:
-  h2: Taking over a unit? Send the bill and the lease
+  h2: Taking over an existing connection?
   p: 'We handle MSEDCL name change, load sanction and enhancement, and will check
     the installation you are inheriting. Send us: a recent bill for the premises,
     the sale or lease document, the site location, and what you intend to run there.'

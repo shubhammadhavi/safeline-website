@@ -8,15 +8,14 @@ from components import (
     GPHOTO,
     LIFT_CTA,
     MBAR,
-    PHOTO,
     PHOTO_CAP,
     SCRIPT,
-    STEPS,
     client_logos_html,
     esc,
     faq_html,
     faq_ld,
     fill,
+    service_photo,
     tool_card,
     tophead,
     u,
@@ -24,6 +23,7 @@ from components import (
 from rendering import asset, render
 from schedule import FUTURE_GUIDES, PUB_GUIDES, pub_ts
 from seo import BIZ, head
+from service_steps import process
 from services import GROUPS, LOC, S
 from settings import EXT, HOME, MODE, SITE
 
@@ -57,6 +57,8 @@ def service_page(s):
         faq_ld(s["faq"]),
     ]
     name = esc(s["name"])
+    photo, caption = service_photo(s["slug"])
+    process_title, steps = process(s["name"])
     return (
         head(s["title"], s["meta"], canon, ld)
         + tophead(False)
@@ -68,8 +70,9 @@ def service_page(s):
             heading=esc(s["h1"]),
             intro=esc(s["intro"]),
             lift=LIFT_CTA if s["slug"] == "truck-mounted-boom-lift-rental-service-for-industrial" else "",
-            photo=PHOTO[s["slug"]] if "." in PHOTO[s["slug"]] else PHOTO[s["slug"]] + ".webp",
-            caption=esc(PHOTO_CAP[PHOTO[s["slug"]]]),
+            photo=photo,
+            caption=caption,
+            process_title=process_title,
             glance="".join((f"<li>{CHECK}<span>{esc(g)}</span></li>" for g in s["glance"])),
             sections=secs,
             location=LOC,
@@ -77,7 +80,7 @@ def service_page(s):
             faq=faq_html(s["faq"]),
             tool=tool_card(s["slug"]),
             others=others,
-            steps=STEPS,
+            steps=steps,
         )
         + CONTACT
         + "\n</main>\n"
@@ -149,7 +152,7 @@ def home_page():
         ("stock/switchgear.webp", "Industrial LT & HT switchgear panels"),
         ("stock/engineers-drawings.webp", "Engineers reviewing substation drawings & approvals"),
         ("stock/site-survey.webp", "Site survey and load inspection"),
-        ("stock/engineering-team.webp", "Safeline engineering & execution team"),
+        ("stock/engineering-team.webp", "Engineering team on site (representative image)"),
         ("stock/hv-switchgear-yard.jpg", "High-voltage switchgear installation"),
         ("stock/outdoor-transformer-unit.jpg", "Outdoor distribution transformer unit"),
         ("stock/electrical-switchgear-bay.jpg", "Electrical switchgear bay"),

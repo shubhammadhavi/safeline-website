@@ -14,7 +14,7 @@ async function check(browser,width,height) {
   const go=(slug,root='.candidate')=>page.goto(pathToFileURL(path.resolve(root,'preview',slug+'.html')).href)
   const text=selector=>page.locator(selector).innerText()
   const guide=fs.readdirSync('.baseline/preview').find(x=>x.startsWith('guide-')).slice(0,-5)
-  for (const slug of ['index','product','contact','blog',guide,'services','load-calculator','rent-boom-lift']) {
+  for (const slug of ['index','product','ht-lt-connection-check','power-factor-calculator','electrical-contractor-in-mumbai','load-calculator','rent-boom-lift','privacy-policy']) {
     // Require a byte-identical pair. Repeat fresh navigations for transient image rasterization.
     for(let attempt=1;attempt<=3;attempt++){
     let original
@@ -66,13 +66,39 @@ async function check(browser,width,height) {
   await page.click('#nav a[href="blog.html"]')
   await page.click('.scards-blog article a >> nth=0')
   assert(await page.isVisible('article.prose'))
+  for(const slug of ['product','contact','ht-lt-connection-check','power-factor-calculator','electrical-contractor-in-mumbai','load-calculator','clients','tools','statuary','calculators','blog',guide,'guide-earthing-testing','careers','services','ht-joint-kit','22-11-kv-rmu']){
+    await go(slug)
+    assert.equal(await page.locator('#f').count(),['product','contact','ht-lt-connection-check','power-factor-calculator','electrical-contractor-in-mumbai','load-calculator','services','ht-joint-kit','22-11-kv-rmu'].includes(slug)?1:0)
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' overflow')
+    await page.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})))
+    if(slug==='guide-earthing-testing'){
+      await page.click('.ctabox a.btn')
+      assert.equal(await page.inputValue('#s'),'Earthing System')
+      assert.match(await text('#contact h2 + p'),/earth/i)
+      assert.equal(await page.locator('#f').getAttribute('data-origin'),'/guide-earthing-testing.php')
+    }
+    if(slug==='statuary'){
+      await page.click('main a.btn-red')
+      assert.equal(await text('#contact h2'),'Request registration documents')
+      assert(!(await page.isVisible('#k')))
+      assert.equal(await page.inputValue('#s'),'Company profile / vendor registration documents')
+    }
+  }
   await go('rent-boom-lift')
   await page.click('#nx')
   assert.match(await text('#e1'),/Choose/)
   await page.locator('#jobs label').first().click()
   await page.fill('#hm','15')
   assert.match(await text('#fit'),/above/)
-  await go('contact')
+  await go('profile')
+  assert.equal(await page.locator('form, .gal').count(),0)
+  assert(await page.isVisible('.dir-photo'))
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.click('#contact a.btn-red')
+  assert.equal(await page.inputValue('#s'),'Company profile / vendor registration documents')
+  await go('profile')
+  await page.click('#contact a.btn-line')
+  assert.equal(await page.inputValue('#s'),'')
   await page.click('#f button[type=submit]')
   assert.equal(await page.locator('#f [aria-invalid=true]').count(),3)
   await page.fill('#n','Preview Test')
@@ -94,9 +120,67 @@ async function check(browser,width,height) {
   await page.close()
   console.log(width,'passed')
 }
+// Exercise production scripts without reaching the network, submitting mail or sending analytics.
+async function retryCheck(browser,lift){
+  const page=await browser.newPage()
+  page.setDefaultTimeout(5000)
+  const name=lift?'rent-boom-lift':'contact'
+  const site='.candidate/site/'
+  const html=fs.readFileSync(site+name+'.php','utf8')
+    .replace(/<\?php if \(time\(\) >= \d+\) \{ \?>[\s\S]*?<\?php \} \?>/g,'')
+  let attempts=0
+  const bodies=[]
+  await page.route('**/*',async route=>{
+    const r=route.request(),url=new URL(r.url())
+    if(url.host==='challenges.cloudflare.com')return route.fulfill({contentType:'application/javascript',body:
+      'window.turnstile={render:()=>1,getResponse:()=>"test",reset:()=>window.resets++};window.__tsReady()'})
+    if(url.host!=='test.invalid')return route.abort()
+    if(r.resourceType()==='document')return route.fulfill({contentType:'text/html',body:html})
+    if(r.method()==='POST'){
+      bodies.push(new URLSearchParams(r.postData()))
+      attempts++
+      return route.fulfill({json:attempts===1?{ok:false}:attempts===2?{ok:true,accepted:true}:{ok:true}})
+    }
+    return route.abort()
+  })
+  await page.addInitScript(()=>{
+    window.resets=0
+    window.counts=()=>[window.dataLayer.filter(x=>x.event==='generate_lead').length,
+      window.dataLayer.filter(x=>x[0]==='event'&&x[1]==='conversion').length]
+  })
+  await page.goto('https://test.invalid/'+name+'.php'+(lift?'':'?guide=guide-earthing-testing#contact'))
+  if(lift){
+    await page.locator('#jobs label').first().click()
+    await page.waitForSelector('#hm')
+    await page.click('#nx')
+    await page.selectOption('#ar',{index:1})
+    await page.click('#nx')
+  }
+  await page.fill(lift?'#nm':'#n','Local test')
+  await page.fill(lift?'#ph':'#p','9999999999')
+  assert.deepEqual(await page.evaluate(()=>window.counts()),[0,0])
+  for(let i=1;i<=3;i++){
+    await page.click(lift?'#nx':'#f button[type=submit]')
+    await page.waitForSelector('#done')
+    const title=await page.innerText('#done h3')
+    if(i===1) assert.match(title,/could not|WhatsApp/)
+    else assert.match(title,/received/)
+    assert.deepEqual(await page.evaluate(()=>window.counts()),i===1?[0,0]:[1,1])
+    if(i<3)await page.click(lift?'#again':'#edit')
+  }
+  assert.equal(attempts,3)
+  if(!lift){
+    assert.equal(await page.evaluate(()=>window.resets),3)
+    assert.equal(bodies[1].get('page'),'/guide-earthing-testing.php')
+    assert.match(bodies[1].get('message'),/Guide: .*earth/i)
+  }
+  await page.close()
+  console.log(name,'failure, retry, conversion and filtered submission passed')
+}
+
 async function run(){
   const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL,args:['--disable-gpu','--num-raster-threads=1','--disable-skia-runtime-opts']})
-  try{ for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
+  try{ await retryCheck(browser,false); await retryCheck(browser,true); for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
   finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

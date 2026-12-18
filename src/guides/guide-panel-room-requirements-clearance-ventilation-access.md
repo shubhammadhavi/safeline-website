@@ -14,7 +14,7 @@ intro: Panel rooms are drawn by architects and built by civil contractors, and t
   on an electrical project that cannot be fixed with money alone.
 minutes: 5
 cta:
-  h2: Send the room drawing before the walls go up
+  h2: Review the panel room before construction
   p: 'We design and build LT panels and set out the room requirements that go with
     them. Send us: the proposed panel room drawing, the panel schedule or load list,
     the transformer rating, and the site location – we will mark the clearances, entries,

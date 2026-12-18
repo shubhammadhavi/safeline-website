@@ -15,7 +15,7 @@ intro: Adding a machine to a plant whose panel has no spare way is a surprisingl
   is open to you is decided by the panel, not by preference.
 minutes: 6
 cta:
-  h2: Send a photo of the panel and its rating plate
+  h2: Considering a panel extension?
   p: 'We assess existing LT panels and extend, supplement or replace them, including
     the shutdown planning. Send us: a photo of the panel and its nameplate, the transformer
     rating, the new load you want to add, and how much shutdown time you can allow.'

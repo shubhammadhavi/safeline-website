@@ -6,7 +6,7 @@ import shutil
 import calcs as CL
 import pages as PG
 import settings
-from articles import blog_body, guide_page
+from articles import blog_body, contact_script, guide_page
 from careers import CAREERS_BODY, CAREERS_CSS, CAREERS_JS, JOBS, OPEN_JOBS, job_page
 from company import (
     NOTFOUND,
@@ -119,7 +119,7 @@ def build():
             for sl, t, d in CL.CALC_HUB
         )
         return band(
-            f'<div class="scards">{cards}</div><p class="meta" style="margin-top:20px">Free planning estimates. Our engineer confirms every figure after a site survey.</p>'
+            f'<div class="scards">{cards}</div><p class="meta" id="contact" style="margin-top:20px;scroll-margin-top:100px">Planning estimates only. <a href="contact{EXT}#contact" style="color:var(--acc)">Discuss your estimate with an engineer</a>.</p>'
         )
 
     write_page(
@@ -131,6 +131,7 @@ def build():
             "Free electrical calculators",
             "Quick planning tools for plant owners and engineers in Maharashtra.",
             hub_body(),
+            contact=False,
             crumb="Calculators",
         ),
     )
@@ -240,6 +241,7 @@ def build():
             "About Safeline Electricals",
             "A-Class Government licensed electrical contractor, established in 1997 in MIDC Taloja, Navi Mumbai.",
             about_body(),
+            contact=False,
             crumb="About us",
         ),
     )
@@ -252,6 +254,7 @@ def build():
             "Contact us",
             "Call, WhatsApp or email us, or send your requirement through the form below.",
             contact_body(),
+            extra_js=contact_script(),
             crumb="Contact",
         ),
     )
@@ -264,6 +267,7 @@ def build():
             "Our clients",
             "Government bodies, PSUs and private industry across Navi Mumbai, Mumbai, Thane and Raigad.",
             clients_body(),
+            contact=False,
             crumb="Clients",
         ),
     )
@@ -276,6 +280,7 @@ def build():
             "Statutory details",
             "Licences and registrations of Safeline Electricals, for vendor registration and tenders.",
             statutory_body(),
+            contact=False,
             crumb="Statutory details",
             mid=("About us", "profile"),
         ),
@@ -289,6 +294,7 @@ def build():
             "Tools & plant",
             "Equipment our teams use for installation, testing and maintenance.",
             tools_body(),
+            contact=False,
             crumb="Tools & plant",
             mid=("About us", "profile"),
         ),
@@ -314,6 +320,7 @@ def build():
             "Guides",
             "Practical guides for plant owners and engineers planning electrical work in Maharashtra.",
             blog_body(),
+            contact=False,
             crumb="Guides",
         ),
     )

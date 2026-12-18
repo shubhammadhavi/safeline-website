@@ -15,7 +15,7 @@ intro: DG sets are usually ordered on rating and delivered to a position chosen 
   and moving a set after installation is expensive.
 minutes: 5
 cta:
-  h2: Send the site plan before the set is despatched
+  h2: Review the site plan before dispatch
   p: 'We size, site, install, commission and maintain DG sets with changeover panels,
     earthing, fuel and exhaust arrangements and the approvals. Send us: the rating
     being considered, the proposed position on your site plan, what adjoins it, the

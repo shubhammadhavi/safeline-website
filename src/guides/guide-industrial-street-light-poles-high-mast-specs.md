@@ -24,6 +24,10 @@ sources:
   - https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf
 order: 16
 tag: Site Works
+cta:
+  h2: Planning outdoor lighting?
+  p: Share the area to be lit and the proposed pole heights.
+  svc: Street Light Poles
 ---
 ## Street light poles vs high mast towers
 

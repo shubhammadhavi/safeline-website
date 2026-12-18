@@ -18,4 +18,4 @@ $body = "New boom lift quote request\n\n"
  . "Page: " . f('page') . "\nTime: " . date('d M Y, H:i') . "\n";
 $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n";
 $ok = @mail(TO, "Boom lift quote: $area – $name", $body, $headers);
-echo json_encode(['ok' => (bool)$ok]);
+echo json_encode(['ok' => (bool)$ok, 'accepted' => (bool)$ok]);

@@ -15,7 +15,7 @@ intro: A fleet depot is not a society car park. The loads are larger, they run f
   a straightforward LT connection into a substation project.
 minutes: 6
 cta:
-  h2: Send the fleet profile, not just the charger count
+  h2: Planning charging for a fleet?
   p: 'We design and build the electrical infrastructure behind fleet and commercial
     charging – load studies, MSEDCL sanction or HT connection, substation, panels,
     cabling, earthing and approvals. Send us: the number and rating of chargers now

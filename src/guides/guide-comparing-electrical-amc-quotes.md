@@ -14,7 +14,7 @@ intro: AMC quotes are the hardest electrical quotes to compare, because what is 
   – they are simply buying different amounts of attention.
 minutes: 5
 cta:
-  h2: Send the quotes and we will normalise them
+  h2: Comparing AMC quotations?
   p: 'We will put competing AMC quotes on the same six lines so you can see what each
     one is actually buying, and quote on the same basis ourselves. Send us: the quotes
     you have, your site location, supply voltage and load, and a list of the main

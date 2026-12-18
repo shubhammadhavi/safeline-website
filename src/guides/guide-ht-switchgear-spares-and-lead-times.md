@@ -15,7 +15,7 @@ intro: 'Nobody buys HT spares enthusiastically. The case for them is simple: the
   is whether somebody ordered it two years ago.'
 minutes: 5
 cta:
-  h2: Send us the nameplate photos
+  h2: Need help identifying switchgear spares?
   p: 'We maintain, repair, retrofit and replace HT switchgear, and will work out your
     spares list and the lead times against your actual equipment. Send us: photos
     of the nameplates on your HT units, the site location, your supply voltage and

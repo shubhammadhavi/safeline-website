@@ -26,6 +26,10 @@ sources:
   - https://maitri.maharashtra.gov.in
 order: 5
 tag: MSEDCL
+cta:
+  h2: Setting up a plant in MIDC?
+  p: Tell us the industrial area and power demand for your new connection.
+  svc: MSEDCL Load Sanction
 ---
 ## Know your local MSEDCL jurisdiction
 

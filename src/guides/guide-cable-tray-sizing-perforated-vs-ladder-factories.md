@@ -23,6 +23,10 @@ sources:
   - https://www.recpdcl.in/assets/data/pdf/SPA_Hosakote_Appendix_E_19082025.pdf
 order: 17
 tag: Site Works
+cta:
+  h2: Sizing a cable tray?
+  p: Tell us the cable sizes, quantities and route length.
+  svc: Cable Tray
 ---
 ## Perforated vs ladder cable trays
 

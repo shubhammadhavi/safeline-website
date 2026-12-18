@@ -19,6 +19,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 12
 tag: HT & Substation
+cta:
+  h2: Planning an HT cable run?
+  p: Tell us the voltage, route length and number of joints.
+  svc: HT / LT Cable up to 33 kV
 ---
 ## IS 1255 trench depth and cushioning rules
 

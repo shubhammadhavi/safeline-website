@@ -24,6 +24,10 @@ sources:
   - https://www.mahadiscom.in/
 order: 19
 tag: MSEDCL
+cta:
+  h2: Planning an EV charging installation?
+  p: Tell us the number of chargers and the power available at your site.
+  svc: EV Charger Installation
 ---
 ## 1. AC vs DC chargers: what your electrical system actually sees
 

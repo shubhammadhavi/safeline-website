@@ -15,7 +15,7 @@ intro: Plants that have shed a line, changed process or simply over-applied at t
   every month – but cutting it is not risk-free either.
 minutes: 5
 cta:
-  h2: Send twelve months of bills
+  h2: Could lower contract demand save money?
   p: 'We review contract demand against actual recorded demand and handle the application
     either way. Send us: twelve months of bills showing recorded maximum demand, your
     sanction letter or agreement, your current equipment list, and anything you plan

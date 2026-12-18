@@ -24,6 +24,10 @@ sources:
   - https://www.mahadiscom.in/wp-content/uploads/2018/08/CoS_MSEDCL_2010.pdf
 order: 18
 tag: Quotes & Buying
+cta:
+  h2: Reviewing Safeline for a tender?
+  p: Request our company profile, licences and registration documents.
+  svc: Company profile / vendor registration documents
 ---
 ## 1. Verify statutory licences and permits
 

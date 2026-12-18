@@ -19,6 +19,10 @@ sources:
   - https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf
 order: 2
 tag: Testing
+cta:
+  h2: Need an earthing test?
+  p: Tell us how many earth pits you have and when they were last tested.
+  svc: Earthing System
 ---
 ## Why earthing matters
 

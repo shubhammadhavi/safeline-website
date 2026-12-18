@@ -24,6 +24,10 @@ sources:
   - https://services.bis.gov.in/tmp/PETD25426877_02112024_1.pdf
 order: 7
 tag: Maintenance
+cta:
+  h2: Preparing your plant for the monsoon?
+  p: Tell us which panels or outdoor equipment need inspection.
+  svc: Electrical AMC
 ---
 ## Why Navi Mumbai plants see more electrical faults in monsoon
 

@@ -28,7 +28,9 @@ BIZ = {
     "areaServed": ["Navi Mumbai", "Thane", "Raigad", "Mumbai"],
 }
 
-GSC = f'\n<meta name="google-site-verification" content="{settings.GSC_VERIFY}">' if settings.GSC_VERIFY else ""
+GSC = (
+    f'\n<meta name="google-site-verification" content="{settings.GSC_VERIFY}">' if settings.GSC_VERIFY else ""
+)
 GTM = (
     f"\n<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{settings.GTM_ID}');</script>"
     if settings.GTM_ID and MODE == "deploy"
@@ -39,11 +41,6 @@ if settings.ADS_ID and MODE == "deploy":
     ADS = (
         f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={settings.ADS_ID}"></script>'
         f"\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{settings.ADS_ID}');"
-        + (
-            f"gtag('event','conversion',{{'send_to':'{settings.ADS_CONVERSION}','transaction_id':''}});"
-            if settings.ADS_CONVERSION_MODE == "pageview"
-            else ""
-        )
         + "</script>"
     )
 

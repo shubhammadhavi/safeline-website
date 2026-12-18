@@ -25,6 +25,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 6
 tag: HT & Substation
+cta:
+  h2: Planning a 22 kV substation?
+  p: Share your sanctioned load and available space.
+  svc: Substation Work
 ---
 ## Where MSEDCL runs 22 kV networks
 

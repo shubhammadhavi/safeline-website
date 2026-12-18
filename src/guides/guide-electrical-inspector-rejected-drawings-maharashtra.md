@@ -14,12 +14,12 @@ intro: A returned drawing rarely means the installation is wrong. It usually mea
   almost always one of a short list – and knowing which one saves a fortnight.
 minutes: 6
 cta:
-  h2: File returned? Send us the objection letter
+  h2: Has the inspector returned your file?
   p: 'We prepare and submit drawings to the Electrical Inspector in Maharashtra and
     handle the resubmission. To take it up we need: the objection letter, your single-line
     diagram, the MSEDCL sanction letter, and the site location.'
   svc: Electrical Inspector Approval
-  btn: Send the objection letter
+  btn: Discuss the objection
 sources:
 - - Duties of the Electrical Inspector, CEI Maharashtra
   - https://ceimah.in/uploads/cie/gallery/media/about%20us%20-%20DutiesofElectricalInspector-1.pdf

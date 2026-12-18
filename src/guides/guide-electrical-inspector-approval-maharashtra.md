@@ -29,6 +29,10 @@ sources:
   - https://aaplesarkar.mahaonline.gov.in/en/Login/Certificate_Documents?ServiceId=6081
 order: 3
 tag: Compliance
+cta:
+  h2: Preparing for an inspection?
+  p: Tell us which drawings or approvals you still need.
+  svc: Electrical Inspector Approval
 ---
 ## The one thing most people get wrong
 

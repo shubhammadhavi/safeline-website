@@ -18,14 +18,14 @@ intro: Three quotes for the same substation can differ widely, and the gap is ra
   before you compare the bottom line.
 minutes: 7
 cta:
-  h2: Send us the quotes and the drawing
+  h2: Need help comparing quotations?
   p: 'We will tell you what each one has left out, and where two quotes are not comparing
     the same job. To quote the work ourselves we need five things: approximate load
     in kVA, the site location, your single-line diagram or layout if one exists, your
     present supply (LT, or HT at 11/22/33 kV), and your target date – our <a href="load-calculator{x}">load
     calculator</a> covers the first one.'
   svc: Substation Work
-  btn: Send your quotes for review
+  btn: Request a quotation review
 sources:
 - - CEA (Measures relating to Safety and Electric Supply) Regulations, 2023
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf

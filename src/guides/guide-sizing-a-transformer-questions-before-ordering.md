@@ -17,7 +17,7 @@ intro: A transformer is ordered once and lived with for twenty years. Get the ra
   the questions worth settling first.
 minutes: 6
 cta:
-  h2: Send your equipment list before the PO
+  h2: Check your transformer rating before ordering
   p: 'We size, supply, install, test and charge distribution transformers, and will
     check a proposed rating against your actual load. Send us: your equipment list
     with ratings, how much runs together, any planned expansion, your site location,

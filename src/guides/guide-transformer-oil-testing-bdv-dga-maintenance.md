@@ -21,6 +21,10 @@ sources:
   - https://cea.nic.in/wp-content/uploads/page/2025/09/Central_Electricity_Authority_Measures_relating_to_Safety_and_Electric_Supply_Regulations_2023.pdf
 order: 10
 tag: Testing
+cta:
+  h2: Scheduling transformer oil testing?
+  p: Tell us the transformer rating and when it was last tested.
+  svc: Electrical AMC
 ---
 ## IS 335 vs IS 1866: which standard applies
 

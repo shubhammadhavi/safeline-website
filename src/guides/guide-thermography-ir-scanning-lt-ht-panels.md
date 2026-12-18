@@ -22,6 +22,10 @@ sources:
   - https://mahafireservice.gov.in
 order: 15
 tag: Testing
+cta:
+  h2: Planning a thermal inspection?
+  p: Tell us which panels and switchgear need to be checked.
+  svc: Electrical AMC
 ---
 ## What IR scanning reveals without shutting down
 
