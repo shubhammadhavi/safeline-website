@@ -534,12 +534,13 @@ def simple_page(slug, title, meta, h1, intro, body, extra_js="", contact=True, c
     if mid: items.append({"@type":"ListItem","position":2,"name":mid[0],"item":SITE + mid[1] + ".php"})
     items.append({"@type":"ListItem","position":len(items)+1,"name":crumb or h1,"item":canon})
     ld = [BIZ, {"@type":"BreadcrumbList","itemListElement":items}] + (ld_extra or [])
-    page = head(title, meta, canon, ld) + tophead(False) + f"""
-<main id="top">
-<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    hero = "" if slug == "product" else f"""<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="{HOME}">Home</a> › {(f'<a href="{mid[1]}{EXT}">{esc(mid[0])}</a> › ') if mid else ''}{esc(crumb or h1)}</p><h1>{esc(h1)}</h1><p>{esc(intro)}</p></div>
 </div></section>
-{body}
+"""
+    page = head(title, meta, canon, ld) + tophead(False) + f"""
+<main id="top">
+{hero}{body}
 """ + (CONTACT if contact else "") + "\n</main>\n" + FOOTER + "\n" + MBAR + "\n" + SCRIPT + extra_js + "\n</body>\n</html>\n"
     if noindex: page = page.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
     return page if contact else page.replace('href="#contact"', f'href="{HOME}#contact"')
@@ -881,22 +882,52 @@ def tools_body():
 <div class="prose"><h2 style="margin-top:0">Testing instruments</h2>
 <p>Our teams carry their own testing equipment, including 5 meggers (insulation testers), 3 earth testers, 7 multimeters, 10 tong testers and 5 continuity testers – used for testing and commissioning, <a href="{u('earthing-system-installation-navi-mumbai')}">earthing tests</a> and <a href="{u('amc-electrical-contractors-navi-mumbai')}">AMC</a> visits.</p>
 <h2>Equipment on hire</h2><p>Our 13 m <a href="{u('truck-mounted-boom-lift-rental-service-for-industrial')}">truck-mounted boom lift</a> is available on rent with operator.</p></div></div>""")
+PRODUCT_CSS = """
+.catalog{padding:18px max(5vw,16px) 42px}
+.catalog-title{display:flex;align-items:center;gap:16px;margin-bottom:18px;line-height:1.3}
+.catalog-title h1{font-size:clamp(30px,3.5vw,46px);margin:0}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-link{display:flex;flex-direction:column;border:1px solid #cbd3cd;border-radius:11px;padding:3px;color:var(--ink);text-decoration:none}
+.product-link:hover,.product-link:focus-visible,.product-info:target{outline:2px solid #08751c;outline-offset:2px}
+.product-link span{position:relative;padding:8px 32px 10px 10px;font-size:15px;line-height:1.35;flex:1}
+.product-link strong{display:block;font:800 clamp(19px,1.8vw,25px)/1.2 Archivo,sans-serif;margin-bottom:2px}
+.product-link svg{position:absolute;right:8px;top:calc(50% - 12px);color:#08751c}
+.product-link img{width:100%;height:clamp(135px,min(18vw,calc(50svh - 190px)),245px);object-fit:cover;border-radius:8px}
+.product-details{margin-top:36px}
+.product-info{scroll-margin-top:100px;padding:18px;border:1px solid #dae2dc;border-radius:10px}
+.product-info h2{font-size:20px}
+.product-info .plist{columns:1}
+@media(max-width:800px){
+.catalog{padding:14px 10px 30px}
+.catalog-title{gap:10px;font-size:13px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-link span{font-size:12px;padding:6px 4px 8px}
+.product-link strong{font-size:clamp(15px,4vw,20px);padding-right:18px;min-height:2.4em}
+.product-link svg{width:17px;right:1px;top:4px}
+.product-link img{height:30vw}
+.product-details{grid-template-columns:1fr}
+}
+"""
+
 def product_body():
-    p_imgs = {
-        "Lighting": ("img/photos/stock/high-mast-lamp.jpg", "Industrial high-mast and outdoor LED lighting fixtures"),
-        "HT switchgear & protection": ("img/products/surge-arrester.jpg", "High-voltage surge arresters, RMUs and HT switchgear protection"),
-        "Power distribution": ("img/photos/stock/outdoor-transformer-unit.jpg", "Distribution transformers, LT panels, DG sets and HT/LT cables"),
-        "Poles, structures & earthing": ("img/photos/light-pole.webp", "Octagonal street light poles, RSJ poles and earthing systems"),
-    }
-    out = []
-    for g, items in PG.PRODUCTS:
-        li = "".join(f'<li>{f"""<a href="{u(sl)}">{esc(n)}</a>""" if sl else esc(n)}</li>' for n, sl in items)
-        im, alt = p_imgs[g]
-        out.append(
-            f'<div class="card2" style="overflow:hidden;padding:0">'
-            f'<img src="{im}" alt="{esc(alt)}" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover">'
-            f'<div style="padding:20px 22px 22px"><h2 style="font-size:20px">{esc(g)}</h2><ul class="plist" style="columns:1">{li}</ul></div></div>'
-        )
+    lighting, ht, power, poles = (items for _, items in PG.PRODUCTS)
+    categories = [
+        ("street", "Street lighting", "LED street light fixtures", "products/led-streetlight.jpg", lighting[:1]),
+        ("mast", "High-mast lighting", "Masts and floodlights", "photos/high-mast.webp", lighting[-1:]),
+        ("industrial", "Industrial lighting", "High bay and flameproof fittings", "photos/stock/high-mast-lamp.jpg", lighting[1:-1]),
+        ("switchgear", "HT switchgear", "Ring main units and protection", "photos/stock/electrical-switchgear-bay.jpg", ht),
+        ("distribution", "Power distribution", "Distribution equipment", "photos/stock/outdoor-transformer-unit.jpg", power),
+        ("poles", "Poles & earthing", "Steel structures and earthing", "photos/light-pole.webp", poles),
+    ]
+    cards, details = [], []
+    for key, title, subtitle, photo, items in categories:
+        cards.append(f"""<a class="product-link" href="#{key}">
+<span><strong>{esc(title)}</strong>{esc(subtitle)}
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/{photo}" alt=""></a>""")
+        links = [f'<a href="{u(sl)}">{esc(n)}</a>' if sl else esc(n) for n, sl in items]
+        li = "".join(f"<li>{link}</li>" for link in links)
+        details.append(f'<section class="product-info" id="{key}" tabindex="-1"><h2>{esc(title)}</h2><ul class="plist">{li}</ul></section>')
     featured = [
         ("img/products/dg-set.jpg", "Silent diesel generator (DG) sets"),
         ("img/products/armoured-power-cables.jpg", "HT & LT armoured power cables up to 33 kV"),
@@ -911,10 +942,13 @@ def product_body():
         f'<li><figure><img src="{im}" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>'
         for im, c in featured
     )
-    return band(f"""<div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))">{"".join(out)}</div>
+    return f"""<div class="catalog"><div class="wrap">
+<div class="catalog-title"><h1>Products</h1>Supply only or with installation</div>
+<div class="product-grid">{"".join(cards)}</div>
+<div class="product-grid product-details">{"".join(details)}</div>
 <h2 style="margin-top:44px">Featured equipment &amp; materials</h2>
 <ul class="gal">{gal}</ul>
-<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p>""")
+<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p></div></div>"""
 def guide_card(g):
     tag = PG.GUIDE_TAGS.get(g["slug"], "Guide")
     return (f'<article class="scard"><div><p class="meta"><span class="gtag">{esc(tag)}</span>{g["minutes"]} min read</p>'
@@ -1266,7 +1300,7 @@ W("statuary", simple_page("statuary", "Statutory Details & Registrations | Safel
 W("tools", simple_page("tools", "Tools & Plant | Safeline Electricals, Navi Mumbai", "List of tools, plant and testing equipment of Safeline Electricals: meggers, earth testers, crimping tools up to 400 sq mm, cable jacks, welding machines and a 13 m boom lift.",
   "Tools & plant", "Equipment our teams use for installation, testing and maintenance.", tools_body(), crumb="Tools & plant", mid=("About us","profile")))
 W("product", simple_page("product", "Electrical Products We Supply | Safeline Electricals, Navi Mumbai", "Electrical products supplied by Safeline Electricals: street light and FLP fittings, RMUs, HT metering kiosks, transformers, L.T. panels, DG sets, HT/LT cables, poles and chemical earthing.",
-  "Products we supply", "Electrical equipment and materials we supply, with or without installation.", product_body(), crumb="Products"))
+  "Products we supply", "Electrical equipment and materials we supply, with or without installation.", product_body(), crumb="Products").replace("</style>", PRODUCT_CSS + "</style>", 1))
 W("blog", simple_page("blog", "Guides for Electrical Projects in Maharashtra | Safeline Electricals", "Practical guides from Safeline Electricals: MSEDCL new connection and load sanction, choosing an HT or LT connection, and earthing testing for factories.",
   "Guides", "Practical guides for plant owners and engineers planning electrical work in Maharashtra.", blog_body(), crumb="Guides"))
 for g in BUILD_GUIDES:
@@ -1294,23 +1328,9 @@ import boomlift
 BOOMLIFT_PAGES = boomlift.build(OUT, EXT, MODE, PG, header=polish(tophead(False)))
 
 if MODE == "deploy":
-    from datetime import date
+    import sitemaps
     urls = [SITE] + [SITE + s["slug"] + ".php" for s in S] + [SITE + x + ".php" for x in EXTRA_PAGES] + [SITE + x + ".php" for x in BOOMLIFT_PAGES]
-    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>\n" for x in urls) + "</urlset>\n")
-    # Time-aware sitemap: a scheduled guide is listed only once it is actually live,
-    # so a crawler is never pointed at a page that is still returning 404.
-    sm = ['<?php header("Content-Type: application/xml; charset=UTF-8"); echo \'<?xml version="1.0" encoding="UTF-8"?>\' . "\\n"; ?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for x in [SITE] + [SITE + q["slug"] + ".php" for q in S] + [SITE + x + ".php" for x in EXTRA_PAGES if not x.startswith("guide-")]:
-        sm.append(f"  <url><loc>{x}</loc><lastmod>{date.today()}</lastmod></url>")
-    for g in ALL_GUIDES:
-        loc, lm = SITE + g["slug"] + ".php", pub_dt(g).strftime("%Y-%m-%d")
-        if pub_dt(g) <= NOW_IST:
-            sm.append(f"  <url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>")
-        else:
-            sm.append("<?php if (time() >= %d) { ?>  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n<?php } ?>" % (pub_ts(g), loc, lm))
-    open(os.path.join(OUT, "sitemap.php"), "w").write("\n".join(sm) + "\n")
+    sitemaps.write(OUT, SITE, urls, {SITE + g["slug"] + ".php": pub_dt(g) for g in ALL_GUIDES}, NOW_IST)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"# Safeline Electricals - search engines may crawl the whole site\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}sitemap.php\n")
     allr = dict(REDIRECTS); allr.update(PG.OLD_REDIRECTS)
     rules = (

@@ -20,10 +20,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test sitemap publication and modification dates
+        run: python3 src/test_sitemaps.py
+
       - name: Build site
         run: |
           cd src
           python3 build.py deploy
+          if ! git diff --quiet -- sitemap-dates.json; then
+            echo "::warning::Commit the rebuilt src/sitemap-dates.json to preserve changed page dates across scheduled builds."
+          fi
 
       - name: Deploy site/ via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

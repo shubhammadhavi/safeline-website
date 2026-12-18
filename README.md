@@ -23,6 +23,14 @@ python3 build.py preview   # writes ../preview (.html files, for local viewing)
 - Homepage layout, styles, contact details → `src/src_index.html`
 - Photos → `src/img/photos/stock/` (licensed Adobe Stock from the Safeline Drive folder; the editorial-use-only file is deliberately not used) and `src/img/photos/*.webp` (free Unsplash stock, marked "Representative image" – replace with real project photos)
 
+Commit `src/sitemap-dates.json` with content changes after running the deploy
+build. Fresh scheduled checkouts use it to remember the first build date of
+each revision (IST). It lives outside the uploaded folder. The initial dates
+preserve the previous sitemap values, preferring guide publication dates
+from the PHP sitemap. They are not independently verified historical dates.
+Run `python3 src/test_sitemaps.py` from the repository root to test both
+outputs (PHP execution requires the PHP CLI).
+
 ## Deploy
 
 1. Back up the current site on the server.

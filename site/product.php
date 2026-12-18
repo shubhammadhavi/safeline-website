@@ -300,6 +300,31 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
 @media(min-width:961px){aside{position:sticky;top:96px}}
 @media(max-width:960px){.sv-main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+
+.catalog{padding:18px max(5vw,16px) 42px}
+.catalog-title{display:flex;align-items:center;gap:16px;margin-bottom:18px;line-height:1.3}
+.catalog-title h1{font-size:clamp(30px,3.5vw,46px);margin:0}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-link{display:flex;flex-direction:column;border:1px solid #cbd3cd;border-radius:11px;padding:3px;color:var(--ink);text-decoration:none}
+.product-link:hover,.product-link:focus-visible,.product-info:target{outline:2px solid #08751c;outline-offset:2px}
+.product-link span{position:relative;padding:8px 32px 10px 10px;font-size:15px;line-height:1.35;flex:1}
+.product-link strong{display:block;font:800 clamp(19px,1.8vw,25px)/1.2 Archivo,sans-serif;margin-bottom:2px}
+.product-link svg{position:absolute;right:8px;top:calc(50% - 12px);color:#08751c}
+.product-link img{width:100%;height:clamp(135px,min(18vw,calc(50svh - 190px)),245px);object-fit:cover;border-radius:8px}
+.product-details{margin-top:36px}
+.product-info{scroll-margin-top:100px;padding:18px;border:1px solid #dae2dc;border-radius:10px}
+.product-info h2{font-size:20px}
+.product-info .plist{columns:1}
+@media(max-width:800px){
+.catalog{padding:14px 10px 30px}
+.catalog-title{gap:10px;font-size:13px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-link span{font-size:12px;padding:6px 4px 8px}
+.product-link strong{font-size:clamp(15px,4vw,20px);padding-right:18px;min-height:2.4em}
+.product-link svg{width:17px;right:1px;top:4px}
+.product-link img{height:30vw}
+.product-details{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -325,13 +350,31 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
  <a class="btn btn-red hq" href="#contact" data-svc="">Request a quote</a>
 </div></header>
 <main id="top">
-<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
- <div><p class="crumb"><a href="/">Home</a> › Products</p><h1>Products we supply</h1><p>Electrical equipment and materials we supply, with or without installation.</p></div>
-</div></section>
-<section class="band"><div class="wrap"><div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card2" style="overflow:hidden;padding:0"><img src="img/photos/stock/high-mast-lamp.jpg" alt="Industrial high-mast and outdoor LED lighting fixtures" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover"><div style="padding:20px 22px 22px"><h2 style="font-size:20px">Lighting</h2><ul class="plist" style="columns:1"><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street light fixtures</a></li><li>High bay light fittings</li><li>Flameproof (FLP) light fittings</li><li>Flameproof weatherproof LED well-glass fittings</li><li><a href="high-mast-lighting.php">High mast lighting</a></li></ul></div></div><div class="card2" style="overflow:hidden;padding:0"><img src="img/products/surge-arrester.jpg" alt="High-voltage surge arresters, RMUs and HT switchgear protection" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover"><div style="padding:20px 22px 22px"><h2 style="font-size:20px">HT switchgear &amp; protection</h2><ul class="plist" style="columns:1"><li><a href="22-11-kv-rmu.php">22/11 kV RMU (ring main unit)</a></li><li><a href="kiosk.php">Kiosk – HT metering unit</a></li><li><a href="ht-joint-kit.php">HT joint &amp; termination kits</a></li><li>DO fuses</li><li>Lightning arresters</li><li>GOD – gang operated disconnector</li></ul></div></div><div class="card2" style="overflow:hidden;padding:0"><img src="img/photos/stock/outdoor-transformer-unit.jpg" alt="Distribution transformers, LT panels, DG sets and HT/LT cables" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover"><div style="padding:20px 22px 22px"><h2 style="font-size:20px">Power distribution</h2><ul class="plist" style="columns:1"><li><a href="transformer-installation-navi-mumbai.php">Transformers</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. panels</a></li><li><a href="dg-set.php">DG sets</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT cable up to 33 kV</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable trays</a></li></ul></div></div><div class="card2" style="overflow:hidden;padding:0"><img src="img/photos/light-pole.webp" alt="Octagonal street light poles, RSJ poles and earthing systems" width="800" height="500" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover"><div style="padding:20px 22px 22px"><h2 style="font-size:20px">Poles, structures &amp; earthing</h2><ul class="plist" style="columns:1"><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street light poles</a></li><li><a href="overhead-line-works.php">RSJ poles</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Chemical earthing</a></li></ul></div></div></div>
+<div class="catalog"><div class="wrap">
+<div class="catalog-title"><h1>Products</h1>Supply only or with installation</div>
+<div class="product-grid"><a class="product-link" href="#street">
+<span><strong>Street lighting</strong>LED street light fixtures
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/products/led-streetlight.jpg" alt=""></a><a class="product-link" href="#mast">
+<span><strong>High-mast lighting</strong>Masts and floodlights
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/photos/high-mast.webp" alt=""></a><a class="product-link" href="#industrial">
+<span><strong>Industrial lighting</strong>High bay and flameproof fittings
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/photos/stock/high-mast-lamp.jpg" alt=""></a><a class="product-link" href="#switchgear">
+<span><strong>HT switchgear</strong>Ring main units and protection
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/photos/stock/electrical-switchgear-bay.jpg" alt=""></a><a class="product-link" href="#distribution">
+<span><strong>Power distribution</strong>Distribution equipment
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/photos/stock/outdoor-transformer-unit.jpg" alt=""></a><a class="product-link" href="#poles">
+<span><strong>Poles &amp; earthing</strong>Steel structures and earthing
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
+<img src="img/photos/light-pole.webp" alt=""></a></div>
+<div class="product-grid product-details"><section class="product-info" id="street" tabindex="-1"><h2>Street lighting</h2><ul class="plist"><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street light fixtures</a></li></ul></section><section class="product-info" id="mast" tabindex="-1"><h2>High-mast lighting</h2><ul class="plist"><li><a href="high-mast-lighting.php">High mast lighting</a></li></ul></section><section class="product-info" id="industrial" tabindex="-1"><h2>Industrial lighting</h2><ul class="plist"><li>High bay light fittings</li><li>Flameproof (FLP) light fittings</li><li>Flameproof weatherproof LED well-glass fittings</li></ul></section><section class="product-info" id="switchgear" tabindex="-1"><h2>HT switchgear</h2><ul class="plist"><li><a href="22-11-kv-rmu.php">22/11 kV RMU (ring main unit)</a></li><li><a href="kiosk.php">Kiosk – HT metering unit</a></li><li><a href="ht-joint-kit.php">HT joint &amp; termination kits</a></li><li>DO fuses</li><li>Lightning arresters</li><li>GOD – gang operated disconnector</li></ul></section><section class="product-info" id="distribution" tabindex="-1"><h2>Power distribution</h2><ul class="plist"><li><a href="transformer-installation-navi-mumbai.php">Transformers</a></li><li><a href="lt-panels-supplying-navi-mumbai.php">L.T. panels</a></li><li><a href="dg-set.php">DG sets</a></li><li><a href="ht-lt-cable-upto-33kv.php">HT / LT cable up to 33 kV</a></li><li><a href="cable-tray-laying-installation-in-navi-mumbai.php">Cable trays</a></li></ul></section><section class="product-info" id="poles" tabindex="-1"><h2>Poles &amp; earthing</h2><ul class="plist"><li><a href="street-light-pole-light-installation-navi-mumbai.php">Street light poles</a></li><li><a href="overhead-line-works.php">RSJ poles</a></li><li><a href="earthing-system-installation-navi-mumbai.php">Chemical earthing</a></li></ul></section></div>
 <h2 style="margin-top:44px">Featured equipment &amp; materials</h2>
 <ul class="gal"><li><figure><img src="img/products/dg-set.jpg" alt="Silent diesel generator (DG) sets" width="800" height="500" loading="lazy" decoding="async"><figcaption>Silent diesel generator (DG) sets</figcaption></figure></li><li><figure><img src="img/products/armoured-power-cables.jpg" alt="HT &amp; LT armoured power cables up to 33 kV" width="800" height="500" loading="lazy" decoding="async"><figcaption>HT &amp; LT armoured power cables up to 33 kV</figcaption></figure></li><li><figure><img src="img/products/cable-tray.jpg" alt="Perforated &amp; ladder GI cable trays" width="800" height="500" loading="lazy" decoding="async"><figcaption>Perforated &amp; ladder GI cable trays</figcaption></figure></li><li><figure><img src="img/photos/stock/electrical-switchgear-bay.jpg" alt="22/11 kV switchgear &amp; RMU bays" width="800" height="500" loading="lazy" decoding="async"><figcaption>22/11 kV switchgear &amp; RMU bays</figcaption></figure></li><li><figure><img src="img/photos/stock/hv-switchgear-yard.jpg" alt="Outdoor substation switchgear &amp; isolators" width="800" height="500" loading="lazy" decoding="async"><figcaption>Outdoor substation switchgear &amp; isolators</figcaption></figure></li><li><figure><img src="img/photos/stock/transformer-yard.webp" alt="Step-down power transformers" width="800" height="500" loading="lazy" decoding="async"><figcaption>Step-down power transformers</figcaption></figure></li><li><figure><img src="img/photos/stock/electrical-panel.jpg" alt="LT distribution &amp; APFC panels" width="800" height="500" loading="lazy" decoding="async"><figcaption>LT distribution &amp; APFC panels</figcaption></figure></li><li><figure><img src="img/photos/stock/overhead-line-worker.jpg" alt="RSJ poles &amp; overhead line hardware" width="800" height="500" loading="lazy" decoding="async"><figcaption>RSJ poles &amp; overhead line hardware</figcaption></figure></li></ul>
-<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p></div></section>
+<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p></div></div>
 <section class="band ct" id="contact"><div class="wrap">
  <div>
   <h2>Tell us about your requirement</h2>
@@ -359,7 +402,7 @@ aside li a:hover{color:var(--acc)}aside li a[aria-current]{font-weight:600;color
    </div>
    <div class="row"><label for="k">Approx. load (kVA)<input id="k" name="load" inputmode="decimal" placeholder="If known"></label><label for="t">Needed by<select id="t" name="timeline"><option value="">Select</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>Just planning</option></select></label></div><label for="h">How did you hear about us?<select id="h" name="source"><option value="">Select</option><option>Google search</option><option>Google Maps</option><option>IndiaMART / Justdial</option><option>Referral</option><option>Existing client</option><option>ChatGPT / AI assistant</option><option>Other</option></select></label><label for="m">Requirement<textarea id="m" name="message" placeholder="Scope, load (KVA), drawings or BOQ available, timeline"></textarea></label>
    <p class="err" id="err" role="alert"></p>
-   <div id="ts-box" data-sitekey=""></div><button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
+   <div id="ts-box" data-sitekey="0x4AAAAAAG0gkh8R6BvEy9LP"></div><button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
    <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy.php">privacy policy</a>.</p>
   </div>
   <div class="done" id="done" aria-live="polite">

@@ -1,6 +1,17 @@
 <?php header("Content-Type: application/xml; charset=UTF-8"); echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n"; ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://safelineelectricals.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/</loc><lastmod><?php $lm = '2026-12-18';
+if (time() >= 1797654600) $lm = '2026-12-19';
+if (time() >= 1797741000) $lm = '2026-12-20';
+if (time() >= 1797827400) $lm = '2026-12-21';
+if (time() >= 1797913800) $lm = '2026-12-22';
+if (time() >= 1798000200) $lm = '2026-12-23';
+if (time() >= 1798086600) $lm = '2026-12-24';
+if (time() >= 1798173000) $lm = '2026-12-25';
+if (time() >= 1798259400) $lm = '2026-12-26';
+if (time() >= 1798345800) $lm = '2026-12-27';
+if (time() >= 1798432200) $lm = '2026-12-28';
+if (time() >= 1798518600) $lm = '2026-12-29'; echo $lm; ?></lastmod></url>
   <url><loc>https://safelineelectricals.com/amc-electrical-contractors-navi-mumbai.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/electrical-substation-installation-navi-mumbai.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/liasoning-work-MSEDCL-PWD-navi-mumbai.php</loc><lastmod>2026-12-17</lastmod></url>
@@ -35,11 +46,57 @@
   <url><loc>https://safelineelectricals.com/clients.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/statuary.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/tools.php</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://safelineelectricals.com/product.php</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://safelineelectricals.com/blog.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/product.php</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://safelineelectricals.com/blog.php</loc><lastmod><?php $lm = '2026-12-18';
+if (time() >= 1797654600) $lm = '2026-12-19';
+if (time() >= 1797741000) $lm = '2026-12-20';
+if (time() >= 1797827400) $lm = '2026-12-21';
+if (time() >= 1797913800) $lm = '2026-12-22';
+if (time() >= 1798000200) $lm = '2026-12-23';
+if (time() >= 1798086600) $lm = '2026-12-24';
+if (time() >= 1798173000) $lm = '2026-12-25';
+if (time() >= 1798259400) $lm = '2026-12-26';
+if (time() >= 1798345800) $lm = '2026-12-27';
+if (time() >= 1798432200) $lm = '2026-12-28';
+if (time() >= 1798518600) $lm = '2026-12-29'; echo $lm; ?></lastmod></url>
   <url><loc>https://safelineelectricals.com/privacy-policy.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/electrical-supervisor-job-navi-mumbai.php</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://safelineelectricals.com/iti-electrician-job-navi-mumbai.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-boom-lift-or-scaffolding-for-shutdown-work.php</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-specifying-an-lt-panel-schedule-for-your-enquiry.php</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-sizing-a-transformer-questions-before-ordering.php</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-msedcl-application-returned-gaps-and-fixes.php</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-how-many-earth-pits-does-your-installation-need.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-substation-space-access-civil-work-requirements.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-electrical-inspector-rejected-drawings-maharashtra.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-industrial-electrical-amc-scope-checklist.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-electrical-project-documents-checklist-handover-maharashtra.php</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-compare-electrical-contractor-quotes-substation-factory.php</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-prequalify-a-class-electrical-contractor-maharashtra.php</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-cable-tray-sizing-perforated-vs-ladder-factories.php</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-industrial-street-light-poles-high-mast-specs.php</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-ev-charger-installation-msedcl-maharashtra.php</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-thermography-ir-scanning-lt-ht-panels.php</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-msedcl-load-enhancement-vs-new-connection.php</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-22kv-rmu-vs-vcb-panel-substation.php</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-22kv-ht-cable-laying-trenching-joint-kit-mistakes.php</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-dg-set-installation-cei-approval-maharashtra.php</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-transformer-oil-testing-bdv-dga-maintenance.php</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-msedcl-kvah-billing-power-factor-apfc-payback.php</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-warehouse-cold-storage-electrical-safety-navi-mumbai.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-monsoon-coastal-corrosion-electrical-checklist-navi-mumbai.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-22kv-supply-navi-mumbai-thane-substation.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-taloja-ttc-midc-msedcl-power-connection-checklist.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-truck-mounted-boom-lift-safety-uses.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-electrical-inspector-approval-maharashtra.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-earthing-testing.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-ht-vs-lt-connection.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/guide-msedcl-new-connection-load-sanction.php</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://safelineelectricals.com/rent-boom-lift.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/hydraulic-ladder-on-rent.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/sky-lift-on-rent.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/cherry-picker-on-rent.php</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://safelineelectricals.com/man-lift-on-rent.php</loc><lastmod>2026-12-17</lastmod></url>
 <?php if (time() >= 1798529400) { ?>  <url><loc>https://safelineelectricals.com/guide-electrical-work-in-a-midc-estate.php</loc><lastmod>2026-12-29</lastmod></url>
 <?php } ?>
 <?php if (time() >= 1798518600) { ?>  <url><loc>https://safelineelectricals.com/guide-builder-electrical-handover-residential-project.php</loc><lastmod>2026-12-29</lastmod></url>
@@ -124,38 +181,4 @@
 <?php } ?>
 <?php if (time() >= 1797654600) { ?>  <url><loc>https://safelineelectricals.com/guide-sanctioned-load-too-low-signs-and-penalties.php</loc><lastmod>2026-12-19</lastmod></url>
 <?php } ?>
-<?php if (time() >= 1797600600) { ?>  <url><loc>https://safelineelectricals.com/guide-boom-lift-or-scaffolding-for-shutdown-work.php</loc><lastmod>2026-12-18</lastmod></url>
-<?php } ?>
-<?php if (time() >= 1797589800) { ?>  <url><loc>https://safelineelectricals.com/guide-specifying-an-lt-panel-schedule-for-your-enquiry.php</loc><lastmod>2026-12-18</lastmod></url>
-<?php } ?>
-<?php if (time() >= 1797579000) { ?>  <url><loc>https://safelineelectricals.com/guide-sizing-a-transformer-questions-before-ordering.php</loc><lastmod>2026-12-18</lastmod></url>
-<?php } ?>
-<?php if (time() >= 1797568200) { ?>  <url><loc>https://safelineelectricals.com/guide-msedcl-application-returned-gaps-and-fixes.php</loc><lastmod>2026-12-18</lastmod></url>
-<?php } ?>
-<?php if (time() >= 1797514200) { ?>  <url><loc>https://safelineelectricals.com/guide-how-many-earth-pits-does-your-installation-need.php</loc><lastmod>2026-12-17</lastmod></url>
-<?php } ?>
-  <url><loc>https://safelineelectricals.com/guide-substation-space-access-civil-work-requirements.php</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-electrical-inspector-rejected-drawings-maharashtra.php</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-industrial-electrical-amc-scope-checklist.php</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-electrical-project-documents-checklist-handover-maharashtra.php</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-compare-electrical-contractor-quotes-substation-factory.php</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-prequalify-a-class-electrical-contractor-maharashtra.php</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-cable-tray-sizing-perforated-vs-ladder-factories.php</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-industrial-street-light-poles-high-mast-specs.php</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-ev-charger-installation-msedcl-maharashtra.php</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-thermography-ir-scanning-lt-ht-panels.php</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-msedcl-load-enhancement-vs-new-connection.php</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-22kv-rmu-vs-vcb-panel-substation.php</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-22kv-ht-cable-laying-trenching-joint-kit-mistakes.php</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-dg-set-installation-cei-approval-maharashtra.php</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-transformer-oil-testing-bdv-dga-maintenance.php</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-msedcl-kvah-billing-power-factor-apfc-payback.php</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-warehouse-cold-storage-electrical-safety-navi-mumbai.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-monsoon-coastal-corrosion-electrical-checklist-navi-mumbai.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-22kv-supply-navi-mumbai-thane-substation.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-taloja-ttc-midc-msedcl-power-connection-checklist.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-truck-mounted-boom-lift-safety-uses.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-electrical-inspector-approval-maharashtra.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-earthing-testing.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-ht-vs-lt-connection.php</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://safelineelectricals.com/guide-msedcl-new-connection-load-sanction.php</loc><lastmod>2026-12-01</lastmod></url>
+</urlset>
