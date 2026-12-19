@@ -33,13 +33,35 @@ async function check(browser,width,height) {
         await Promise.all([...document.images].map(async i=>{
           i.loading='eager'
           await i.decode()
-          if (!i.naturalWidth || i.getBoundingClientRect().right>innerWidth+1 && i.closest('.product-link')) throw Error(i.src)
+          if (!i.naturalWidth || i.getBoundingClientRect().right>innerWidth+1 && i.closest('.product-grid')) throw Error(i.src)
         }))
       })
       if(slug==='product'){
-        const card=page.locator('.product-link').first()
-        await card.hover()
-        assert.equal(await card.evaluate(e=>getComputedStyle(e).outlineStyle),'solid')
+        if(root==='.candidate'){
+          const cards=page.locator('.product-info')
+          assert.equal(await cards.count(),9)
+          assert.equal(await cards.locator('li').count(),30)
+          assert.equal(await page.locator('.credits li').count(),9)
+          const photos=await cards.locator('img').evaluateAll(images=>images.map(i=>{
+            const rect=i.getBoundingClientRect()
+            return [i.src,rect.width,rect.height,rect.top]
+          }))
+          assert.equal(new Set(photos.map(i=>i[0])).size,9)
+          assert.equal(photos.filter(i=>i[3]===photos[0][3]).length,width>960?3:width>580?2:1)
+          for(const [,w,h] of photos)assert(w>0 && Math.abs(w/h-1.5)<0.01)
+          for(const id of ['street','mast','industrial','switchgear','distribution','poles']){
+            assert.equal(await page.locator('#'+id).count(),1)
+          }
+          await cards.first().hover()
+          assert.equal(await cards.first().evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(9, 128, 53)')
+          await page.locator('.credits summary').click()
+          assert(await page.locator('.credits li').first().isVisible())
+          assert.match(await text('#contact'),/quote for supply alone/)
+        }
+        // Compare unchanged navigation, form and footer around the redesigned catalogue.
+        await page.addStyleTag({content:'.catalog,#contact h2 + p{display:none!important}'})
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+        await page.mouse.move(0,0)
       }
       await page.waitForTimeout(150)
       const shot=await page.screenshot({fullPage:true,animations:'disabled'})
@@ -57,6 +79,10 @@ async function check(browser,width,height) {
     }
   }
   await page.setViewportSize({width,height})
+  await go('product')
+  await page.locator('.catalog .btn').click()
+  assert(page.url().endsWith('#contact'))
+  assert.equal(await page.locator('#s').inputValue(),'Product supply')
   await go('index')
   if(await page.isVisible('#menu'))await page.click('#menu')
   await page.click('#ddb')

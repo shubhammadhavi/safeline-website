@@ -107,9 +107,9 @@ TURNSTILE = (
 )
 
 
-def enquiry_form(dedicated=False):
+def enquiry_form(dedicated=False, products=False):
     return render(
-        "contact", options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy", dedicated=dedicated
+        "contact", products=products, options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy", dedicated=dedicated
     )
 
 
@@ -257,7 +257,8 @@ def simple_page(
         header=tophead(False),
         hero=hero,
         body=body,
-        contact=enquiry_form(True) if slug == "contact" else CONTACT if contact else "",
+        contact=enquiry_form(dedicated=slug == "contact", products=slug == "product")
+        if slug in ("contact", "product") else CONTACT if contact else "",
         footer=FOOTER,
         bar=MBAR,
         script=SCRIPT,

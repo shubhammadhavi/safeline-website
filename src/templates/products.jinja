@@ -1,7 +1,25 @@
 <div class="catalog"><div class="wrap">
-<div class="catalog-title"><h1>Products</h1>Supply only or with installation</div>
-<div class="product-grid">{{ cards }}</div>
-<div class="product-grid product-details">{{ details }}</div>
-<h2 style="margin-top:44px">Featured equipment &amp; materials</h2>
-<ul class="gal">{{ gallery }}</ul>
-<p style="margin-top:26px"><a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a></p></div></div>
+<div class="catalog-title"><h1>Products</h1></div>
+<div class="product-grid">
+{% for category in categories %}
+<section class="product-info" id="{{ category.key }}" tabindex="-1">
+<img src="img/products/{{ category.image }}" alt="{{ category.alt|e }}" width="900" height="600">
+<h2>{{ category.title|e }}</h2>
+<ul class="plist">
+{% for name, slug in category.products %}
+<li{% if slug == "high-mast-lighting" %} id="mast"{% endif %}>{% if slug %}<a href="{{ u(slug) }}">{{ name|e }}</a>{% else %}{{ name|e }}{% endif %}</li>
+{% endfor %}
+</ul></section>
+{% endfor %}
+</div>
+<p class="ev"><a href="{{ u('ev-charger-installation-navi-mumbai') }}">EV charging stations and installation →</a></p>
+<details class="credits"><summary>Photo credits</summary>
+Illustrative images from Wikimedia Commons, resized and cropped to fit where needed. Adapted images retain their original licences.
+<ul>
+{% for category in categories %}
+{% set source, author, licence, label = category.credit %}
+<li>{{ category.title|e }} · <a href="{{ source|e }}">{{ author|e }}</a> · <a href="{{ licence|e }}">{{ label|e }}</a></li>
+{% endfor %}
+</ul></details>
+<a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a>
+</div></div>
