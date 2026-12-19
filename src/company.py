@@ -85,65 +85,7 @@ PRODUCT_CSS = asset("product.css")
 
 
 def product_body():
-    lighting, ht, power, poles = (items for _, items in PG.PRODUCTS)
-    categories = [
-        (
-            "street",
-            "Street lighting",
-            "LED street light fixtures",
-            "products/led-streetlight.jpg",
-            lighting[:1],
-        ),
-        ("mast", "High-mast lighting", "Masts and floodlights", "photos/high-mast.webp", lighting[-1:]),
-        (
-            "industrial",
-            "Industrial lighting",
-            "High bay and flameproof fittings",
-            "photos/stock/high-mast-lamp.jpg",
-            lighting[1:-1],
-        ),
-        (
-            "switchgear",
-            "HT switchgear",
-            "Ring main units and protection",
-            "photos/stock/electrical-switchgear-bay.jpg",
-            ht,
-        ),
-        (
-            "distribution",
-            "Power distribution",
-            "Distribution equipment",
-            "photos/stock/outdoor-transformer-unit.jpg",
-            power,
-        ),
-        ("poles", "Poles & earthing", "Steel structures and earthing", "photos/light-pole.webp", poles),
-    ]
-    cards, details = [], []
-    for key, title, subtitle, photo, items in categories:
-        cards.append(f"""<a class="product-link" href="#{key}">
-<span><strong>{esc(title)}</strong>{esc(subtitle)}
-<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
-<img src="img/{photo}" alt=""></a>""")
-        links = [f'<a href="{u(sl)}">{esc(n)}</a>' if sl else esc(n) for n, sl in items]
-        li = "".join(f"<li>{link}</li>" for link in links)
-        details.append(
-            f'<section class="product-info" id="{key}" tabindex="-1"><h2>{esc(title)}</h2><ul class="plist">{li}</ul></section>'
-        )
-    featured = [
-        ("img/products/dg-set.jpg", "Silent diesel generator (DG) sets"),
-        ("img/products/armoured-power-cables.jpg", "HT & LT armoured power cables up to 33 kV"),
-        ("img/products/cable-tray.jpg", "Perforated & ladder GI cable trays"),
-        ("img/photos/stock/electrical-switchgear-bay.jpg", "22/11 kV switchgear & RMU bays"),
-        ("img/photos/stock/hv-switchgear-yard.jpg", "Outdoor substation switchgear & isolators"),
-        ("img/photos/stock/transformer-yard.webp", "Step-down power transformers"),
-        ("img/photos/stock/electrical-panel.jpg", "LT distribution & APFC panels"),
-        ("img/photos/stock/overhead-line-worker.jpg", "RSJ poles & overhead line hardware"),
-    ]
-    gal = "".join(
-        f'<li><figure><img src="{im}" alt="{esc(c)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure></li>'
-        for im, c in featured
-    )
-    return render("products", cards="".join(cards), details="".join(details), gallery=gal)
+    return render("products", categories=PG.PRODUCTS, u=u)
 
 
 PRIVACY = render("privacy", updated=PG.UPDATED)
