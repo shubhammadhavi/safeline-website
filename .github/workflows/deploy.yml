@@ -34,6 +34,7 @@ jobs:
           ruff check src tests ops
           npm run lint
           python -m pytest -q
+          bash tests/quota.sh
       - uses: actions/checkout@v4
         with:
           ref: 969b41debce0266e91d8306662a5d36992d70680
@@ -98,7 +99,33 @@ jobs:
           test -s staging/site/.htaccess
           test -s staging/site/index.php
           test ! -e staging/site/turnstile-secret.php
+      - name: Stage last successful main release before upload
+        id: previous
+        continue-on-error: true
+        if: ${{ !inputs.rollback_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=100" |
+            jq -r '[.workflow_runs[] | select(.event == "push" or .event == "schedule" or .event == "workflow_dispatch")] | max_by(.updated_at) | .id // empty')
+          if [ -z "$previous" ]; then
+            echo "::warning::No successful main release available for rollback"
+            exit 0
+          fi
+          if ! gh run download "$previous" --name verified-site --dir previous; then
+            echo "::warning::No restorable artifact for run $previous. Automatic restore unavailable"
+            exit 0
+          fi
+          tar -xzf previous/release.tar.gz -C previous
+          test -s previous/site/index.php
+          test -s previous/site/.htaccess
+          test ! -e previous/site/turnstile-secret.php
+          bash ops/health.sh
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "Rollback source $previous"
       - name: Deploy site/ via FTP
+        id: upload
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -110,7 +137,28 @@ jobs:
             **/.git*
             **/.DS_Store
 
-      - run: python ops/smoke.py
+      - name: Check deployed pages with retries
+        id: health
+        run: bash ops/health.sh
+      - name: Restore previous verified release
+        if: failure() && steps.health.outcome == 'failure' && steps.upload.outcome == 'success' && steps.previous.outcome == 'success' && steps.previous.outputs.ready == 'true'
+        id: restore
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./previous/site/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.DS_Store
+
+      - name: Verify restored pages and retain failure alert
+        if: failure() && steps.restore.outcome == 'success'
+        run: |
+          bash ops/health.sh
+          echo "::error::Deployment failed. Previous release restored and checked."
       - name: Notify owner via email
         if: ${{ !inputs.rollback_run }}
         env:

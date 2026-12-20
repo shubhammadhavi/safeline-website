@@ -1,4 +1,5 @@
 {
+  "site/quota.php": "35e8ec4e3400b57750d7102ea4a30b57834fe437b178df429acda2950a3db8c5",
   "preview/22-11-kv-rmu.html": "b36c9a99d65c00df53b3adc88c3c94a0383c92fb9749ac8b92d0f55672616cf3",
   "preview/404.html": "2bd3cc150c429a7910da027bce5c815564a0145ba0bd708d404cd0566012e455",
   "preview/amc-electrical-contractors-navi-mumbai.html": "56eabc3d1e74c3c49995e928d59b199dbb5c39217f7a6781c551387f82ee6688",
@@ -623,7 +624,7 @@
   },
   "site/kiosk.php": "cc14ceba3fdcd8c64119fae7683726a649c08e3757a92103e1b6efe48e844330",
   "site/liasoning-work-MSEDCL-PWD-navi-mumbai.php": "fe9e8768b4cdff03ba1ff59a7bce8e3b6035831681a42d02c361e1341010b58a",
-  "site/lift-quote.php": "2b1df8b2be6536408a5e2573ff5f811c2536917d62a7e84e2b4607c47a72d7e2",
+  "site/lift-quote.php": "d7698e1071bf919417d5633aa83ff013b4827ceef7fcea8fd985cbf1826e2de4",
   "site/load-calculator.php": "99ce61d1ebeb232a97b1b89f40bc4fc4877fe122ef8460e5939dae15fdbb4385",
   "site/lt-panels-supplying-navi-mumbai.php": "b3b39eb000b84ba77a4794e3363014c42f3f1b5086d2ebfa19b304554eea16ee",
   "site/man-lift-on-rent.php": "5521703e716118c8123c1a662f3170acdd1278773cfbaaaad0c268b93ef1fc99",
@@ -634,7 +635,7 @@
   "site/product.php": "ab75b4ae79afc3d10288f2bec40a9fb5ced0ea560e87cc3db6f2f2aa8e1f9cb4",
   "site/profile.php": "e53f5e976cd2ad97cad4a284b2e8fd62cd32c17ef8ee2be31ba51241446a7c53",
   "site/rent-boom-lift.php": "8129a0d414aede88ae0b6ee702787d3af4c8e231d0e932ae0eca778cae954a9c",
-  "site/send.php": "2abe2736314b72a9384b65cd1dc04ac3ac811584d0a0f6ebf41ac9cd81880c95",
+  "site/send.php": "c97938c5a5b12f651b4340c39e8d03f594bb6240b975f26d057f88432766249d",
   "site/services.php": "36fb3ff66dfc33dadecd69f486b9c0724bf1e21a29296036a7c33ff299e38102",
   "site/sitemap.php": {
     "2026-12-18T12:59:59": "db10704e151687a4354a73d988dc6a97edc40a2d0154ad8b1c5f2cb643176d05",
