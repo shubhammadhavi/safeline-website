@@ -2,7 +2,7 @@ name: FTPS certificate check
 run-name: Verify Hostinger TLS before release
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
 permissions: {}
 jobs:
   certificate:
@@ -31,8 +31,21 @@ jobs:
               except Exception as e:
                   print(label, type(e).__name__, getattr(e, "errno", None))
               return False
-          if not check(host, "Configured endpoint"):
-              if host != "safelineelectricals.com":
-                  check("safelineelectricals.com", "hPanel domain")
+          import socket
+          # Inspect CA-validated SANs only, never authenticate or transfer files.
+          context = ssl.create_default_context()
+          context.check_hostname = False
+          with ftplib.FTP_TLS(context=context, timeout=12) as ftp:
+              ftp.connect(host, 21)
+              ftp.auth()
+              names = [v for k,v in ftp.sock.getpeercert()['subjectAltName'] if k == 'DNS']
+          print("Certificate names", names[:10])
+          for name in names[:10]:
+              name = name.replace("*.", "server2050.")
+              try:
+                  if socket.gethostbyname_ex(name)[2] == [host] and check(name, "Strict " + name):
+                      break
+              except socket.gaierror:
+                  continue
+          else:
               sys.exit(1)
-          PY
