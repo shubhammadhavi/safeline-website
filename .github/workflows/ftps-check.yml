@@ -1,11 +1,12 @@
 name: FTPS certificate check
 run-name: Verify Hostinger TLS before release
 on:
-  push:
-    branches: [codex/ftps-check-9857eff]
+  pull_request:
+    types: [opened]
 permissions: {}
 jobs:
   certificate:
+    if: github.head_ref == 'codex/ftps-check-9857eff' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
