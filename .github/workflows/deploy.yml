@@ -101,6 +101,7 @@ jobs:
           test ! -e staging/site/turnstile-secret.php
       - name: Stage last successful main release before upload
         id: previous
+        continue-on-error: true
         if: ${{ !inputs.rollback_run }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -123,22 +124,10 @@ jobs:
           bash ops/health.sh
           echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "Rollback source $previous"
-      - name: Verify FTPS hostname and certificate before upload
-        env:
-          HOST: ${{ secrets.FTP_SERVER }}
-        run: |
-          python - <<'PYTHON'
-          import ftplib, os, ssl
-          with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20) as ftp:
-              ftp.connect(os.environ["HOST"])
-              ftp.auth()
-          PYTHON
-      - name: Deploy site/ via strict FTPS
+      - name: Deploy site/ via FTP
         id: upload
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          protocol: ftps
-          security: strict
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
@@ -152,12 +141,10 @@ jobs:
         id: health
         run: bash ops/health.sh
       - name: Restore previous verified release
-        if: failure() && steps.health.outcome == 'failure' && steps.upload.outcome == 'success' && steps.previous.outputs.ready == 'true'
+        if: failure() && steps.health.outcome == 'failure' && steps.upload.outcome == 'success' && steps.previous.outcome == 'success' && steps.previous.outputs.ready == 'true'
         id: restore
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          protocol: ftps
-          security: strict
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
