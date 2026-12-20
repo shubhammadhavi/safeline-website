@@ -32,20 +32,19 @@ jobs:
                   print(label, type(e).__name__, getattr(e, "errno", None))
               return False
           import socket
-          # Inspect CA-validated SANs only, never authenticate or transfer files.
-          context = ssl.create_default_context()
-          context.check_hostname = False
-          with ftplib.FTP_TLS(context=context, timeout=12) as ftp:
-              ftp.connect(host, 21)
-              ftp.auth()
-              names = [v for k,v in ftp.sock.getpeercert()['subjectAltName'] if k == 'DNS']
-          print("Certificate names", names[:10])
-          for name in names[:10]:
-              name = name.replace("*.", "server2050.")
+          names = ["srv2050.hstgr.io", "server2050.hstgr.io"]
+          try:
+              ptr = socket.gethostbyaddr(host)[0]
+              if ptr.endswith(".hstgr.io"):
+                  names.insert(0, ptr)
+          except OSError:
+              pass
+          for name in dict.fromkeys(names):
               try:
-                  if socket.gethostbyname_ex(name)[2] == [host] and check(name, "Strict " + name):
+                  if host in socket.gethostbyname_ex(name)[2] and check(name, "Strict " + name):
                       break
               except socket.gaierror:
                   continue
           else:
-              sys.exit(1)
+              sys.exit("No verified Hostinger name matched")
+          PY
