@@ -17,5 +17,7 @@ $body = "New boom lift quote request\n\n"
  . "From Google Ads: " . ($gclid !== '' ? "yes (click id $gclid)" : "no / unknown") . "\nCampaign: " . f('campaign', 300) . "\n"
  . "Page: " . f('page') . "\nTime: " . date('d M Y, H:i') . "\n";
 $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n";
+require_once __DIR__ . '/quota.php';
+enforceEnquiryQuota();
 $ok = @mail(TO, "Boom lift quote: $area – $name", $body, $headers);
 echo json_encode(['ok' => (bool)$ok, 'accepted' => (bool)$ok]);

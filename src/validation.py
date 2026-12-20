@@ -22,7 +22,7 @@ def validate(
     pages = {}
     for file in folder.glob("*.php"):
         html = file.read_text()
-        if file.name in {"send.php", "notify-deploy.php", "lift-quote.php", "sitemap.php"}:
+        if file.name in {"quota.php", "send.php", "notify-deploy.php", "lift-quote.php", "sitemap.php"}:
             continue
         name = file.name
         pages[name] = html

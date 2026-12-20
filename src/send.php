@@ -8,12 +8,10 @@ const TO = 'safelineelectricals@gmail.com';
 // GitHub). Create turnstile-secret.php in the same folder on the server with:
 //   <?php define('TURNSTILE_SECRET', '0x4AAA...');
 // or set a TURNSTILE_SECRET environment variable. With neither, the Turnstile
-// check is skipped and the form keeps working as before.
+// strict check returns 503.
 const TURNSTILE_STRICT = true;  // true = reject a failed/absent captcha outright.
                                  // false = deliver it, subject tagged [SPAM?].
 const MIN_FILL_SECONDS = 3;      // faster than this = a script, not a person.
-const MAX_PER_IP_HOUR  = 6;      // submissions allowed from one IP per hour.
-
 header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
 
@@ -33,15 +31,6 @@ $name = f('name', 100); $phone = f('phone', 30); $service = f('service', 120);
 if ($name === '' || $service === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) { http_response_code(400); echo '{"ok":false}'; exit; }
 $email = filter_var(f('email', 120), FILTER_VALIDATE_EMAIL) ?: '';
 
-// 3. Rate limit per IP (counted only once a submission is well-formed).
-if ($ip !== '') {
-    $f = sys_get_temp_dir() . '/sl_rate_' . md5($ip);
-    $hits = array_filter(array_map('intval', explode(',', @file_get_contents($f) ?: '')),
-                         fn($t) => $t > time() - 3600);
-    if (count($hits) >= MAX_PER_IP_HOUR) { $ok_quiet(); }
-    $hits[] = time();
-    @file_put_contents($f, implode(',', $hits), LOCK_EX);
-}
 $company = f('company', 120);
 $message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
 
@@ -99,5 +88,7 @@ $subject = ($suspect ? '[SPAM?] ' : '') . "Website enquiry: $service – $name";
 $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n"
  . ($email && !$suspect ? "Reply-To: $email\r\n" : '')
  . 'X-Safeline-Score: ' . $score . "\r\n";
+require_once __DIR__ . '/quota.php';
+enforceEnquiryQuota();
 $ok = @mail(TO, $subject, $body, $headers);
 echo json_encode(['ok' => (bool)$ok, 'accepted' => (bool)$ok]);

@@ -83,7 +83,7 @@ def build():
     from validation import unique, validate
 
     unique(
-        ["index", "404", "send", "sitemap", "notify-deploy", "lift-quote", "turnstile-secret"]
+        ["index", "404", "send", "quota", "sitemap", "notify-deploy", "lift-quote", "turnstile-secret"]
         + [s["slug"] for s in S]
         + STATIC_PAGES
         + [j["slug"] for j in JOBS]
@@ -421,6 +421,7 @@ def build():
         )
         shutil.copy(os.path.join(os.path.dirname(__file__), "send.php"), OUT)
         shutil.copy(os.path.join(os.path.dirname(__file__), "notify-deploy.php"), OUT)
+        shutil.copy(Path(__file__).with_name("quota.php"), OUT)
         validate(
             Path(OUT),
             NOW_IST.date(),
