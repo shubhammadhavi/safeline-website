@@ -1,0 +1,36 @@
+name: FTPS certificate check
+on:
+  push:
+    branches: [codex/ftps-check-9857eff]
+permissions: {}
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify explicit TLS on port 21 without authentication
+        env:
+          HOST: ${{ secrets.FTP_SERVER }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, os, ssl, sys
+          host = os.environ["HOST"]
+          if not host:
+              sys.exit("Missing FTP_SERVER")
+          def check(endpoint, label):
+              try:
+                  with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=12) as ftp:
+                      ftp.connect(endpoint, 21)
+                      ftp.auth()
+                      print(label, "verified", ftp.sock.version(), ftp.sock.getpeercert()["notAfter"])
+                      return True
+              except ssl.SSLCertVerificationError as e:
+                  print(label, "certificate validation failure", e.verify_code, e.verify_message)
+              except Exception as e:
+                  print(label, type(e).__name__, getattr(e, "errno", None))
+              return False
+          if not check(host, "Configured endpoint"):
+              if host != "safelineelectricals.com":
+                  check("safelineelectricals.com", "hPanel domain")
+              sys.exit(1)
+          PY
