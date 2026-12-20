@@ -1,4 +1,5 @@
 name: FTPS certificate check
+run-name: Verify Hostinger TLS before release
 on:
   push:
     branches: [codex/ftps-check-9857eff]
