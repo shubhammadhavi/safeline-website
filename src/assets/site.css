@@ -226,7 +226,15 @@ footer h3 a{display:inline-block;min-height:24px;text-decoration:none}footer h3 
 .scard:hover::before,.scard:focus-within::before{transform:scaleX(1)}
 .scard:hover,.scard:focus-within{transform:translateY(-3px)}
 .scard:hover h3 a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-@media(min-width:961px){.scards-blog .scard:first-child{grid-column:span 2}.scards-blog .scard:first-child h3{font-size:24px;line-height:1.3}.scards-blog .scard:first-child p{font-size:16px}.scards-blog .scard:first-child div{padding:24px 26px}}
+.scard .guide-thumb,.guide-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--gl)}
+.guide-cover{margin:0;min-width:0}
+.guide-cover img{border-radius:10px}
+.guide-body{display:flow-root;max-width:960px;margin-inline:auto}
+.guide-body>.meta{margin-bottom:24px}
+.guide-body>.guide-cover+h2{margin-top:0}
+.guide-body :is(.scroll,table,.ctabox,.src){clear:both}
+@media(min-width:761px){.guide-cover{float:right;width:41%;margin:0 0 18px 34px}}
+@media(max-width:760px){.guide-cover{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.scard,.scard::before{transition:none}.scard:hover,.scard:focus-within{transform:none}}
 .sjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sjump a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s}
 .sjump a:hover{background:var(--soft)}
