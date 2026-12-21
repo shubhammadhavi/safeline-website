@@ -1,7 +1,9 @@
   <article class="job">
-   <span class="jtag">Full-time · On-site</span>
+   <div class="job-head">
    <h3><a href="{{ slug }}{{ ext }}">{{ title }}</a></h3>
-   <p class="jloc">{{ location }}</p>
+   <span class="jtag">Full-time · On-site</span>
+   </div>
+   <p class="jloc"><svg class="i"><use href="#i-pin"/></svg>{{ location }}</p>
    <p class="jpay">{{ pay }} <small>/ month</small></p>
    <dl>
 {{ deadline }}

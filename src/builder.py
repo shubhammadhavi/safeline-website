@@ -372,7 +372,7 @@ def build():
                 crumb="Careers",
             )
         )
-        .replace("</style>", CAREERS_CSS + "</style>", 1)
+        .replace("</style>", CAREERS_CSS + asset("openings.css") + "</style>", 1)
         .replace(
             f'<a href="careers{EXT}">Careers</a></nav>',
             f'<a href="careers{EXT}" aria-current="page">Careers</a></nav>',

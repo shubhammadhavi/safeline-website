@@ -1,23 +1,24 @@
-<section class="band jobs-band" id="openings" aria-labelledby="openings-h"><div class="wrap">
- <h2 id="openings-h">Open positions</h2>
- <p class="lead">Apply in under a minute. Fill a short form and send it to us on WhatsApp or by email.</p>
- <p class="meta"><b style="color:var(--ink)">Minimum qualification: ITI.</b> We are hiring experienced candidates only, not freshers.</p>
+<section class="band jobs-band{% if count >= 5 %} jobs-many{% endif %}" id="openings" aria-labelledby="openings-h"><div class="wrap">
+ <div class="open-head">
+  <h2 id="openings-h">Open positions ({{ count }})</h2>
+  {% if dialog %}<p><strong>ITI</strong> minimum · Experience required</p>{% endif %}
+ </div>
  {{ cards }}
 </div></section>
 {{ dialog }}
-<section class="band"><div class="wrap sv-main">
+<section class="band hiring"><div class="wrap">
  <article>
-  <h2>Work on industrial electrical projects</h2>
-  <p>Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites.</p>
-  <h2>Who we look for</h2>
-  <ul><li><b>ITI Electricians</b> – site installation, cabling, panel and maintenance work</li><li>Other site and supervisory roles from time to time</li></ul>
-  <h2>How to apply</h2>
-  <p>Send us a WhatsApp message or email with:</p>
-  <ul><li>Your name and phone number</li><li>Qualification / ITI trade</li><li>Years of experience and type of work done</li><li>Where you currently live</li></ul>
+  <h2>Work at Safeline</h2>
+  <p>Since 1997, our teams have worked on substations, HT and LT cabling, panels, earthing and maintenance for government bodies, PSUs and private industry.</p>
+  <p>We hire ITI electricians for installation and maintenance work, along with site staff and supervisors.</p>
  </article>
- <aside><div class="card"><h3>Apply now</h3>
-  <a class="btn btn-red" href="https://wa.me/919594667999?text=Hello%20Safeline%20Electricals%2C%20I%20want%20to%20apply%20for%20a%20job.%20Name%3A%20%2C%20Qualification/ITI%20trade%3A%20%2C%20Experience%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
-  <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">Email your CV</a>
-  <p style="color:var(--mute);font-size:14px;margin:12px 0 0">safelineelectricals@gmail.com</p>
- </div></aside>
+ <div>
+  <h2>How to apply</h2>
+  <p>{% if dialog %}Choose <strong>Quick apply</strong> on a job above or contact us directly. {% endif %}Include your name, phone number, ITI trade or qualification, work experience and current location.</p>
+  <div class="apply-links">
+  <a class="btn btn-line" href="https://wa.me/919594667999?text=Hello%20Safeline%20Electricals%2C%20I%20want%20to%20apply%20for%20a%20job.%20Name%3A%20%2C%20Qualification/ITI%20trade%3A%20%2C%20Experience%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Apply on WhatsApp</a>
+  <a class="btn btn-line" href="mailto:safelineelectricals@gmail.com?subject=Job%20application"><svg class="i"><use href="#i-mail"/></svg>Email your CV</a>
+  </div>
+  <a class="cv-email" href="mailto:safelineelectricals@gmail.com?subject=Job%20application">safelineelectricals@gmail.com</a>
+ </div>
 </div></section>
