@@ -8,27 +8,22 @@ const TO = 'safelineelectricals@gmail.com';
 // GitHub). Create turnstile-secret.php in the same folder on the server with:
 //   <?php define('TURNSTILE_SECRET', '0x4AAA...');
 // or set a TURNSTILE_SECRET environment variable. With neither, the Turnstile
-// strict check returns 503.
+// strict check rejects the enquiry.
 const TURNSTILE_STRICT = true;  // true = reject a failed/absent captcha outright.
                                  // false = deliver it, subject tagged [SPAM?].
 const MIN_FILL_SECONDS = 3;      // faster than this = a script, not a person.
-header('Content-Type: application/json');
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
-
+require_once __DIR__ . '/quota.php';
+beginEnquiry();
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $ua = substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 300);
-$ok_quiet = function () { echo '{"ok":true}'; exit; };   // drop it, tell the sender nothing
-
-// 1. Honeypot – a hidden field only a bot fills in.
-if (!empty($_POST['website'])) { $ok_quiet(); }
 
 // 2. Time trap – the form reports how long it was on screen.
 $elapsed = isset($_POST['ts']) ? (int)$_POST['ts'] : -1;
-if ($elapsed >= 0 && $elapsed < MIN_FILL_SECONDS * 1000) { $ok_quiet(); }
+if ($elapsed >= 0 && $elapsed < MIN_FILL_SECONDS * 1000) { rejectEnquiry('timing'); }
 
 function f($k, $max = 1000) { return trim(substr(str_replace(["\r", "\n"], ' ', strip_tags($_POST[$k] ?? '')), 0, $max)); }
 $name = f('name', 100); $phone = f('phone', 30); $service = f('service', 120);
-if ($name === '' || $service === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) { http_response_code(400); echo '{"ok":false}'; exit; }
+if ($name === '' || $service === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) { rejectEnquiry('validation'); }
 $email = filter_var(f('email', 120), FILTER_VALIDATE_EMAIL) ?: '';
 
 $company = f('company', 120);
@@ -38,7 +33,8 @@ $message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
 @include __DIR__ . '/turnstile-secret.php';
 $secret = defined('TURNSTILE_SECRET') ? TURNSTILE_SECRET : (getenv('TURNSTILE_SECRET') ?: '');
 $captcha = 'off';                                   // off | pass | fail | error
-if (TURNSTILE_STRICT && $secret === '') { http_response_code(503); echo '{"ok":false}'; exit; } if ($secret !== '') {
+if (TURNSTILE_STRICT && $secret === '') { rejectEnquiry('configuration'); }
+if ($secret !== '') {
     $token = $_POST['cf-turnstile-response'] ?? '';
     if ($token === '') {
         $captcha = 'fail';
@@ -48,10 +44,10 @@ if (TURNSTILE_STRICT && $secret === '') { http_response_code(503); echo '{"ok":f
             stream_context_create(['http' => [
                 'method' => 'POST', 'timeout' => 5, 'ignore_errors' => true,
                 'header' => "Content-Type: application/x-www-form-urlencoded\r\n", 'content' => $post]]));
-        if ($res === false) { $captcha = 'error'; }     // Cloudflare unreachable – let it through
+        if ($res === false) { $captcha = 'error'; }     // Cloudflare unreachable
         else { $captcha = (json_decode($res, true)['success'] ?? false) ? 'pass' : 'fail'; }
     }
-    if (TURNSTILE_STRICT && $captcha !== 'pass') { http_response_code($captcha === 'error' ? 503 : 403); echo '{"ok":false}'; exit; }
+    if (TURNSTILE_STRICT && $captcha !== 'pass') { rejectEnquiry($captcha === 'error' ? 'verification_unavailable' : 'verification_failed'); }
 }
 
 // 5. Score the content. Sales pitches look nothing like a real enquiry.
@@ -88,7 +84,6 @@ $subject = ($suspect ? '[SPAM?] ' : '') . "Website enquiry: $service – $name";
 $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n"
  . ($email && !$suspect ? "Reply-To: $email\r\n" : '')
  . 'X-Safeline-Score: ' . $score . "\r\n";
-require_once __DIR__ . '/quota.php';
 enforceEnquiryQuota();
 $ok = @mail(TO, $subject, $body, $headers);
-echo json_encode(['ok' => (bool)$ok, 'accepted' => (bool)$ok]);
+finishEnquiry($ok);

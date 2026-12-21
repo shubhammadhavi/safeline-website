@@ -3,6 +3,7 @@
 <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 <form class="qb" id="qf" novalidate>
 <input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="quote-fields">
 <fieldset class="step" data-s="1"><legend>What's the work?</legend><div class="chips" id="jobs">{{ chips }}</div><span class="err" id="e1" role="alert"></span></fieldset>
 <fieldset class="step" data-s="2" hidden><legend>How high do you need to reach?</legend>
  <div class="hgt"><svg id="bld" viewBox="0 0 170 230" role="img" aria-label="Building height compared with the lift's reach"></svg>
@@ -24,6 +25,8 @@
 <div class="est" id="estbox"><div><small>Estimated rent, with operator</small><b id="est">₹{{ rate }}</b><p id="estn">Per day, 8-hour shift, in Navi Mumbai.</p></div></div>
 <div class="nav"><button type="button" class="btn ln" id="bk" hidden>Back</button><button type="submit" class="btn hv" id="nx">Next</button></div>
 <p class="fine">No payment now. We call to confirm the date, site and final price. Your details are used only for this enquiry (<a href="privacy-policy__EXT__">privacy policy</a>).</p>
+</div>
+{% include 'enquiry-recovery.jinja' %}
 </form>
 <div class="qb done" id="done" hidden tabindex="-1"><h3 id="dh">Request received</h3><p id="dp2">We'll call you to confirm availability and the final price. For a faster reply, send it on WhatsApp now.</p>
 <ul id="sum"></ul><a class="btn wa" id="wa2" href="#">{{ whatsapp_icon }}Send on WhatsApp</a><a class="btn ln" href="tel:{{ phone }}">{{ phone_icon }}Call {{ phone_text }}</a>

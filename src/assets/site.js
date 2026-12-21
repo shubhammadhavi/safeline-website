@@ -29,14 +29,14 @@ const T0=Date.now();
 var tsW=null;
 function tsKey(){const b=$('ts-box');return b?b.dataset.sitekey||'':''}
 function tsInit(){if(tsW!==null||!tsKey())return;tsW=false;
- window.__tsReady=function(){try{tsW=turnstile.render('#ts-box',{sitekey:tsKey(),appearance:'interaction-only'})}catch(e){}};
- const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';s.async=true;s.defer=true;document.head.appendChild(s)}
+ window.__tsReady=function(){try{tsW=turnstile.render('#ts-box',{sitekey:tsKey(),appearance:'interaction-only'})}catch(e){tsW=null}};
+ const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';s.async=true;s.defer=true;s.onerror=()=>{tsW=null};document.head.appendChild(s)}
 function tsToken(){return new Promise(r=>{if(!tsKey())return r('');tsInit();let n=0;const i=setInterval(()=>{let t='';try{t=(tsW&&window.turnstile)?(turnstile.getResponse(tsW)||''):''}catch(e){}if(t||++n>30){clearInterval(i);r(t)}},100)})}
 if($('f')&&tsKey()){$('f').addEventListener('focusin',tsInit,{once:true})}
 if($('f')){
  const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
  const successHeading=h.textContent,successNote=pp.textContent;
- $('f').addEventListener('submit',ev=>{
+ $('f').addEventListener('submit',async ev=>{
  if($('f').querySelector('button[type=submit]').disabled){ev.preventDefault();return;}
  ev.preventDefault();
  const v=k=>$(k).disabled?'':$(k).value.trim();
@@ -48,19 +48,23 @@ if($('f')){
  $('err').textContent='';
  const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='Sending…';
  const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:[$('f').dataset.topic && 'Guide: '+$('f').dataset.topic,v('m')].filter(Boolean).join('\n'),load:v('k'),timeline:v('t'),source:v('h'),page:$('f').dataset.origin||location.pathname,website:$('hp')?$('hp').value:'',ts:String(Date.now()-T0)};
- const sent=DEPLOY?tsToken().then(tk=>fetch('send.php',{method:'POST',body:new URLSearchParams(Object.assign({},d,{'cf-turnstile-response':tk}))})).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
- const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
+ const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.source&&'Heard via: '+d.source,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
- sent.then(res=>{btn.disabled=false;btn.textContent=bt;
-  h.textContent=successHeading;
-  pp.textContent=DEPLOY && $('s').value==='Company profile / vendor registration documents'
-    ? 'We will contact you about the requested documents.' : successNote;
-  if(DEPLOY && res?.ok===true && res.accepted===true)track('generate_lead',{service:d.service});
-  if(DEPLOY && !res?.ok)track('enquiry_error',{service:d.service});
-  if(tsW!==null && tsW!==false && window.turnstile){
-    try{turnstile.reset(tsW)}catch(e){tsW=null}
-  }
-  if(!(res&&res.ok)){h.textContent='We could not email your enquiry';pp.textContent='Please send it to us on WhatsApp below (your details are filled in), or call us directly.';}$('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();});
+ const state=DEPLOY?await submitEnquiry('send.php',{...d,'cf-turnstile-response':await tsToken()}):'preview';
+ btn.disabled=false;btn.textContent=bt;
+ if(tsW!==null && tsW!==false && window.turnstile){
+   try{turnstile.reset(tsW)}catch(e){tsW=null}
+ }
+ if(state==='accepted')track('generate_lead',{service:d.service});
+ else if(state!=='preview'){
+   track('enquiry_error',{service:d.service});
+   showRecovery($('f'),$('fields'),$('n'),state,'Enquiry: '+d.service,msg,$('send').href);
+   return;
+ }
+ h.textContent=successHeading;
+ pp.textContent=DEPLOY && d.service==='Company profile / vendor registration documents'
+   ? 'We will contact you about the requested documents.' : successNote;
+ $('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();
 });
 $('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show');$('n').focus()});}
 $('yr').textContent=new Date().getFullYear();

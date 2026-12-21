@@ -32,3 +32,20 @@ cat "$dir"/result-* > "$dir/results"
 sort "$dir/results" | uniq -c
 test "$(grep -cx 200 "$dir/results")" = 5
 test "$(grep -cx 429 "$dir/results")" = 15
+
+# Public responses must be indistinguishable. Never invoke a real mail transport.
+for endpoint in send lift-quote; do
+    for input in '{"website":"private-example"}' '{}' '{"name":[]}' '{"ts":"1"}'; do
+        result=$(php -d error_log="$dir/private.log" -r '
+            $_SERVER["REQUEST_METHOD"]="POST";
+            $_POST=json_decode($argv[2],true);
+            require "src/".$argv[1].".php";
+        ' "$endpoint" "$input")
+        test "$result" = '{"ok":false,"accepted":false}'
+    done
+done
+grep -q 'honeypot' "$dir/private.log"
+grep -q 'timing' "$dir/private.log"
+if grep -q 'private-example' "$dir/private.log"; then exit 1; fi
+test "$(php -r 'require "src/quota.php"; finishEnquiry(true);')" = '{"ok":true,"accepted":true}'
+test "$(php -d error_log="$dir/private.log" -r 'require "src/quota.php"; finishEnquiry(false);')" = '{"ok":false,"accepted":false}'

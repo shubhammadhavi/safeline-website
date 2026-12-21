@@ -55,7 +55,7 @@ def head(title, meta, canon, ld, noindex=False):
         ADS=ADS,
         GSC=GSC,
         GTM=GTM,
-        STYLE=asset("site.css"),
+        STYLE=asset("site.css") + asset("enquiry.css"),
         SPRITE=render("sprite"),
         robots="noindex" if noindex else "index",
         schema=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False),

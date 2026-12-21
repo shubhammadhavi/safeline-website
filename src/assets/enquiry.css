@@ -1,0 +1,11 @@
+#recovery{padding:20px 0 8px;text-align:center;color:var(--ink)}
+#qf #recovery{padding:8px 0}
+#enquiry-status{font:600 19px/1.45 Inter,sans-serif;text-wrap:balance;margin:0 auto 20px;max-width:36ch;scroll-margin-top:110px}
+.recovery-actions{display:flex;flex-wrap:wrap;gap:10px}
+.recovery-actions .btn{flex:1 0 135px;color:var(--acc,#173d1e);border:2px solid currentColor;background:transparent;padding:0 10px;min-height:48px;font-size:15px}
+.recovery-actions .btn:hover{background:var(--gl,#e6efe4)}
+#retry{background:var(--red,#ffb800);color:#fff;border-color:transparent}
+#retry:hover{background:var(--redh,#e6a400)}
+#qf #retry{color:var(--ink);flex-basis:100%}
+#revise{background:transparent;color:var(--mute);text-decoration:underline;text-underline-offset:3px;border:0;font:500 15px Inter,sans-serif;min-height:44px;margin-top:8px;cursor:pointer}
+@media(max-width:540px){.recovery-actions{flex-direction:column}.recovery-actions .btn,#qf #retry{flex-basis:auto}}

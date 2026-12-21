@@ -61,24 +61,26 @@ const setD=d=>{days=Math.max(1,Math.min(30,d));$('dv').textContent=days+(days>1?
 $('dm').onclick=()=>setD(days-1);$('dp').onclick=()=>setD(days+1);
 const today=new Date(Date.now()+330*6e4).toISOString().slice(0,10);$('dt').min=today;
 $('bk').onclick=()=>{clear();show(step-1);};
-f.addEventListener('submit',ev=>{ev.preventDefault();if($('nx').disabled||!valid())return;if(step<N){show(step+1);const fs=f.querySelector(`.step[data-s="${step}"] input,.step[data-s="${step}"] select`);if(fs&&step>2)fs.focus();return;}
+f.addEventListener('submit',async ev=>{ev.preventDefault();if($('nx').disabled||!valid())return;if(step<N){show(step+1);const fs=f.querySelector(`.step[data-s="${step}"] input,.step[data-s="${step}"] select`);if(fs&&step>2)fs.focus();return;}
  const d={name:$('nm').value.trim(),phone:$('ph').value.trim(),company:$('co').value.trim(),job:job(),height:hM()+' m',area:$('ar').value,
   site:$('st').value.trim(),date:$('dt').value,days:String(days),notes:$('nt').value.trim(),estimate:est(),page:location.pathname,
   gclid:ad.gclid||ad.gbraid||ad.wbraid||'',campaign:[ad.utm_source,ad.utm_campaign,ad.utm_term].filter(Boolean).join(' / '),website:$('hp').value};
  const msg=['Hello, I want to rent a boom lift.','Work: '+d.job,'Height: '+d.height,'Area: '+d.area,d.site&&'Site: '+d.site,d.date&&'From: '+d.date,'Days: '+d.days,'Estimate shown: '+d.estimate,'Name: '+d.name,'Phone: '+d.phone,d.company&&'Company: '+d.company,d.notes&&'Notes: '+d.notes].filter(Boolean).join('\n');
  $('wa2').href=waMsg(msg);
  const nx=$('nx');nx.disabled=true;$('bk').disabled=true;nx.textContent='Sending…';
- const sent=DEPLOY?fetch('lift-quote.php',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():{ok:false}).catch(()=>({ok:false})):Promise.resolve({ok:true});
- sent.then(r=>{nx.disabled=false;nx.textContent='Get my quote';
-  $('bk').disabled=false;
-  $('dh').textContent=DEPLOY?'Request received':'Preview only';
-  $('dp2').textContent=DEPLOY?"We'll call you to confirm availability and the final price.":'No quote request was sent.';
-  if(DEPLOY && r?.ok===true && r.accepted===true)track('generate_lead',{service:'Boom lift rental',job:d.job,area:d.area});
-  if(DEPLOY && !r?.ok)track('enquiry_error',{service:'Boom lift rental'});
-  if(!(r&&r.ok)){$('dh').textContent='Send it on WhatsApp';$('dp2').textContent="We couldn't email your request. Send it on WhatsApp below (your details are filled in) or call us.";}
+ const state=DEPLOY?await submitEnquiry('lift-quote.php',d):'preview';
+ nx.disabled=false;nx.textContent='Get my quote';$('bk').disabled=false;
+ if(state==='accepted')track('generate_lead',{service:'Boom lift rental',job:d.job,area:d.area});
+ else if(state!=='preview'){
+   track('enquiry_error',{service:'Boom lift rental'});
+   showRecovery(f,$('quote-fields'),$('nm'),state,'Boom lift rental enquiry',msg,$('wa2').href);
+   return;
+ }
+ $('dh').textContent=DEPLOY?'Request received':'Preview only';
+ $('dp2').textContent=DEPLOY?"We'll call you to confirm availability and the final price.":'No quote request was sent.';
   const rows=[['Work',d.job],['Height',d.height],['Area',d.area],['Days',d.days],['Estimate',d.estimate]];
   $('sum').replaceChildren(...rows.map(([k,v])=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=v;li.append(a,b);return li;}));
-  f.hidden=true;document.querySelector('.prog').style.visibility='hidden';$('stepn').textContent=r?.ok?'Done':'Request not sent';$('done').hidden=false;$('done').focus();});
+  f.hidden=true;document.querySelector('.prog').style.visibility='hidden';$('stepn').textContent=DEPLOY?'Done':'Preview';$('done').hidden=false;$('done').focus();
 });
 $('again').onclick=()=>{$('done').hidden=true;f.hidden=false;document.querySelector('.prog').style.visibility='';show(4);};
 for(const a of document.querySelectorAll('a[href="#quote"]'))a.addEventListener('click',()=>setTimeout(()=>{const c=f.querySelector('.step:not([hidden]) input,.step:not([hidden]) select');if(c)c.focus({preventScroll:true})},450));

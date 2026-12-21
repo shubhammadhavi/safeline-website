@@ -54,6 +54,7 @@
    {{ captcha }}<button class="btn btn-red" type="submit" style="width:100%">Send enquiry</button>
 {% if dedicated %}   <p class="note">This form accepts text only. Send files by <a href="mailto:safelineelectricals@gmail.com">email</a> or <a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener">WhatsApp</a>.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy{{ ext }}">privacy policy</a>.</p>{% else %}   <p class="note">Have a BOQ or drawing? You can attach it on WhatsApp after sending.<br>We use your details only to reply to your enquiry – see our <a href="privacy-policy{{ ext }}">privacy policy</a>.</p>{% endif %}
   </div>
+  {% include 'enquiry-recovery.jinja' %}
   <div class="done" id="done" aria-live="polite">
    <h3>Thank you – {% if deploy %}we've received your enquiry.{% else %}this is a preview.{% endif %}</h3>
    <p style="color:var(--mute)">{% if deploy %}Our engineer will call you back. You can also share supporting documents on WhatsApp.{% else %}No enquiry was sent.{% endif %}</p>
