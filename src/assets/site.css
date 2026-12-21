@@ -286,3 +286,25 @@ aside li a:hover{color:light-dark(var(--g),#9bd59b)}aside li a[aria-current]{fon
 @media(min-width:961px){aside{position:sticky;top:96px}}
 @media(max-width:960px){.sv-main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+
+/* Dedicated contact page */
+.reach{padding-block:clamp(24px,3vw,48px);background:var(--hero)}
+.reach .wrap{align-items:start;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.reach h1{font-size:clamp(34px,3.6vw,46px);margin-bottom:12px}
+.reach h2{font-size:clamp(24px,2vw,30px);margin-bottom:8px}
+.reach .cinfo{margin-top:22px}
+.reach li{gap:16px;border-top:1px solid var(--line);padding:18px 0;margin:0}
+.reach li:last-child{padding-bottom:0}
+.reach li svg.i{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--gl);color:var(--acc)}
+.reach li strong{display:block;line-height:1.2;font-size:18px;margin-bottom:5px}
+.reach li p{font-size:15px;margin:3px 0}
+.reach a{text-underline-offset:3px}
+.reach li a{display:inline-block;overflow-wrap:anywhere;font-weight:500;text-decoration-color:#91ae96}
+.reach li a:hover{text-decoration-color:currentColor}
+.reach .jump{display:none;color:var(--acc)}
+@media(max-width:860px){
+ .reach .wrap{grid-template-columns:minmax(0,1fr)}
+ .reach .jump{display:inline-flex}
+ .reach li{padding:14px 0;gap:10px}
+ .reach li svg.i{width:36px;height:36px;padding:8px}
+}

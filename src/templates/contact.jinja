@@ -1,3 +1,25 @@
+{% if dedicated %}
+<section class="band ct reach"><div class="wrap">
+ <div>
+  <p class="crumb"><a href="{% if deploy %}/{% else %}index.html{% endif %}">Home</a> › Contact</p>
+  <h1>Contact us</h1>
+  <p>Call our team or share your project details for a quote.</p>
+  <a class="btn btn-line jump" href="#contact">Send an enquiry ↓</a>
+  <ul class="cinfo">
+   <li><svg class="i"><use href="#i-phone"/></svg><div><strong>Call us</strong>
+    <a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></div></li>
+   <li><svg class="i"><use href="#i-wa"/></svg><div><strong>WhatsApp</strong>
+    <a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener">Message +91 93721 56520</a>
+    <p>Send your BOQ or drawings here.</p></div></li>
+   <li><svg class="i"><use href="#i-mail"/></svg><div><strong>Email</strong>
+    <a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></div></li>
+   <li><svg class="i"><use href="#i-pin"/></svg><div><strong>Office</strong>
+    <p>Plot No. ISP-10, above Hotel Jaimatadi, opposite Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208, Maharashtra</p>
+    <a href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></li>
+  </ul>
+ </div>
+ <div id="contact">
+{% else %}
 <section class="band ct" id="contact"><div class="wrap">
  <div>
   <h2>Tell us about your requirement</h2>
@@ -9,8 +31,14 @@
    <li><svg class="i"><use href="#i-pin"/></svg><span>Plot No. ISP-10, above Hotel Jaimatadi, opp. Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208<br><a href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
   </ul>
  </div>
+{% endif %}
  <form id="f" novalidate>
-  <div id="fields"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div id="fields">
+{% if dedicated %}
+   <h2>Send an enquiry</h2>
+   <p>Share your site location and scope of work. Our engineer will call you back.</p>
+{% endif %}
+   <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <div class="row">
     <label>Your name <i>*</i><input id="n" autocomplete="name"></label>
     <label>Company<input id="c" autocomplete="organization"></label>
@@ -36,4 +64,5 @@
    <p><button type="button" id="edit" class="btn" style="background:none;color:var(--mute)">Edit enquiry</button></p>
   </div>
  </form>
+{% if dedicated %} </div>{% endif %}
 </div></section>

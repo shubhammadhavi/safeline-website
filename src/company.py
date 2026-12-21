@@ -40,17 +40,6 @@ def about_body():
     )
 
 
-def contact_body():
-    return band("""<div class="g3">
- <div class="card2"><h2 style="font-size:20px">Call us</h2><p><a href="tel:+919372156520">+91 93721 56520</a><br><a href="tel:+918104861607">+91 81048 61607</a></p></div>
- <div class="card2"><h2 style="font-size:20px">WhatsApp</h2><p><a class="wa" href="https://wa.me/919372156520" target="_blank" rel="noopener">Message +91 93721 56520</a><br><span class="meta">Send your BOQ or drawings here</span></p></div>
- <div class="card2"><h2 style="font-size:20px">Email</h2><p><a href="mailto:safelineelectricals@gmail.com">safelineelectricals@gmail.com</a></p></div>
-</div>
-<div class="card2" style="margin-top:18px"><h2 style="font-size:20px">Office</h2>
- <p>Plot No. ISP-10, above Hotel Jaimatadi, opposite Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208, Maharashtra</p>
- <p><a class="btn btn-line" style="color:var(--acc)" href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps</a></p></div>""")
-
-
 def clients_body():
     g = "".join(f"<li>{esc(n)}{f' <small>– {esc(w)}</small>' if w else ''}</li>" for n, w in PG.GOV)
     p = "".join(f"<li>{esc(n)}{f' <small>– {esc(w)}</small>' if w else ''}</li>" for n, w in PG.PVT)

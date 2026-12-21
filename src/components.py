@@ -245,7 +245,7 @@ def simple_page(
     ld = [BIZ, {"@type": "BreadcrumbList", "itemListElement": items}] + (ld_extra or [])
     hero = (
         ""
-        if slug == "product"
+        if slug in ("product", "contact")
         else f"""<section class="phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div><p class="crumb"><a href="{HOME}">Home</a> › {(f'<a href="{mid[1]}{EXT}">{esc(mid[0])}</a> › ') if mid else ""}{esc(crumb or h1)}</p><h1>{esc(h1)}</h1><p>{esc(intro)}</p></div>
 </div></section>
