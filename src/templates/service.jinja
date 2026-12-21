@@ -35,6 +35,12 @@
    <a class="btn btn-red" href="#contact" data-svc="{{ name }}">Request a quote</a>
    <a class="btn btn-line" href="tel:+919372156520">Call +91 93721 56520</a>
   </div>
+  {% if name in ("Substation Work", "MSEDCL Load Sanction", "HT / LT Cable up to 33 kV", "L.T. Panels") %}
+  <div class="card">
+   <h3>Planning a large project elsewhere in Maharashtra?</h3>
+   <p>See <a href="electrical-contractor-in-maharashtra{{ ext }}">statewide turnkey services</a> and scope checklists for {% if name == "L.T. Panels" %}<a href="electrical-contractor-in-maharashtra{{ ext }}#akola-mills">Akola mill shutdowns</a>{% else %}<a href="electrical-contractor-in-maharashtra{{ ext }}#amravati-textiles">phased textile projects in Amravati</a>{% endif %}.</p>
+  </div>
+  {% endif %}
   {{ tool }}
   <div class="card"><h3>Our services</h3><ul>{{ others }}</ul></div>
  </aside>
