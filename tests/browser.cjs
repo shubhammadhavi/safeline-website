@@ -147,6 +147,8 @@ async function check(browser,width,height) {
   assert(await page.isVisible('.dir-photo'))
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.click('#contact a.btn-red')
+  await page.waitForURL('**/contact.html?request=profile#contact',{waitUntil:'domcontentloaded'})
+  await page.waitForSelector('#f[data-origin="/profile.php"]')
   assert.equal(await page.inputValue('#s'),'Company profile / vendor registration documents')
   await go('profile')
   await page.click('#contact a.btn-line')
