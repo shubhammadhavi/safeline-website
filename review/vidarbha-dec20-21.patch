@@ -1,0 +1,41 @@
+diff --git a/src/templates/maharashtra.jinja b/src/templates/maharashtra.jinja
+index d63b71d..64e6d82 100644
+--- a/src/templates/maharashtra.jinja
++++ b/src/templates/maharashtra.jinja
+@@ -5,9 +5,18 @@
+ <ul>
+ <li><b>Pune Industrial Belt:</b> Chakan MIDC, Pimpri-Chinchwad, Ranjangaon, Talegaon and Kurkumbh</li>
+ <li><b>Nashik &amp; Marathwada:</b> Ambad &amp; Satpur MIDC (Nashik), Waluj &amp; Shendra MIDC (Chhatrapati Sambhajinagar / Aurangabad)</li>
+-<li><b>Vidarbha &amp; Western Maharashtra:</b> Butibori &amp; Hingna (Nagpur), Shiroli &amp; Gokul Shirgaon (Kolhapur), plus Satara and Sangli MIDC</li>
++<li><b>Western Vidarbha</b> · <a href="#amravati-textiles">Amravati textile projects</a> and <a href="#akola-mills">Akola pulse mills</a></li>
++<li><b>Nagpur &amp; Western Maharashtra:</b> Butibori &amp; Hingna (Nagpur), Shiroli &amp; Gokul Shirgaon (Kolhapur), plus Satara and Sangli MIDC</li>
+ <li><b>Mumbai Metropolitan Region (MMR):</b> Mumbai, Navi Mumbai (Taloja, TTC), Thane, Bhiwandi and Raigad</li>
+ </ul>
++<h3>Planning industrial electrical work in Western Vidarbha</h3>
++<h4 id="amravati-textiles">Amravati textile plants and phased commissioning</h4>
++<p>MIDC lists the <a href="https://milaap.midcindia.org/PMMitra/Index">PM MITRA Textile Park at Additional Amravati (Nandgaonpeth)</a>. For a textile unit opening in stages, separate the first production line from future expansion in your load schedule. Use those figures to plan the <a href="msedcl-load-sanction-navi-mumbai{{ ext }}">MSEDCL load sanction application</a>. Show when common utilities such as compressors and humidification will start serving each shed.</p>
++<p>Mark the machine supplier’s connection points on the layout. Identify who supplies the <a href="ht-lt-cable-upto-33kv{{ ext }}">HT and LT cable runs</a> and who attends line trials. This lets bidders price the first handover separately from provisions for later lines.</p>
++<h4 id="akola-mills">Akola pulse mills and seasonal shutdowns</h4>
++<p>The <a href="https://akola.gov.in/en/odop-export/">Akola district export programme</a> lists pulses and cotton yarn. For an existing dal mill, map the cleaners, elevators, milling machines and packing line to their existing <a href="lt-panels-supplying-navi-mumbai{{ ext }}">LT distribution panels</a>. Flag shared equipment such as dust extraction so the project team can identify which lines a panel change would interrupt.</p>
++<p>Include the last acceptable production date, the restart deadline and the time available for a loaded trial. Ask bidders to separate work that can be prepared off site from work that needs the shutdown.</p>
++<p>To <a href="#contact">request a project review</a>, share the plot location, existing and proposed load, and target start date. Safeline is based in Navi Mumbai. Site visits and mobilisation depend on project scope and access.</p>
+ <h3>Turnkey EPC &amp; statutory capabilities</h3>
+ <ul>
+ <li><b><a href="electrical-substation-installation-navi-mumbai{{ ext }}">11/22/33 kV Substations</a> &amp; <a href="overhead-line-works{{ ext }}">Overhead Line Works</a>:</b> Complete switchyards, VCB/RMU rooms, transformers, and 33 kV transmission/feeder lines</li>
+diff --git a/src/templates/service.jinja b/src/templates/service.jinja
+index 7f71279..273e2e9 100644
+--- a/src/templates/service.jinja
++++ b/src/templates/service.jinja
+@@ -35,6 +35,12 @@
+    <a class="btn btn-red" href="#contact" data-svc="{{ name }}">Request a quote</a>
+    <a class="btn btn-line" href="tel:+919372156520">Call +91 93721 56520</a>
+   </div>
++  {% if name in ("Substation Work", "MSEDCL Load Sanction", "HT / LT Cable up to 33 kV", "L.T. Panels") %}
++  <div class="card">
++   <h3>Planning a large project elsewhere in Maharashtra?</h3>
++   <p>See <a href="electrical-contractor-in-maharashtra{{ ext }}">statewide turnkey services</a> and scope checklists for {% if name == "L.T. Panels" %}<a href="electrical-contractor-in-maharashtra{{ ext }}#akola-mills">Akola mill shutdowns</a>{% else %}<a href="electrical-contractor-in-maharashtra{{ ext }}#amravati-textiles">phased textile projects in Amravati</a>{% endif %}.</p>
++  </div>
++  {% endif %}
+   {{ tool }}
+   <div class="card"><h3>Our services</h3><ul>{{ others }}</ul></div>
+  </aside>
