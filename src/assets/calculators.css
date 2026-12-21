@@ -1,0 +1,38 @@
+
+/* Calculator directory only */
+.phero{padding-block:clamp(20px,2.3vw,34px) 0;border:0}
+.phero .crumb{font-size:14px;margin-bottom:10px}
+.phero h1{margin-bottom:8px}
+.phero p{margin:0;max-width:none}
+.calc-list{background:var(--hero);padding-block:clamp(20px,2vw,30px) clamp(24px,3vw,40px)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.calc-link{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,1.8vw,26px);text-decoration:none;box-shadow:0 2px 6px #173d1e08}
+.calc-link:hover,.calc-link:focus-visible{border-color:var(--acc2);box-shadow:0 5px 18px #173d1e14}
+.tool-icon{width:46px;height:46px;padding:10px;border-radius:12px;color:var(--acc);background:var(--gl);margin-bottom:16px}
+.calc-list h2{font-size:clamp(20px,1.6vw,24px);line-height:1.2;margin-bottom:8px}
+.calc-list p{font-size:15px;color:var(--mute);margin-bottom:0}
+.tool-input{margin-top:auto;padding:16px 0;font-size:14px;line-height:1.45}
+.tool-input strong{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.tool-go{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--acc)}
+.tool-go span{font-size:22px;line-height:1}
+.calc-help{margin-top:22px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gl);border-radius:10px}
+.calc-help h2{font-size:20px;margin-bottom:4px;color:var(--acc)}
+.calc-help .btn{flex:none;color:var(--acc)}
+@media(max-width:960px){
+ .calc-grid{grid-template-columns:1fr;gap:12px}
+ .calc-link{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+ .tool-icon{grid-row:1/5;width:40px;height:40px;padding:9px;margin:0}
+ .calc-link h2{margin:0}
+ .tool-input{padding:3px 0 6px}
+ .tool-input strong{margin-bottom:1px}
+ .tool-go{padding-top:9px;font-size:15px}
+}
+@media(max-width:680px){
+ .phero p,.calc-list p{font-size:15px;line-height:1.5}
+ .calc-link{padding:16px;gap:8px 12px;align-items:center}
+ .tool-icon{grid-row:1;width:36px;height:36px;padding:8px}
+ .calc-link :is(p,.tool-input,.tool-go){grid-column:1/-1}
+ .tool-input{padding:0 0 4px}
+ .calc-help{align-items:flex-start;flex-direction:column;gap:12px;padding:18px;margin-top:14px}
+ .calc-help .btn{padding-inline:12px}
+}

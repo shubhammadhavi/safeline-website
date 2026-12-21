@@ -1,0 +1,18 @@
+<section class="band calc-list" aria-label="Electrical calculators"><div class="wrap">
+ <div class="calc-grid">
+ {% for slug, title, description, needs, icon in tools %}
+  <a class="calc-link" href="{{ slug }}{{ ext }}" aria-labelledby="tool-{{ slug }}">
+   <svg class="tool-icon" viewBox="0 0 24 24"><use href="#i-{{ icon }}"/></svg>
+   <h2 id="tool-{{ slug }}">{{ title|e }}</h2>
+   <p>{{ description|e }}</p>
+   <div class="tool-input"><strong>You’ll need</strong> {{ needs|e }}</div>
+   <span class="tool-go">Open calculator <span aria-hidden="true">→</span></span>
+  </a>
+ {% endfor %}
+ </div>
+ <div class="calc-help" id="contact">
+  <div><h2>Need help with your estimate?</h2>
+  <p>These tools give planning estimates. Our engineers can review your site requirements.</p></div>
+  <a class="btn btn-line" href="contact{{ ext }}#contact">Talk to an engineer <span aria-hidden="true">→</span></a>
+ </div>
+</div></section>

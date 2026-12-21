@@ -10,18 +10,24 @@ APFC_PRICE_PER_KVAR = None
 CALC_HUB = [
     (
         "power-factor-calculator",
-        "Power factor savings calculator",
-        "Check how much a low power factor costs you each month, and what size of capacitor panel would fix it.",
+        "Power factor savings",
+        "Estimate monthly savings and the APFC panel size needed to improve your power factor.",
+        "Your electricity bill",
+        "bolt",
     ),
     (
         "ht-lt-connection-check",
-        "HT or LT connection? Quick check",
-        "Find the likely supply voltage for your load, what your site will need, and which documents to keep ready.",
+        "HT or LT connection?",
+        "Check the likely supply voltage, equipment and documents for your MSEDCL connection.",
+        "Load in kVA and site location",
+        "sub",
     ),
     (
         "load-calculator",
-        "Load & transformer size calculator",
-        "Add up your equipment to estimate connected load, maximum demand and transformer size.",
+        "Load & transformer size",
+        "Add your equipment to estimate connected load, maximum demand and transformer size.",
+        "Equipment ratings and quantities",
+        "panel",
     ),
 ]
 
