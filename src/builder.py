@@ -19,7 +19,7 @@ from company import (
     statutory_body,
     tools_body,
 )
-from components import band, esc, fill, polish, simple_page, tophead, u
+from components import fill, polish, simple_page, tophead, u
 from content import Service
 from landing import home_page, service_page
 from regions import (
