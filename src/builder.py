@@ -297,7 +297,7 @@ def build():
         simple_page(
             "product",
             "Electrical Products We Supply | Safeline Electricals, Navi Mumbai",
-            "Electrical products supplied by Safeline Electricals: street light and FLP fittings, RMUs, HT metering kiosks, transformers, L.T. panels, DG sets, HT/LT cables, poles and chemical earthing.",
+            "Request a quotation for industrial electrical supplies, substations, transformers, DG sets, lighting, HT/LT cables and panels with optional installation and testing.",
             "Products we supply",
             "Electrical equipment and materials we supply, with or without installation.",
             product_body(),

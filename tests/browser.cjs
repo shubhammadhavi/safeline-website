@@ -55,25 +55,21 @@ async function check(browser,width,height) {
       }
       if(slug==='product'){
         if(root==='.candidate'){
-          const cards=page.locator('.product-info')
-          assert.equal(await cards.count(),9)
-          assert.equal(await cards.locator('li').count(),30)
-          assert.equal(await page.locator('.credits li').count(),9)
+          const cards=page.locator('#cards .product-link')
+          assert.equal(await cards.count(),32)
           const photos=await cards.locator('img').evaluateAll(images=>images.map(i=>{
             const rect=i.getBoundingClientRect()
-            return [i.src,rect.width,rect.height,rect.top]
+            return [i.src,rect.width,rect.height,i.closest('a').getBoundingClientRect().top]
           }))
-          assert.equal(new Set(photos.map(i=>i[0])).size,9)
-          assert.equal(photos.filter(i=>i[3]===photos[0][3]).length,width>960?3:width>580?2:1)
-          for(const [,w,h] of photos)assert(w>0 && Math.abs(w/h-1.5)<0.01)
+          assert.equal(new Set(photos.map(i=>i[0])).size,32)
+          assert.equal(photos.filter(i=>i[3]===photos[0][3]).length,width>800?3:2)
+          for(const [,w,h] of photos)assert(w>0 && h>0)
           for(const id of ['street','mast','industrial','switchgear','distribution','poles']){
             assert.equal(await page.locator('#'+id).count(),1)
           }
           await cards.first().hover()
-          assert.equal(await cards.first().evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(9, 128, 53)')
-          await page.locator('.credits summary').click()
-          assert(await page.locator('.credits li').first().isVisible())
           assert.match(await text('#contact'),/quote for supply alone/)
+          assert.equal(await page.locator('#count').innerText(),'32')
         }
         // Compare unchanged navigation, form and footer around the redesigned catalogue.
         await page.addStyleTag({content:'.catalog,#contact h2 + p{display:none!important}'})
@@ -97,7 +93,7 @@ async function check(browser,width,height) {
   }
   await page.setViewportSize({width,height})
   await go('product')
-  await page.locator('.catalog .btn').click()
+  await page.locator('.catalog .quick a').click()
   assert(page.url().endsWith('#contact'))
   assert.equal(await page.locator('#s').inputValue(),'Product supply')
   await go('index')
@@ -262,9 +258,65 @@ async function retryCheck(browser,lift,width){
   console.log(name,'failure, retry, conversion and filtered submission passed')
 }
 
+async function quoteCheck(browser,width){
+  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
+  page.setDefaultTimeout(8000)
+  const errors=[], requests=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  const html=fs.readFileSync('.candidate/site/product.php','utf8')
+  await page.route('**/*',async route=>{
+    const req=route.request(),url=new URL(req.url())
+    if(url.host==='challenges.cloudflare.com')return route.fulfill({contentType:'application/javascript',body:
+      'window.turnstile={render:()=>1,getResponse:()=>"test",remove(){},reset(){}};window.__tsReady()'})
+    if(url.host!=='test.invalid')return route.abort()
+    if(req.resourceType()==='document')return route.fulfill({contentType:'text/html',body:html})
+    if(req.method()==='POST'&&url.pathname==='/send.php'){
+      requests.push(req.postDataBuffer().toString())
+      return route.fulfill({json:requests.length===1?{ok:true}:{ok:true,accepted:true}})
+    }
+    return route.abort()
+  })
+  await page.goto('https://test.invalid/product.php')
+  const click=name=>page.getByRole('button',{name,exact:true}).click()
+  await page.fill('#q','RMU')
+  if(width<681)await click('Filters')
+  await page.locator('select[data-spec]:visible').selectOption({label:'22 kV'})
+  if(width<681)await click('Show products')
+  await page.click('#cards [data-id="39"]')
+  assert.equal(await page.inputValue('[name=variant]'),'22 kV')
+  await click('Add to quotation')
+  await click('Add custom requirement')
+  await page.fill('#workflow [name=name]','Plant expansion')
+  await page.setInputFiles('#files',{name:'boq.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF')})
+  await click('Add to quotation')
+  await click('Request quotation')
+  for(const [field,value] of Object.entries({name:'Local Test',phone:'9999999999',company:'Test Facility',email:'test@example.com'})){
+    await page.fill('#workflow [name='+field+']',value)
+  }
+  await page.selectOption('#workflow [name=scope]',{index:2})
+  await page.fill('#workflow [name=address]','Taloja')
+  await page.fill('#workflow [name=pin]','410208')
+  await page.selectOption('#workflow [name=crane]',{label:'Include in quote'})
+  await click('Review request')
+  assert.match(await page.innerText('#modal'),/Plant expansion/)
+  assert(await page.locator('#modal').evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+  await click('Submit request')
+  await page.waitForSelector('#modal [data-act="retryQuote"]')
+  assert.match(await page.innerText('#modal'),/couldn’t submit/)
+  await click('Try Again')
+  await click('Submit request')
+  await page.waitForSelector('#title:text("Request submitted")')
+  const ref=(await page.innerText('#modal')).match(/SE-[A-F0-9]{8}/)[0]
+  assert.equal(requests.length,2)
+  for(const body of requests)for(const part of [ref,'Plant expansion','22 kV','410208','Include in quote','boq.pdf','cf-turnstile-response'])assert(body.includes(part),part)
+  assert.equal(await page.locator('#basket b').innerText(),'0')
+  assert.deepEqual(errors,[])
+  await page.close()
+}
+
 async function run(){
   const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL,args:['--disable-gpu','--num-raster-threads=1','--disable-skia-runtime-opts']})
-  try{ for(const width of [390,1440])for(const lift of [false,true])await retryCheck(browser,lift,width); for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
+  try{ for(const width of [390,1440])await quoteCheck(browser,width); for(const width of [390,1440])for(const lift of [false,true])await retryCheck(browser,lift,width); for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
   finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
