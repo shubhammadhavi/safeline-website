@@ -255,7 +255,7 @@ def build():
             "",
             extra_js=contact_script(),
             crumb="Contact",
-        ),
+        ).replace("</style>", asset("contact.css") + "</style>", 1),
     )
     write_page(
         "clients",

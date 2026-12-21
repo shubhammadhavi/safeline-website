@@ -19,8 +19,7 @@
   </ul>
  </div>
  <div id="contact">
-{% else %}
-<section class="band ct" id="contact"><div class="wrap">
+{% else %}<section class="band ct" id="contact"><div class="wrap">
  <div>
   <h2>Tell us about your requirement</h2>
   <p>{% if products %}Tell us which products you need and where your site is. We can supply the equipment and handle installation, or quote for supply alone.{% else %}Share the scope and site location. Our engineer will call you back to discuss it and plan a site visit.{% endif %}</p>
@@ -31,14 +30,13 @@
    <li><svg class="i"><use href="#i-pin"/></svg><span>Plot No. ISP-10, above Hotel Jaimatadi, opp. Aditya Birla Company, MIDC Taloja Industrial Area, Navi Mumbai 410208<br><a href="https://www.google.com/maps?q=19.0558691,73.1055177" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
   </ul>
  </div>
-{% endif %}
- <form id="f" novalidate>
-  <div id="fields">
-{% if dedicated %}
+{% endif %} <form id="f" novalidate>
+  <div id="fields">{% if dedicated %}
+
    <h2>Send an enquiry</h2>
    <p>Share your site location and scope of work. Our engineer will call you back.</p>
-{% endif %}
-   <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+   {% endif %}<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <div class="row">
     <label>Your name <i>*</i><input id="n" autocomplete="name"></label>
     <label>Company<input id="c" autocomplete="organization"></label>
@@ -64,5 +62,5 @@
    <p><button type="button" id="edit" class="btn" style="background:none;color:var(--mute)">Edit enquiry</button></p>
   </div>
  </form>
-{% if dedicated %} </div>{% endif %}
-</div></section>
+{% if dedicated %} </div>
+{% endif %}</div></section>
