@@ -173,13 +173,14 @@ async function check(browser,width,height) {
   console.log(width,'passed')
 }
 // Exercise production scripts without reaching the network, submitting mail or sending analytics.
-async function retryCheck(browser,lift){
-  const page=await browser.newPage()
+async function retryCheck(browser,lift,width){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
   page.setDefaultTimeout(5000)
   const name=lift?'rent-boom-lift':'contact'
   const site='.candidate/site/'
   const html=fs.readFileSync(site+name+'.php','utf8')
     .replace(/<\?php if \(time\(\) >= \d+\) \{ \?>[\s\S]*?<\?php \} \?>/g,'')
+  const cases=['silent','rejected','wrong-type','limit','server','offline','timeout','malformed','success','silent']
   let attempts=0
   const bodies=[]
   await page.route('**/*',async route=>{
@@ -190,8 +191,14 @@ async function retryCheck(browser,lift){
     if(r.resourceType()==='document')return route.fulfill({contentType:'text/html',body:html})
     if(r.method()==='POST'){
       bodies.push(new URLSearchParams(r.postData()))
-      attempts++
-      return route.fulfill({json:attempts===1?{ok:false}:attempts===2?{ok:true,accepted:true}:{ok:true}})
+      const type=cases[attempts++]
+      if(type==='offline')return route.abort()
+      if(type==='timeout')return route.fulfill({status:504})
+      if(type==='malformed')return route.fulfill({body:'invalid'})
+      if(type==='limit'||type==='server')return route.fulfill({status:type==='limit'?429:503,json:{ok:true,accepted:true}})
+      if(type==='wrong-type')return route.fulfill({json:{ok:true,accepted:'true'}})
+      if(type==='silent')return route.fulfill({json:{ok:true}})
+      return route.fulfill({json:{ok:type==='success',accepted:type==='success'}})
     }
     return route.abort()
   })
@@ -211,18 +218,41 @@ async function retryCheck(browser,lift){
   await page.fill(lift?'#nm':'#n','Local test')
   await page.fill(lift?'#ph':'#p','9999999999')
   assert.deepEqual(await page.evaluate(()=>window.counts()),[0,0])
-  for(let i=1;i<=3;i++){
-    await page.click(lift?'#nx':'#f button[type=submit]')
-    await page.waitForSelector('#done')
-    const title=await page.innerText('#done h3')
-    if(i===1) assert.match(title,/could not|WhatsApp/)
-    else assert.match(title,/received/)
-    assert.deepEqual(await page.evaluate(()=>window.counts()),i===1?[0,0]:[1,1])
-    if(i<3)await page.click(lift?'#again':'#edit')
+  const details='Taloja & Panvel + ₹ / #1'
+  await page.fill(lift?'#nt':'#m',details)
+  const submit=lift?'#nx':'#f button[type=submit]'
+  let leads=0
+  for(const [i,type] of cases.entries()){
+    await page.click(i===0||cases[i-1]==='success'?submit:'#retry')
+    if(type==='success'){
+      await page.waitForSelector('#done')
+      assert.match(await page.innerText('#done h3'),/received/)
+      leads++
+      await page.click(lift?'#again':'#edit')
+    }else{
+      await page.waitForSelector('#recovery')
+      assert(!await page.isVisible('#done'))
+      const status=await page.innerText('#enquiry-status')
+      if(['offline','timeout'].includes(type))assert.match(status,/couldn’t confirm/)
+      else assert.equal(status,'We couldn’t submit your enquiry. Please try again or email us directly.')
+      assert(await page.evaluate(()=>document.activeElement.id==='enquiry-status'&&document.documentElement.scrollWidth<=innerWidth))
+      const email=new URL(await page.getAttribute('#enquiry-email','href'))
+      const wa=new URL(await page.getAttribute('#enquiry-wa','href'))
+      assert.equal(email.protocol+email.pathname,'mailto:safelineelectricals@gmail.com')
+      assert.equal(wa.origin+wa.pathname,'https://wa.me/919372156520')
+      const msg=email.searchParams.get('body')
+      assert.equal(msg,wa.searchParams.get('text'))
+      for(const part of [details,'Local test','9999999999',lift?'Height:':'Guide:'])assert(msg.includes(part))
+      assert(!msg.includes('cf-turnstile'))
+      assert.equal(await page.inputValue(lift?'#nt':'#m'),details)
+    }
+    assert.equal(attempts,i+1)
+    assert.deepEqual(await page.evaluate(()=>window.counts()),[leads,leads])
   }
-  assert.equal(attempts,3)
+  await page.click('#revise')
+  assert(await page.isVisible(submit))
   if(!lift){
-    assert.equal(await page.evaluate(()=>window.resets),3)
+    assert.equal(await page.evaluate(()=>window.resets),cases.length)
     assert.equal(bodies[1].get('page'),'/guide-earthing-testing.php')
     assert.match(bodies[1].get('message'),/Guide: .*earth/i)
   }
@@ -232,7 +262,7 @@ async function retryCheck(browser,lift){
 
 async function run(){
   const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL,args:['--disable-gpu','--num-raster-threads=1','--disable-skia-runtime-opts']})
-  try{ await retryCheck(browser,false); await retryCheck(browser,true); for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
+  try{ for(const width of [390,1440])for(const lift of [false,true])await retryCheck(browser,lift,width); for(const size of [[1440,960],[820,1180],[390,844]])await check(browser,...size) }
   finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

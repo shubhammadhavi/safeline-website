@@ -90,6 +90,7 @@ footer_sv = "".join(
 FOOTER = render("footer", services=footer_sv, ext=EXT)
 SCRIPT = (
     "<script>"
+    + asset("enquiry.js")
     + asset("site.js")
     .replace("__DEPLOY__", "true" if MODE == "deploy" else "false")
     .replace(

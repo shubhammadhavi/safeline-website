@@ -39,8 +39,30 @@ function enforceEnquiryQuota() {
         max(1, (int)(getenv('ENQUIRIES_PER_HOUR') ?: 30)),
         max(1, (int)(getenv('ENQUIRIES_PER_DAY') ?: 150)));
     if ($status !== 200) {
-        if ($status === 503) error_log('Safeline enquiry quota unavailable');
-        http_response_code($status);
-        exit('{"ok":false,"accepted":false}');
+        rejectEnquiry($status === 429 ? 'quota_limit' : 'quota_unavailable');
     }
+}
+
+// Only constant diagnostic codes go to the private PHP error log.
+function rejectEnquiry($reason) {
+    error_log('Safeline enquiry: ' . $reason);
+    http_response_code(400);
+    exit('{"ok":false,"accepted":false}');
+}
+
+function beginEnquiry() {
+    ini_set('display_errors', '0');
+    set_exception_handler(function ($error) { rejectEnquiry('internal_error'); });
+    header('Content-Type: application/json');
+    header('Cache-Control: no-store');
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') rejectEnquiry('method');
+    foreach ($_POST as $value) {
+        if (!is_string($value)) rejectEnquiry('invalid_field');
+    }
+    if (!empty($_POST['website'])) rejectEnquiry('honeypot');
+}
+
+function finishEnquiry($sent) {
+    if ($sent !== true) rejectEnquiry('mail_failed');
+    echo '{"ok":true,"accepted":true}';
 }
