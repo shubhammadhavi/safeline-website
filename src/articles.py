@@ -4,15 +4,18 @@ from urllib.parse import quote_plus
 
 import pages as PG
 from components import OPTS, band, esc, fill, simple_page
+from guide_photos import guide_photo
 from rendering import asset, render
 from schedule import BUILD_GUIDES, php_gate_card, pub_dt
 from settings import EXT, SITE
 
 
 def guide_card(g):
+    photo, _ = guide_photo(g)
     tag = PG.GUIDE_TAGS.get(g["slug"], "Guide")
     return (
-        f'<article class="scard"><div><p class="meta"><span class="gtag">{esc(tag)}</span>{g["minutes"]} min read</p>'
+        f'<article class="scard"><img class="guide-thumb" src="{photo}" alt="" '
+        f'width="800" height="450" loading="lazy" decoding="async"><div><p class="meta"><span class="gtag">{esc(tag)}</span>{g["minutes"]} min read</p>'
         f'<h3><a href="{g["slug"]}{EXT}">{esc(g["h1"][0].upper() + g["h1"][1:])}</a></h3>'
         f"<p>{esc(g['short'])}</p>"
         f'<p class="scfoot" aria-hidden="true"><span>Read guide →</span>'
@@ -43,6 +46,7 @@ def blog_body():
 
 
 def guide_page(g):
+    photo, alt = guide_photo(g)
     canon = SITE + g["slug"] + ".php"
     d = g.get("date", PG.UPDATED)
     secs = "".join(f"<h2>{esc(h)}</h2>{fill(b)}" for h, b in g["sections"])
@@ -67,7 +71,7 @@ def guide_page(g):
         for t, url in g["sources"]
     )
     body = band(
-        render("guide", published=esc(d), minutes=g["minutes"], sections=secs, cta=ctabox, sources=src)
+        render("guide", photo=photo, alt=esc(alt), published=esc(d), minutes=g["minutes"], sections=secs, cta=ctabox, sources=src)
     )
     art = {
         "@type": "Article",
@@ -77,7 +81,7 @@ def guide_page(g):
         "publisher": {"@id": SITE + "#business"},
         "dateModified": g.get("modified", pub_dt(g).date().isoformat()),
         "mainEntityOfPage": canon,
-        "image": SITE + "img/og-image.jpg",
+        "image": SITE + photo,
     }
     return simple_page(
         g["slug"],

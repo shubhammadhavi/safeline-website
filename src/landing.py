@@ -152,7 +152,7 @@ def home_page():
         ("stock/switchgear.webp", "Industrial LT & HT switchgear panels"),
         ("stock/engineers-drawings.webp", "Engineers reviewing substation drawings & approvals"),
         ("stock/site-survey.webp", "Site survey and load inspection"),
-        ("stock/engineering-team.webp", "Engineering team on site (representative image)"),
+        ("stock/engineering-team.webp", "Silhouettes of engineers against a city skyline"),
         ("stock/hv-switchgear-yard.jpg", "High-voltage switchgear installation"),
         ("stock/outdoor-transformer-unit.jpg", "Outdoor distribution transformer unit"),
         ("stock/electrical-switchgear-bay.jpg", "Electrical switchgear bay"),

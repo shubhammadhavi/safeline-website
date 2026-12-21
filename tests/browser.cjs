@@ -36,6 +36,23 @@ async function check(browser,width,height) {
           if (!i.naturalWidth || i.getBoundingClientRect().right>innerWidth+1 && i.closest('.product-grid')) throw Error(i.src)
         }))
       })
+      if(slug==='index' && root==='.candidate'){
+        const thumbs=page.locator('#guides .guide-thumb')
+        assert.equal(await thumbs.count(),3)
+        assert(await thumbs.evaluateAll(imgs=>imgs.every(i=>i.naturalWidth && i.clientWidth>0)))
+        // Compare the rest of the homepage with the original text-only cards.
+        await thumbs.evaluateAll(imgs=>imgs.forEach(i=>i.remove()))
+      }
+      if(slug==='rent-boom-lift'){
+        if(root==='.candidate')assert.doesNotMatch(await text('body'),/representative image/i)
+        // Normalize only the two edited strings for the historical screenshot.
+        else await page.evaluate(()=>{
+          const cap=[...document.querySelectorAll('figcaption')].find(c=>c.textContent.includes('(Representative image)'))
+          cap.lastChild.textContent=cap.lastChild.textContent.replace(' (Representative image)','')
+          const footer=document.querySelector('.cp')
+          footer.lastChild.textContent=footer.lastChild.textContent.replace('Photos marked "representative image" are stock photos.','Some photos are stock images.')
+        })
+      }
       if(slug==='product'){
         if(root==='.candidate'){
           const cards=page.locator('.product-info')
@@ -90,7 +107,16 @@ async function check(browser,width,height) {
   await page.keyboard.press('Escape')
   assert(!(await page.isVisible('#ddp')))
   await page.click('#nav a[href="blog.html"]')
+  const thumbnail=await page.locator('.scards-blog .guide-thumb').first().getAttribute('src')
   await page.click('.scards-blog article a >> nth=0')
+  const photo=page.locator('article.prose .guide-cover img')
+  assert.equal(await photo.getAttribute('src'),thumbnail)
+  assert(await photo.evaluate(async img=>{
+    await img.decode()
+    const box=img.getBoundingClientRect()
+    const heading=document.querySelector('article.prose h2').getBoundingClientRect()
+    return innerWidth>760 ? box.left>heading.left && box.top<heading.bottom : box.bottom<=heading.top
+  }))
   assert(await page.isVisible('article.prose'))
   for(const slug of ['product','contact','ht-lt-connection-check','power-factor-calculator','electrical-contractor-in-mumbai','load-calculator','clients','tools','statuary','calculators','blog',guide,'guide-earthing-testing','careers','services','ht-joint-kit','22-11-kv-rmu']){
     await go(slug)
