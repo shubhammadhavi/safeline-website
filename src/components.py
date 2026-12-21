@@ -88,7 +88,7 @@ footer_sv = "".join(
     for s in S
 )
 FOOTER = render("footer", services=footer_sv, ext=EXT)
-SCRIPT = (
+_SCRIPT = (
     "<script>"
     + asset("enquiry.js")
     + asset("site.js")
@@ -101,6 +101,8 @@ SCRIPT = (
     )
     + "</script>"
 )
+SCRIPT = _SCRIPT.replace("/*PRODUCT_MODULE*/", "")
+PRODUCT_SCRIPT = _SCRIPT.replace("/*PRODUCT_MODULE*/", asset("product.js"))
 TURNSTILE = (
     f'<div id="ts-box" data-sitekey="{html.escape(settings.TURNSTILE_SITE_KEY)}"></div>'
     if (settings.TURNSTILE_SITE_KEY and MODE == "deploy")
@@ -262,7 +264,7 @@ def simple_page(
         if slug in ("contact", "product") else CONTACT if contact else "",
         footer=FOOTER,
         bar=MBAR,
-        script=SCRIPT,
+        script=PRODUCT_SCRIPT if slug == "product" else SCRIPT,
         extra=extra_js,
     )
     if contact:

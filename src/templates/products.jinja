@@ -1,25 +1,25 @@
 <div class="catalog"><div class="wrap">
 <div class="catalog-title"><h1>Products</h1></div>
-<div class="product-grid">
-{% for category in categories %}
-<section class="product-info" id="{{ category.key }}" tabindex="-1">
-<img src="img/products/{{ category.image }}" alt="{{ category.alt|e }}" width="900" height="600">
-<h2>{{ category.title|e }}</h2>
-<ul class="plist">
-{% for name, slug in category.products %}
-<li{% if slug == "high-mast-lighting" %} id="mast"{% endif %}>{% if slug %}<a href="{{ u(slug) }}">{{ name|e }}</a>{% else %}{{ name|e }}{% endif %}</li>
-{% endfor %}
-</ul></section>
-{% endfor %}
+<div id="catalogue">
+<div class="toolbar">
+<form id="search" role="search"><input type="search" id="q" placeholder="Search products or ratings" aria-label="Search catalogue"><button aria-label="Search" data-icon="search"></button></form>
+<div id="filters"></div>
+<button id="mobileFilter" class="btn btn-line" data-act="filters">Filters</button>
+<select id="sort" aria-label="Sort products"><option>Featured</option><option>Name A to Z</option><option>Name Z to A</option></select>
+<button class="btn btn-line" id="basket" data-act="basket"></button>
 </div>
-<p class="ev"><a href="{{ u('ev-charger-installation-navi-mumbai') }}">EV charging stations and installation →</a></p>
-<details class="credits"><summary>Photo credits</summary>
-Illustrative images from Wikimedia Commons, resized and cropped to fit where needed. Adapted images retain their original licences.
-<ul>
-{% for category in categories %}
-{% set source, author, licence, label = category.credit %}
-<li>{{ category.title|e }} · <a href="{{ source|e }}">{{ author|e }}</a> · <a href="{{ licence|e }}">{{ label|e }}</a></li>
-{% endfor %}
-</ul></details>
-<a class="btn btn-red" href="#contact" data-svc="Product supply">Request a supply quotation</a>
-</div></div>
+<div class="extras">
+<div><strong id="heading">All products</strong> (<span id="count" aria-live="polite"></span>)</div>
+<button data-act="custom"><span data-icon="upload"></span> Upload BOQ or add custom item</button>
+<button data-act="consult"><span data-icon="talk"></span> Technical consultation</button>
+</div>
+<div id="active"></div><div class="product-grid" id="cards">
+{% for p in products %}
+<a class="product-link" href="#contact" data-svc="Product supply"><span><strong>{{ p.name|e }}</strong>{{ p.choices|join(' · ')|e }}</span><img loading="lazy" src="img/procurement/{{ p.id }}.webp" alt=""></a>
+{% endfor %}</div><div id="recent"></div>
+<p class="quick">Prefer a short enquiry? <a href="#contact" data-svc="Product supply">Request a supply quotation</a></p></div>
+<section class="bottom"><h2>Supply and installation terms</h2><div id="terms"></div></section>
+
+</div></div><input id="quote-trap" name="website" aria-hidden="true" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script type="application/json" id="catalog-data">{{ data|tojson }}</script>

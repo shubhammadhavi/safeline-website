@@ -67,5 +67,5 @@ if($('f')){
  $('fields').style.display='none';$('done').classList.add('show');$('done').querySelector('h3').setAttribute('tabindex','-1');$('done').querySelector('h3').focus();
 });
 $('edit').addEventListener('click',()=>{$('fields').style.display='';$('done').classList.remove('show');$('n').focus()});}
-$('yr').textContent=new Date().getFullYear();
+/*PRODUCT_MODULE*/$('yr').textContent=new Date().getFullYear();
 }

@@ -1,5 +1,6 @@
 import re
 
+import catalogue
 import pages as PG
 from components import (
     LIFT_AFTER,
@@ -74,7 +75,10 @@ PRODUCT_CSS = asset("product.css")
 
 
 def product_body():
-    return render("products", categories=PG.PRODUCTS, u=u)
+    return render(
+        "products", products=catalogue.products,
+        data=[catalogue.categories, catalogue.products, EXT],
+    )
 
 
 PRIVACY = render("privacy", updated=PG.UPDATED)

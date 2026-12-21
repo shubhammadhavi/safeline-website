@@ -27,7 +27,17 @@ if ($name === '' || $service === '' || strlen(preg_replace('/\D/', '', $phone)) 
 $email = filter_var(f('email', 120), FILTER_VALIDATE_EMAIL) ?: '';
 
 $company = f('company', 120);
-$message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
+$isQuote = isset($_POST['quotation']);
+if ($isQuote) {
+    $ref = $_POST['quotation'];
+    $message = trim($_POST['message'] ?? '');
+    if (!preg_match('/^SE-[A-F0-9]{8}$/D', $ref) || !preg_match('/^[0-3]$/D', $_POST['file_count'] ?? '')
+        || $email === '' || $company === '' || $message === '' || strlen($message) > 24000
+        || $elapsed < MIN_FILL_SECONDS * 1000) rejectEnquiry('quotation_fields');
+} else {
+    if ($_FILES) rejectEnquiry('unexpected_files');
+    $message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
+}
 
 // 4. Cloudflare Turnstile.
 @include __DIR__ . '/turnstile-secret.php';
@@ -85,5 +95,50 @@ $headers = "From: Safeline Website <no-reply@safelineelectricals.com>\r\n"
  . ($email && !$suspect ? "Reply-To: $email\r\n" : '')
  . 'X-Safeline-Score: ' . $score . "\r\n";
 enforceEnquiryQuota();
+// Quote documents stay in PHP's temporary upload storage for this request only.
+// Use server-determined types and filenames, never user values in MIME headers.
+function quoteDocuments($count) {
+    $uploads = $_FILES['documents'] ?? [];
+    $errors = $uploads['error'] ?? [];
+    if (!is_array($errors) || count($errors) !== $count || $count > 3) rejectEnquiry('attachment_count');
+    $types = ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'];
+    $remaining = 3000000;
+    $parts = [];
+    for ($i = 0; $i < $count; $i++) {
+        $tmp = $uploads['tmp_name'][$i] ?? '';
+        if (($errors[$i] ?? null) !== UPLOAD_ERR_OK || !is_string($tmp) || !is_uploaded_file($tmp)) {
+            rejectEnquiry('attachment_upload');
+        }
+        $size = filesize($tmp);
+        if (!$size || $size > $remaining) rejectEnquiry('attachment_size');
+        $remaining -= $size;
+        $type = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
+        if (!isset($types[$type])) rejectEnquiry('attachment_type');
+        $bytes = file_get_contents($tmp);
+        if ($bytes === false || strlen($bytes) !== $size) rejectEnquiry('attachment_read');
+        if ($type === 'application/pdf') {
+            if (substr($bytes, 0, 5) !== '%PDF-' || strpos(substr($bytes, -1024), '%%EOF') === false) {
+                rejectEnquiry('attachment_pdf');
+            }
+        } elseif ((@getimagesize($tmp)['mime'] ?? '') !== $type) {
+            rejectEnquiry('attachment_image');
+        }
+        $file = 'document-' . ($i + 1) . '.' . $types[$type];
+        $parts[] = "Content-Type: $type\r\nContent-Disposition: attachment; filename=\"$file\"\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($bytes));
+    }
+    return $parts;
+}
+
+if ($isQuote) {
+    $parts = quoteDocuments((int)$_POST['file_count']);
+    $boundary = 'safeline_' . bin2hex(random_bytes(16));
+    $headers .= "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+    $body = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode("Reference: $ref\n" . $body));
+    foreach ($parts as $part) $body .= "--$boundary\r\n" . $part;
+    $body .= "--$boundary--\r\n";
+}
+
 $ok = @mail(TO, $subject, $body, $headers);
 finishEnquiry($ok);
