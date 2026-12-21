@@ -19,7 +19,7 @@ from company import (
     statutory_body,
     tools_body,
 )
-from components import band, esc, fill, polish, simple_page, tophead, u
+from components import fill, polish, simple_page, tophead, u
 from content import Service
 from landing import home_page, service_page
 from regions import (
@@ -113,13 +113,7 @@ def build():
     )
 
     def hub_body():
-        cards = "".join(
-            f'<article class="scard"><div><h3><a href="{sl}{EXT}">{esc(t)}</a></h3><p>{esc(d)}</p><span aria-hidden="true">Open →</span></div></article>'
-            for sl, t, d in CL.CALC_HUB
-        )
-        return band(
-            f'<div class="scards">{cards}</div><p class="meta" id="contact" style="margin-top:20px;scroll-margin-top:100px">Planning estimates only. <a href="contact{EXT}#contact" style="color:var(--acc)">Discuss your estimate with an engineer</a>.</p>'
-        )
+        return render("calculators", tools=CL.CALC_HUB, ext=EXT)
 
     write_page(
         "calculators",
@@ -132,7 +126,7 @@ def build():
             hub_body(),
             contact=False,
             crumb="Calculators",
-        ),
+        ).replace("</style>", asset("calculators.css") + "</style>", 1),
     )
     pf_js = CL.PF_JS.replace("__PRICE__", json.dumps(CL.APFC_PRICE_PER_KVAR))
     write_page(
