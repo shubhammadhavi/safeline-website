@@ -119,7 +119,12 @@ def job_dialog(jobs):
     return render("job-dialog", options=opts)
 
 
-CAREERS_BODY = render("careers", cards=job_cards(), dialog=job_dialog(OPEN_JOBS) if OPEN_JOBS else "")
+CAREERS_BODY = render(
+    "careers",
+    count=len(OPEN_JOBS),
+    cards=job_cards(),
+    dialog=job_dialog(OPEN_JOBS) if OPEN_JOBS else "",
+)
 COMPANY_PARA = "Safeline Electricals has carried out electrical, mechanical and civil work since 1997 for government bodies, PSUs and private industry across Navi Mumbai, Thane and Raigad. Our teams work on substations, HT and LT cabling, panels, earthing and maintenance at industrial sites."
 
 
