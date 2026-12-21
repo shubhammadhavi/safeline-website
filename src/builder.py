@@ -236,7 +236,7 @@ def build():
             about_body(),
             contact=False,
             crumb="About us",
-        ),
+        ).replace("</style>", asset("profile.css") + "</style>", 1),
     )
     write_page(
         "contact",
