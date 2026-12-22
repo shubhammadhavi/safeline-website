@@ -24,7 +24,8 @@ if ($elapsed >= 0 && $elapsed < MIN_FILL_SECONDS * 1000) { rejectEnquiry('timing
 function f($k, $max = 1000) { return trim(substr(str_replace(["\r", "\n"], ' ', strip_tags($_POST[$k] ?? '')), 0, $max)); }
 $name = f('name', 100); $phone = f('phone', 30); $service = f('service', 120);
 if ($name === '' || $service === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) { rejectEnquiry('validation'); }
-$email = filter_var(f('email', 120), FILTER_VALIDATE_EMAIL) ?: '';
+$email = $_POST['email'] ?? '';
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) rejectEnquiry('validation');
 
 $company = f('company', 120);
 $isQuote = isset($_POST['quotation']);
@@ -36,7 +37,10 @@ if ($isQuote) {
         || $elapsed < MIN_FILL_SECONDS * 1000) rejectEnquiry('quotation_fields');
 } else {
     if ($_FILES) rejectEnquiry('unexpected_files');
-    $message = trim(substr(strip_tags($_POST['message'] ?? ''), 0, 4000));
+    $message = $_POST['message'] ?? '';
+    if (strlen($message) > 4000 || !preg_match('//u', $message) || strpos($message, "\0") !== false) {
+        rejectEnquiry('validation');
+    }
 }
 
 // 4. Cloudflare Turnstile.

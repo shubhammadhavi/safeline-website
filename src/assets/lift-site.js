@@ -25,9 +25,23 @@ if(ddb&&ddp){const setDD=o=>{ddb.setAttribute('aria-expanded',o);ddp.hidden=!o};
 // ---- quote wizard ----
 let step=1,days=1;const N=4,f=$('qf');
 const job=()=>{const c=f.querySelector('input[name=job]:checked');return c?c.value:''};
-const hM=()=>{const m=parseFloat(($('hm').value||'').replace(',','.'));return m>0&&m<200?Math.round(m*10)/10:Math.round(+$('flr').value*3.2+1.5)};
+const hM=()=>{
+ const raw=$('hm').value;
+ if(raw==='')return Math.round(+$('flr').value*3.2+1.5);
+ const value=raw.trim().replace(',','.');
+ const m=Number(value);
+ // Reject fractions lost to floating-point rounding at the reach boundary.
+ if(Number.isInteger(MAXH) && m===MAXH && /[.,]\d*[1-9]/.test(value) && Number(value.split('.')[0])===MAXH)return null;
+ return /^(?:\d+\.?\d*|\.\d+)$/.test(value)&&m>0&&m<200?m:null;
+};
 const zone=()=>{const o=$('ar').selectedOptions[0];return o&&o.dataset.z||''};
 function draw(){const m=hM(),s=7,base=220,bh=Math.min(m,30)*s,reach=MAXH*s,ok=m<=MAXH;
+ $('hm').setAttribute('aria-invalid',String(m===null));
+ if(m===null){
+  $('bld').replaceChildren();$('hout').textContent='–';$('fit').classList.add('no');
+  $('fit').textContent='Enter a height greater than 0 and below 200 metres, or leave it empty to use floors.';
+  return;
+ }
  const fl=Math.max(1,Math.round((m-1.5)/3.2)),rows=[];for(let i=1;i<fl&&i<10;i++)rows.push(`<line x1="100" x2="160" y1="${base-i*bh/fl}" y2="${base-i*bh/fl}" stroke="#9aa6b2"/>`);
  $('bld').innerHTML=`<rect x="100" y="${base-bh}" width="60" height="${bh}" fill="#c9d3dc" stroke="#6b7783"/>${rows.join('')}
  <line x1="4" x2="166" y1="${base-reach}" y2="${base-reach}" stroke="#14171a" stroke-dasharray="4 3"/><text x="6" y="${base-reach-5}" font-size="11" font-family="Inter,sans-serif" fill="#14171a">Lift reach ${MAXH} m</text>
@@ -38,7 +52,8 @@ function draw(){const m=hM(),s=7,base=220,bh=Math.min(m,30)*s,reach=MAXH*s,ok=m<
  $('hout').innerHTML=($('hm').value?`${m} m`:`${$('flr').value} floor${$('flr').value>1?'s':''} <small>≈ ${m} m</small>`);
  const ft=$('fit');ft.classList.toggle('no',!ok);ft.textContent=ok?`Our ${MAXH} m lift reaches this height.`:`That's above our ${MAXH} m lift. Send the request anyway – we'll arrange a taller lift and quote on call.`;}
 function est(){const z=zone(),m=hM(),d=days,t=RATE*d,dl=d>1?`${d} days`:'1 day';let b,n;
- if(m>MAXH){b='Price on call';n=`Above ${MAXH} m we arrange a suitable lift and quote after checking your site.`;}
+ if(m===null){b='–';n='Check the height to see your estimate.';}
+ else if(m>MAXH){b='Price on call';n=`Above ${MAXH} m we arrange a suitable lift and quote after checking your site.`;}
  else if(z==='far'){b=inr(t)+' + transport';n=`${dl} × ${inr(RATE)}, 8 hrs/day, operator included. Transport is quoted by distance from Taloja.`;}
  else if(z==='out'){b='Price on call';n='Outside our usual area. Tell us the site and we will check.';}
  else{b=inr(t);n=`${dl} × ${inr(RATE)}, 8 hrs/day, operator included${z?'':', in Navi Mumbai'}.`;}
@@ -50,8 +65,17 @@ function bad(id,eid,msg){const el=$(id);el.setAttribute('aria-invalid','true');e
 function clear(){for(const el of f.querySelectorAll('[aria-invalid]'))el.removeAttribute('aria-invalid');for(const e of f.querySelectorAll('.err'))e.textContent='';}
 function valid(){clear();
  if(step===1&&!job()){$('e1').textContent='Choose the type of work.';f.querySelector('input[name=job]').focus();return false;}
+ if(step>=2&&hM()===null){show(2);$('hm').focus();return false;}
  if(step===3&&!$('ar').value)return bad('ar','e3','Choose the site area.');
- if(step===4){if(!$('nm').value.trim())return bad('nm','e4','Enter your name.');
+ if(step>=3){
+  const date=$('dt');date.min=today();
+  if(date.validity.badInput || (date.value && (!/^\d{4}-\d{2}-\d{2}$/.test(date.value)||date.value<date.min))){
+   show(3);return bad('dt','date-error','Choose today or a future date (India time).');
+  }
+ }
+ if(step===4){
+  if(new TextEncoder().encode($('nt').value).length>2000)return bad('nt','e4','Shorten your notes to 2,000 bytes or fewer.');
+  if(!$('nm').value.trim())return bad('nm','e4','Enter your name.');
   if($('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'').length!==10)return bad('ph','e4','Enter a 10-digit mobile number.');}
  return true;}
 f.addEventListener('change',e=>{clear();if(e.target.name==='job'&&step===1)setTimeout(()=>{if(valid())show(2)},180);est();});
@@ -59,11 +83,12 @@ $('flr').addEventListener('input',()=>{$('hm').value='';draw();est();});$('hm').
 $('ar').addEventListener('change',est);
 const setD=d=>{days=Math.max(1,Math.min(30,d));$('dv').textContent=days+(days>1?' days':' day');est();};
 $('dm').onclick=()=>setD(days-1);$('dp').onclick=()=>setD(days+1);
-const today=new Date(Date.now()+330*6e4).toISOString().slice(0,10);$('dt').min=today;
+const today=()=>new Date(Date.now()+330*6e4).toISOString().slice(0,10);
+$('dt').min=today();
 $('bk').onclick=()=>{clear();show(step-1);};
 f.addEventListener('submit',async ev=>{ev.preventDefault();if($('nx').disabled||!valid())return;if(step<N){show(step+1);const fs=f.querySelector(`.step[data-s="${step}"] input,.step[data-s="${step}"] select`);if(fs&&step>2)fs.focus();return;}
  const d={name:$('nm').value.trim(),phone:$('ph').value.trim(),company:$('co').value.trim(),job:job(),height:hM()+' m',area:$('ar').value,
-  site:$('st').value.trim(),date:$('dt').value,days:String(days),notes:$('nt').value.trim(),estimate:est(),page:location.pathname,
+  site:$('st').value.trim(),date:$('dt').value,days:String(days),notes:$('nt').value,estimate:est(),page:location.pathname,
   gclid:ad.gclid||ad.gbraid||ad.wbraid||'',campaign:[ad.utm_source,ad.utm_campaign,ad.utm_term].filter(Boolean).join(' / '),website:$('hp').value};
  const msg=['Hello, I want to rent a boom lift.','Work: '+d.job,'Height: '+d.height,'Area: '+d.area,d.site&&'Site: '+d.site,d.date&&'From: '+d.date,'Days: '+d.days,'Estimate shown: '+d.estimate,'Name: '+d.name,'Phone: '+d.phone,d.company&&'Company: '+d.company,d.notes&&'Notes: '+d.notes].filter(Boolean).join('\n');
  $('wa2').href=waMsg(msg);

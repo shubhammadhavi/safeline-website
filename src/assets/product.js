@@ -152,6 +152,10 @@ function request(){
  ${note('requirements',consult?'What would you like help with?':'Additional technical requirements')}
  <label class="check"><input type="checkbox" name="consultation" ${!cart.length?"required":""} ${consult||info.consultation?'checked':''}> Request technical consultation</label>
  ${upload()}`,button(cart.length?'basket':'close','Back')+submit('Review request'))
+ const email=$('workflow').elements.email
+ const validate=()=>email.setCustomValidity(validEmail(email)?'':'Enter a valid email address, such as name@example.com.')
+ email.addEventListener('input',validate)
+ validate()
  scopeFields();fileList()
 }
 let review=[]

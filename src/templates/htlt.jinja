@@ -2,11 +2,11 @@
  <div class="ab">
  <div>
   <h2 style="margin-top:0">1. Tell us about your requirement</h2>
-  <label for="q_kva">Required load (kVA)<input id="q_kva" type="number" min="1" inputmode="decimal" value="450"></label>
+  <label for="q_kva">Required load (kVA)<input id="q_kva" type="number" min="1" step="any" inputmode="decimal" value="450"></label>
   <p class="meta" style="margin-top:-6px">Not sure? Estimate it with the <a href="load-calculator{x}" style="color:var(--acc)">load calculator</a>.</p>
   <label for="q_type">Connection<select id="q_type"><option value="new">New connection</option><option value="add">Load increase on an existing connection</option></select></label>
   <label for="q_area">Area<select id="q_area"><option value="nm">Navi Mumbai / Taloja / Panvel</option><option value="22">Thane, Kalyan, Vasai, Palghar or Pen (Raigad) circle</option><option value="oth">Other area in Maharashtra</option></select></label>
-  <label for="q_when">Power needed by<select id="q_when"><option>Within 3 months</option><option>3–6 months</option><option>More than 6 months</option><option>Just planning</option></select></label>
+  <label for="q_when">Power needed by<select id="q_when">{% for timeline in timelines %}<option>{{ timeline }}</option>{% endfor %}</select></label>
  </div>
  <div>
   <h2 style="margin-top:0">2. What to expect</h2>

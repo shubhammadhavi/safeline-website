@@ -76,6 +76,8 @@ async function check(browser,width,height) {
         await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
         await page.mouse.move(0,0)
       }
+      // The new remaining-byte counter is verified separately below.
+      if(root==='.candidate')await page.addStyleTag({content:'#remaining{display:none!important}'})
       await page.waitForTimeout(150)
       const shot=await page.screenshot({fullPage:true,animations:'disabled'})
       if(!original) original=shot
@@ -92,6 +94,19 @@ async function check(browser,width,height) {
     }
   }
   await page.setViewportSize({width,height})
+  if(width!==820){
+    const validate=require('./validation.cjs')
+    const pages=fs.readdirSync('.candidate/preview').filter(name=>name.endsWith('.html')
+      && /id="(?:f|qf)"/.test(fs.readFileSync('.candidate/preview/'+name,'utf8')))
+    assert.equal(pages.filter(name=>fs.readFileSync('.candidate/preview/'+name,'utf8').includes('id="qf"')).length,5)
+    for(const name of pages){
+      await go(name.slice(0,-5))
+      await page.evaluate(validate)
+    }
+    await page.goto(pathToFileURL(path.resolve('.candidate/preview/contact.html')).href+'?guide=guide-earthing-testing')
+    assert(await page.locator('#f').getAttribute('data-topic'))
+    await page.evaluate(validate)
+  }
   await go('product')
   await page.locator('.catalog .quick a').click()
   assert(page.url().endsWith('#contact'))

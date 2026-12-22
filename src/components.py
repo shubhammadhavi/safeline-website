@@ -112,7 +112,9 @@ TURNSTILE = (
 
 def enquiry_form(dedicated=False, products=False):
     return render(
-        "contact", products=products, options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy", dedicated=dedicated
+        "contact",
+        timelines=("Immediately", "Within 1 month", "1–3 months", *CL.HTLT_TIMELINES),
+        products=products, options=SELECT, captcha=TURNSTILE, ext=EXT, deploy=MODE == "deploy", dedicated=dedicated
     )
 
 

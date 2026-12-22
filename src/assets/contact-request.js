@@ -23,6 +23,7 @@
     choice = service;
     form.dataset.origin = '/'+slug+'.php';
     form.dataset.topic = title;
+    message.dispatchEvent(new Event('input'));
     heading.textContent = service === documents ? 'Request registration documents' : 'Ask an engineer about this guide';
     intro.textContent = title;
     message.placeholder = 'What would you like to know about this topic?';

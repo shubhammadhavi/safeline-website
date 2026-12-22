@@ -33,21 +33,40 @@ function tsInit(){if(tsW!==null||!tsKey())return;tsW=false;
  const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';s.async=true;s.defer=true;s.onerror=()=>{tsW=null};document.head.appendChild(s)}
 function tsToken(){return new Promise(r=>{if(!tsKey())return r('');tsInit();let n=0;const i=setInterval(()=>{let t='';try{t=(tsW&&window.turnstile)?(turnstile.getResponse(tsW)||''):''}catch(e){}if(t||++n>30){clearInterval(i);r(t)}},100)})}
 if($('f')&&tsKey()){$('f').addEventListener('focusin',tsInit,{once:true})}
+function validEmail(input){
+ const email=input.value.trim(),[local,domain]=email.split('@');
+ return !email || (!input.validity.typeMismatch && email.length<=254 && local.length<=64
+   && !/^\.|\.$|\.\./.test(local) && /\.[a-z][a-z0-9-]*$/i.test(domain));
+}
 if($('f')){
+ const message=()=>[$('f').dataset.topic && 'Guide: '+$('f').dataset.topic,$('m').value].filter(Boolean).join('\n');
+ function count(){
+  const left=4000-new TextEncoder().encode(message()).length;
+  $('remaining').textContent=left<0?`Remove ${-left} byte${left===-1?'':'s'} to meet the 4,000-byte limit.`:`${left} bytes remaining`;
+  $('remaining').classList.toggle('ferr',left<0);
+  $('m').setAttribute('aria-invalid',String(left<0));
+  return left;
+ }
+ $('m').addEventListener('input',count);
+ count();
+ $('e').addEventListener('input',()=>{
+  if(validEmail($('e'))){$('e-e')?.remove();$('e').removeAttribute('aria-invalid');$('e').removeAttribute('aria-describedby');}
+ });
  const h=$('done').querySelector('h3'),pp=$('done').querySelector('p');
  const successHeading=h.textContent,successNote=pp.textContent;
  $('f').addEventListener('submit',async ev=>{
  if($('f').querySelector('button[type=submit]').disabled){ev.preventDefault();return;}
  ev.preventDefault();
  const v=k=>$(k).disabled?'':$(k).value.trim();
- const chk=[['n',!v('n'),'Please enter your name.'],['p',v('p').replace(/\D/g,'').length<10,'Please enter a 10-digit phone number.'],['s',!v('s'),'Please select a service.']];
+ const chk=[['n',!v('n'),'Please enter your name.'],['p',v('p').replace(/\D/g,'').length<10,'Please enter a 10-digit phone number.'],['e',!validEmail($('e')),'Enter a valid email address, such as name@example.com.'],['s',!v('s'),'Please select a service.']];
  let first=null;
  for(const [id,bad,msg] of chk){const el=$(id);el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');const old=$(id+'-e');if(old)old.remove();
   if(bad){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id+'-e');el.insertAdjacentHTML('afterend',`<span class="ferr" id="${id}-e">${msg}</span>`);first=first||el;}}
+ if(count()<0)first=first||$('m');
  if(first){$('err').textContent='Please correct the highlighted fields.';first.focus();return;}
  $('err').textContent='';
  const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='Sending…';
- const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:[$('f').dataset.topic && 'Guide: '+$('f').dataset.topic,v('m')].filter(Boolean).join('\n'),load:v('k'),timeline:v('t'),source:v('h'),page:$('f').dataset.origin||location.pathname,website:$('hp')?$('hp').value:'',ts:String(Date.now()-T0)};
+ const d={name:v('n'),company:v('c'),phone:v('p'),email:v('e'),service:v('s'),site:v('l'),message:message(),load:v('k'),timeline:v('t'),source:v('h'),page:$('f').dataset.origin||location.pathname,website:$('hp')?$('hp').value:'',ts:String(Date.now()-T0)};
  const msg=['Hello Safeline Electricals, new enquiry:','Name: '+d.name,d.company&&'Company: '+d.company,'Phone: '+d.phone,d.email&&'Email: '+d.email,'Service: '+d.service,d.site&&'Site: '+d.site,d.load&&'Load: '+d.load+' kVA',d.timeline&&'Needed by: '+d.timeline,d.source&&'Heard via: '+d.source,d.message&&'Requirement: '+d.message].filter(Boolean).join('\n');
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  const state=DEPLOY?await submitEnquiry('send.php',{...d,'cf-turnstile-response':await tsToken()}):'preview';

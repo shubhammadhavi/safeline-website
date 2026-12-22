@@ -9,12 +9,12 @@
  <div class="hgt"><svg id="bld" viewBox="0 0 170 230" role="img" aria-label="Building height compared with the lift's reach"></svg>
  <div><label class="fl" for="flr">Building floors (if you don't know metres)</label><input type="range" id="flr" min="1" max="10" step="1" value="3">
  <div class="big" id="hout">3 floors <small>≈ 11 m</small></div>
- <label class="f" style="margin:12px 0 0">Or enter metres <span class="opt">(optional)</span><input id="hm" inputmode="decimal" placeholder="Example: 9"></label></div></div>
+ <label class="f" style="margin:12px 0 0">Or enter metres <span class="opt">(optional)</span><input id="hm" aria-describedby="fit" inputmode="decimal" placeholder="Example: 9"></label></div></div>
  <div class="fit" id="fit" role="status"></div></fieldset>
 <fieldset class="step" data-s="3" hidden><legend>Where and when?</legend>
  <label class="f">Site area<select id="ar">{{ areas }}</select></label><span class="err" id="e3" role="alert"></span>
  <label class="f">Site address or landmark <span class="opt">(optional)</span><input id="st" autocomplete="street-address" placeholder="Plot / road / landmark"></label>
- <div class="r2"><label class="f">Start date<input type="date" id="dt"></label>
+ <div class="r2"><label class="f">Start date<input type="date" id="dt"><span class="err" id="date-error" role="alert"></span></label>
  <div class="f" style="font-size:14px;font-weight:600">Number of days<div class="days"><button type="button" id="dm" aria-label="Fewer days">−</button><output id="dv" aria-live="polite">1 day</output><button type="button" id="dp" aria-label="More days">+</button></div></div></div></fieldset>
 <fieldset class="step" data-s="4" hidden><legend>Where should we send your quote?</legend>
  <label class="f">Your name<input id="nm" autocomplete="name"></label>

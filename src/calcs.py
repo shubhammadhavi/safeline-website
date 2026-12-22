@@ -35,7 +35,8 @@ PF_BODY = render("power-factor")
 
 PF_JS = "<script>" + asset("pf.js") + "</script>"
 
-HTLT_BODY = render("htlt")
+HTLT_TIMELINES = ("Within 3 months", "3–6 months", "More than 6 months", "Just planning")
+HTLT_BODY = render("htlt", timelines=HTLT_TIMELINES)
 
 HTLT_JS = "<script>" + asset("htlt.js") + "</script>"
 
