@@ -124,10 +124,13 @@ jobs:
           bash ops/health.sh
           echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "Rollback source $previous"
-      - name: Deploy site/ via FTP
+      - name: Deploy site/ via FTPS
         id: upload
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
+          protocol: ftps
+          port: 21
+          security: strict
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
@@ -140,11 +143,14 @@ jobs:
       - name: Check deployed pages with retries
         id: health
         run: bash ops/health.sh
-      - name: Restore previous verified release
+      - name: Restore previous verified release via FTPS
         if: failure() && steps.health.outcome == 'failure' && steps.upload.outcome == 'success' && steps.previous.outcome == 'success' && steps.previous.outputs.ready == 'true'
         id: restore
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
+          protocol: ftps
+          port: 21
+          security: strict
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
