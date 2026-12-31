@@ -99,32 +99,18 @@ jobs:
           test -s staging/site/.htaccess
           test -s staging/site/index.php
           test ! -e staging/site/turnstile-secret.php
-      - name: Resolve the Hostinger FTPS hostname and verify its address
-        id: ftps
+      # hPanel server2050 uses a site-specific FTP IP and a shared *.hstgr.io certificate.
+      - name: Bind the FTPS server name to the configured Hostinger IP on this runner
         env:
           HOST: ${{ secrets.FTP_SERVER }}
-        shell: python
         run: |
-          import ipaddress, os, re, socket
-
-          host = os.environ["HOST"].strip()
-          try:
-              address = ipaddress.ip_address(host)
-          except ValueError:
-              name = host
-          else:
-              name = socket.gethostbyaddr(str(address))[0].rstrip(".").lower()
-              if not re.fullmatch(r"[a-z0-9-]+\.hstgr\.io", name):
-                  raise SystemExit("Set FTP_SERVER to the certified Hostinger server hostname")
-              addresses = {item[4][0] for item in socket.getaddrinfo(name, 21)}
-              if addresses != {str(address)}:
-                  raise SystemExit("Hostinger hostname does not uniquely match FTP_SERVER")
-
-          if not re.fullmatch(r"[a-zA-Z0-9.-]+", name):
-              raise SystemExit("Invalid FTP_SERVER hostname")
-          print(f"::add-mask::{name}")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"server={name}", file=output)
+          set -euo pipefail
+          python -c 'import ipaddress, os; ipaddress.IPv4Address(os.environ["HOST"])'
+          printf '%s srv2050.hstgr.io\n' "$HOST" | sudo tee -a /etc/hosts >/dev/null
+          test "$(getent ahosts srv2050.hstgr.io | awk '{print $1}' | sort -u)" = "$HOST"
+          openssl s_client -starttls ftp -connect srv2050.hstgr.io:21 \
+            -servername srv2050.hstgr.io -verify_hostname srv2050.hstgr.io \
+            -verify_return_error -brief </dev/null
 
       - name: Stage last successful main release before upload
         id: previous
@@ -158,7 +144,7 @@ jobs:
           protocol: ftps
           port: 21
           security: strict
-          server: ${{ steps.ftps.outputs.server }}
+          server: srv2050.hstgr.io
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./staging/site/
@@ -178,7 +164,7 @@ jobs:
           protocol: ftps
           port: 21
           security: strict
-          server: ${{ steps.ftps.outputs.server }}
+          server: srv2050.hstgr.io
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./previous/site/
