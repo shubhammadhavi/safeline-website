@@ -99,6 +99,33 @@ jobs:
           test -s staging/site/.htaccess
           test -s staging/site/index.php
           test ! -e staging/site/turnstile-secret.php
+      - name: Resolve the Hostinger FTPS hostname and verify its address
+        id: ftps
+        env:
+          HOST: ${{ secrets.FTP_SERVER }}
+        shell: python
+        run: |
+          import ipaddress, os, re, socket
+
+          host = os.environ["HOST"].strip()
+          try:
+              address = ipaddress.ip_address(host)
+          except ValueError:
+              name = host
+          else:
+              name = socket.gethostbyaddr(str(address))[0].rstrip(".").lower()
+              if not re.fullmatch(r"[a-z0-9-]+\.hstgr\.io", name):
+                  raise SystemExit("Set FTP_SERVER to the certified Hostinger server hostname")
+              addresses = {item[4][0] for item in socket.getaddrinfo(name, 21)}
+              if addresses != {str(address)}:
+                  raise SystemExit("Hostinger hostname does not uniquely match FTP_SERVER")
+
+          if not re.fullmatch(r"[a-zA-Z0-9.-]+", name):
+              raise SystemExit("Invalid FTP_SERVER hostname")
+          print(f"::add-mask::{name}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"server={name}", file=output)
+
       - name: Stage last successful main release before upload
         id: previous
         continue-on-error: true
@@ -131,7 +158,7 @@ jobs:
           protocol: ftps
           port: 21
           security: strict
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftps.outputs.server }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./staging/site/
@@ -151,7 +178,7 @@ jobs:
           protocol: ftps
           port: 21
           security: strict
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftps.outputs.server }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./previous/site/
